@@ -1,0 +1,31 @@
+name: Build student thesis (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      upload_pdf:
+        description: "Upload thesis PDF as an artifact (check repository visibility first)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  thesis:
+    if: github.repository != 'ashihara-lab/thesis-dev-typst'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/project.py setup
+      - run: python tools/project.py build thesis --strict
+      - if: inputs.upload_pdf && github.event.repository.private
+        uses: actions/upload-artifact@v4
+        with:
+          name: thesis-pdf
+          path: build/thesis.pdf
+          if-no-files-found: error
+          retention-days: 3
