@@ -287,6 +287,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    # Diagnostics must not fail on non-ASCII manuscript paths or host locales.
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     try:
         main()
     except KeyboardInterrupt:

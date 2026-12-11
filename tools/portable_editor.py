@@ -177,7 +177,10 @@ def setup(lock):
     guard = BASE / ".editor-install-lock"
     guard.mkdir()
     try:
-        subprocess.run([sys.executable, "-I", str(ROOT / "tools/project.py"), "init"], cwd=ROOT, check=True)
+        initialized = BASE / ".initial-build-completed"
+        # On subsequent setup, repair tooling independently of unfinished manuscripts.
+        command = "setup" if initialized.is_file() else "init"
+        subprocess.run([sys.executable, "-I", str(ROOT / "tools/project.py"), command], cwd=ROOT, check=True)
         install_editor(spec["editor"])
         configure()
         expected = "myriad-dreamin.tinymist@" + lock["versions"]["tinymist"]
@@ -190,6 +193,7 @@ def setup(lock):
                 download(spec["tinymist"], path)
                 code("--install-extension", str(path), timeout=300)
         check(lock)
+        initialized.write_text("1\n", encoding="ascii")
     finally:
         guard.rmdir()
 
@@ -216,4 +220,7 @@ def main():
 
 
 if __name__ == "__main__":
+    # Diagnostics must not fail on non-ASCII manuscript paths or host locales.
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main())

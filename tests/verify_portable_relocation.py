@@ -66,6 +66,16 @@ def main():
         assert all(digest(moved / name) == value for name, value in sources.items())
         assert digest(moved / "build/thesis.pdf") == digest(ROOT / "build/thesis.pdf")
         print("Corruption rejected without downloads; explicit setup restored locked font and preserved manuscript.")
+        # An ordinary unfinished manuscript must not prevent environment repair.
+        chapter = moved / "src/chapters/01-introduction.typ"
+        chapter.write_text("#this_function_does_not_exist()", encoding="utf-8")
+        unfinished = digest(chapter)
+        font.write_bytes(b"corrupted test fixture")
+        subprocess.run([str(exe), "-I", "tools/portable_editor.py", "--no-open"],
+                       cwd=moved, check=True, timeout=240)
+        assert digest(chapter) == unfinished
+        assert font.read_bytes() == original
+        print("Repair succeeds even with an unfinished manuscript.")
 
 
 if __name__ == "__main__":
