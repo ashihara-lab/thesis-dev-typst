@@ -1,0 +1,38 @@
+"""Rebuild a source distribution without repository history or cached tooling."""
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from package_release import package
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+output = Path(sys.argv[1]).resolve()
+reference = Path(sys.argv[2]).resolve()
+first = package(output)
+with tempfile.TemporaryDirectory(prefix="typst-release-") as temporary:
+    temp = Path(temporary)
+    second = package(temp / "repeat")
+    assert sha(first) == sha(second), "Repeated source ZIP differs"
+    with zipfile.ZipFile(first) as archive:
+        archive.extractall(temp / "extract")
+    root, = (temp / "extract").iterdir()
+    for name in (".git", "build", ".tools", "fonts"):
+        assert not (root / name).exists(), name
+    subprocess.run([sys.executable, str(root / "tools/project.py"), "init"], cwd=root, check=True, timeout=240)
+    expected = json.loads((reference / "pdf-sha256.json").read_text(encoding="utf-8"))
+    for name, digest in expected.items():
+        assert sha(root / "build" / name) == digest, f"Packaged source output differs: {name}"
+    for name in ("guide.pdf", "thesis.pdf", "cover.pdf", "spine.pdf"):
+        shutil.copy2(root / "build" / name, output / name)
+shutil.copy2(reference / "pdf-sha256.json", output / "pdf-sha256.json")
+shutil.copy2(reference / "performance/report.json", output / "performance-report.json")
+print("Release package passed: clean archive initialization and all four PDF hashes match.")

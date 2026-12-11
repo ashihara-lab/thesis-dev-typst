@@ -3,7 +3,7 @@
 ## 全体の流れ
 
 1. Python 3.10 以上と VS Code を用意する．Git で履歴を管理する場合は Git も導入する．
-2. このテンプレートから自分専用の非公開リポジトリを作成し，clone する（Git が不要なら ZIP を展開してもよい）．
+2. 配布用ZIPを展開するか，自分専用の非公開リポジトリを作成して clone する．
 3. VS Code の「フォルダーを開く」でリポジトリのルートを開く．
 4. 推奨拡張機能 Tinymist をインストールする．
 5. ターミナルまたは VS Code のタスクから初期化する．
@@ -30,7 +30,7 @@ Typst: Initialize で初期化，Typst: Check environment で環境確認，Typs
 全 PDF を更新したいときは Typst: Build all PDFs．
 Typst: Watch thesis は固定 CLI による PDF 更新であり，Tinymist のインタラクティブプレビューとは別である．
 
-Tinymist の GUI・設定・引用補完の動作は実機未検証．GUI を使わずとも CLI で執筆・ビルドできる．
+src/main.typ を開き，Typst Pin Main を実行してから Typst Preview: の候補を選ぶ．別の文書を開く場合は Typst Unpin Main を実行する．詳細は [GUI実機検証](gui-checklist.md)．Tinymist の GUI・設定・引用補完の動作は実機未検証．GUI を使わずとも CLI で執筆・ビルドできる．
 
 ## 依存物とエラー
 

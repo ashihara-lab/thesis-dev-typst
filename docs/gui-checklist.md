@@ -1,0 +1,28 @@
+# GUI実機検証
+
+CIでの固定CLIビルドとGUI操作の成功は区別する．以下は実機で確認する項目であり，未実施である．
+
+## VS Code + Tinymist
+
+公式資料（2026-12-11 確認）：https://myriad-dreamin.github.io/tinymist/frontend/vscode.html
+設定： https://myriad-dreamin.github.io/tinymist/feature/compiler-settings.html
+
+1. 展開したルートフォルダーを VS Code で開き，Tinymist をインストール．
+2. Tasks: Run Task から Typst: Initialize を実行．生成された guide.pdf を開く．
+3. src/main.typ を開き，コマンドパレットから Typst Pin Main を実行．Typst Preview: の候補からプレビューを開始．
+4. src/chapters/01-introduction.typ を編集し，本文全体のプレビュー更新と双方向のソース移動を確認．変更を戻す．
+5. 既定ビルドタスクで thesis.pdf が更新されることを確認．
+6. ガイドを編集・プレビューする際には main の pin を解除し，guide.typ を選択．執筆に戻るときは main.typ を再度 pin する．pin はエディタ再起動後に必要になる場合がある．
+7. Typst: Watch thesis を起動して編集でPDFが更新されるか確認し，停止する．
+
+確認記録：OS，CPU，VS Code/Tinymistのバージョン，使用したコミット，実施結果，エラー全文．内蔵コンパイラは固定CLIと同じとは限らない．
+
+## Zotero
+
+1. 試験用コレクションを Better BibLaTeX 形式で Keep updated により references.bib に出力．
+2. 既存の引用キーと対応する文献を用意するか，本文のサンプル引用キーを変更．
+3. 新規文献を追加し，ファイルが更新されることを確認．
+4. Tinymist の引用補完・プレビュー更新，固定CLIのビルドで新規文献が表示されることを確認．
+5. 文献情報を変更し，再生成されたPDFに反映されることを確認．
+
+実際の学生の論文を使わず，公開文献の試験用コレクションで行う．
