@@ -18,5 +18,7 @@
 #include "guide/01-start.typ"
 #include "guide/02-examples.typ"
 #include "guide/03-science.typ"
-#bibliography("guide/examples.bib", title: [参考文献], style: "ieee")
+#include "guide/04-references.typ"
+#pagebreak(weak: true)
+#bibliography("guide/examples.bib", title: [参考文献], style: "template/thesis-numeric.csl")
 ]

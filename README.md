@@ -35,7 +35,7 @@ VS Code で src/guide.typ または src/main.typ を開き，Tinymist の Previe
 - src/references/references.bib：Zotero / Better BibTeX の出力先
 - src/guide.typ：独立した使用ガイドのエントリーポイント
 
-参考文献は Zotero の Better BibLaTeX 自動エクスポート（Keep updated）で管理する．既存の引用キーを利用し，本文では @citation-key と記述する．文献データの全項目の互換性は未検証です．
+参考文献は Zotero の Better BibLaTeX 自動エクスポート（Keep updated）で管理する．既存の引用キーを利用し，本文では @citation-key と記述する．既定の引用スタイルは独自 CSL（引用順の番号，連続番号圧縮，DOI 表示）です．詳細は [Zotero 連携](docs/zotero.md) を参照してください．すべての Better BibLaTeX フィールドの互換性や GUI の動作は未検証です．
 
 詳細は [設計仕様](docs/DESIGN.md)，[環境構築](docs/setup.md)，[開発計画](docs/ROADMAP.md) を参照．
 
