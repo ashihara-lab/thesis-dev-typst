@@ -50,11 +50,4 @@ Tinymist の対話的プレビューと watch は別の仕組みである．提�
 - 印刷所指定の寸法と背表紙の向きを確認したか（製本時）．
 - 提出先の PDF 標準やファイル名の制約を確認したか．
 
-== 公式情報
-
-- Typst の言語仕様・チュートリアル： https://typst.app/docs/
-- VS Code： https://code.visualstudio.com/docs
-- Zotero： https://www.zotero.org/support/
-- Better BibTeX： https://retorque.re/zotero-better-bibtex/
-
-本ガイドは開発中のテンプレートに対応している．提出要領や GUI の変更に対して自動的に適合することを保証するものではない．
+公式資料は #link("https://typst.app/docs/")[Typst]，#link("https://code.visualstudio.com/docs")[VS Code]，#link("https://www.zotero.org/support/")[Zotero]，#link("https://retorque.re/zotero-better-bibtex/")[Better BibTeX] を参照する．
