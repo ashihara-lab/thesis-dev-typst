@@ -12,9 +12,9 @@ print(text)
 compact = re.sub(r"\s+", "", text).replace("–", "-").replace("−", "-").replace("—", "-")
 for expected in (
     "First[1]", "Second[2]", "Third[3]", "Fourth[4]",
-    "Cluster[1-3]", "Separated[1,4]",
+    "Cluster[1-3]", "Separated[1,4]", "Locator[2,p.7]",
     "ZetaCO2spectroscopy", "FixtureJournal", "https://doi.org/10.0000/fixture-zeta",
-    "AlphaOpticalMethods", "BetaIRMethods", "GammaThesis",
+    "AlphaOpticalMethods", "BetaIRMethods", "GammaThesis", "FixtureUniversity",
     "2024", "Müller", "García",
 ):
     assert expected in compact, f"Missing expected output: {expected}"

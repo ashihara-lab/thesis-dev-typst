@@ -14,4 +14,6 @@ Cluster @zeta2024 @alpha2020 @beta2021.
 
 Separated @zeta2024 @gamma2022.
 
+Locator @alpha2020[p. 7].
+
 #bibliography("fixtures/bibliography.bib", style: "../src/template/thesis-numeric.csl", title: [Reference fixture])

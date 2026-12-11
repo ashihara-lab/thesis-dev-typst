@@ -9,7 +9,7 @@
   </info>
   <macro name="author">
     <names variable="author">
-      <name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="always"/>
+      <name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="contextual"/>
       <substitute><names variable="editor"/></substitute>
     </names>
   </macro>
@@ -35,12 +35,22 @@
           <text variable="page" prefix="pp. "/>
         </group>
       </else-if>
+      <else-if type="thesis report" match="any">
+        <group delimiter=", ">
+          <text variable="genre"/>
+          <choose>
+            <if variable="publisher"><text variable="publisher"/></if>
+            <else><text variable="authority"/></else>
+          </choose>
+          <text variable="publisher-place"/>
+        </group>
+      </else-if>
       <else>
         <group delimiter=", ">
           <text variable="genre"/>
           <text variable="publisher"/>
           <text variable="publisher-place"/>
-          <text variable="edition" suffix=" ed."/>
+          <number variable="edition" form="ordinal" suffix=" ed."/>
         </group>
       </else>
     </choose>
@@ -48,7 +58,10 @@
   <citation collapse="citation-number">
     <sort><key variable="citation-number"/></sort>
     <layout prefix="[" suffix="]" delimiter=", ">
-      <text variable="citation-number"/>
+      <group delimiter=", ">
+        <text variable="citation-number"/>
+        <text variable="locator"/>
+      </group>
     </layout>
   </citation>
   <bibliography second-field-align="flush" entry-spacing="1" line-spacing="1">
