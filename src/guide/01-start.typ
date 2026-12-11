@@ -48,4 +48,4 @@ src/
 
 章ファイルを開いて右上のプレビューボタンを押すと，保存時にライブプレビューが更新される．左下の Build ボタンは章・ガイド・全文を開いているファイルに応じて生成する．生成 PDF を自動表示しない．全文を明示的に生成する VS Code の既定ビルドタスクは Windows/Linux では Ctrl+Shift+B，macOS では Cmd+Shift+B で実行できる．提出用 PDF の正本は固定 CLI から得る．Tinymist の内蔵コンパイラは固定版と異なる可能性がある．
 
-OS 別手順は `docs/setup.md` から参照できる．Apple Silicon Mac では初回起動・ライブプレビュー・ビルド UI を実機確認済み．完全オフラインでの再起動と Windows GUI は未確認である．
+OS 別手順は `docs/setup.md` から参照できる．Apple Silicon Mac では初回起動・ライブプレビュー・ビルド UI を実機確認済み．Wi-Fi 切断後の再起動・プレビュー・ビルドも利用者が確認済み．Windows GUI は未確認である．
