@@ -16,6 +16,12 @@
   #introduction
   #import "chapters/02-theory.typ": chapter-body as theory
   #theory
+  #import "chapters/03-experiment.typ": chapter-body as experiment
+  #experiment
+  #import "chapters/04-results.typ": chapter-body as results
+  #results
+  #import "chapters/05-conclusion.typ": chapter-body as conclusion
+  #conclusion
 
   #pagebreak(weak: true)
   #include "backmatter/acknowledgements.typ"
@@ -27,4 +33,5 @@
   #chapter-format.update("A")
   #set heading(numbering: "A.1")
   #include "backmatter/appendix.typ"
+  #include "backmatter/appendix-b.typ"
 ]

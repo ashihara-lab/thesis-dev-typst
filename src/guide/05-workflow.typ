@@ -2,7 +2,7 @@
 
 == 章の追加と並べ替え
 
-`src/templates/chapter.typ` を `src/chapters/03-experiment.typ` などにコピーする．chapter-body の内部に見出し，ラベル，本文を書く．次に `main.typ` の main-matter 内に import と本文の挿入を追加する．
+`src/templates/chapter.typ` を `src/chapters/06-extra-experiment.typ` などにコピーする．chapter-body の内部に見出し，ラベル，本文を書く．次に `main.typ` の main-matter 内に import と本文の挿入を追加する．
 
 ```typ
 #main-matter[
@@ -10,7 +10,8 @@
   #introduction
   #import "chapters/02-theory.typ": chapter-body as theory
   #theory
-  #import "chapters/03-experiment.typ": chapter-body as experiment
+  // 既存の第3〜5章をここに配置する．
+  #import "chapters/06-extra-experiment.typ": chapter-body as experiment
   #experiment
   // 謝辞・参考文献・付録はこの後に置く
 ]

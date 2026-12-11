@@ -74,7 +74,7 @@ def main():
         replace_once(meta, 'author: "著者名"', 'author: "Test Author"')
         replace_once(meta, 'spine-width: 12mm', 'spine-width: 16mm')
         replace_once(meta, 'bleed: 0mm', 'bleed: 2mm')
-        new_chapter = src / "chapters/03-experiment.typ"
+        new_chapter = src / "chapters/06-extra-experiment.typ"
         shutil.copy2(src / "templates/chapter.typ", new_chapter)
         replace_once(new_chapter, '章のタイトル <chap-new>', '実験検証 <chap-experiment>')
         added = """$ x = 3 $ <eq-experiment>
@@ -91,14 +91,14 @@ Reference: @studentfixture2026.
 """
         replace_once(new_chapter, "\n]\n", "\n" + added + "\n]\n")
         shutil.copy2(src / "guide/assets/optics-demo.svg", src / "figures/student.svg")
-        new_appendix = src / "backmatter/appendix-b.typ"
+        new_appendix = src / "backmatter/appendix-c.typ"
         shutil.copy2(src / "templates/appendix.typ", new_appendix)
         replace_once(new_appendix, '付録のタイトル <app-new>', '追加検証 <app-second>')
         with new_appendix.open("a", encoding="utf-8") as stream:
             stream.write("\n$ y = 2 $ <eq-appendix-b>\n\nAppendix check: #ref(<eq-appendix-b>, supplement: none).\n")
         main = src / "main.typ"
-        replace_once(main, '#theory', '#theory\n  #import "chapters/03-experiment.typ": chapter-body as experiment\n  #experiment')
-        replace_once(main, '#include "backmatter/appendix.typ"', '#include "backmatter/appendix.typ"\n  #include "backmatter/appendix-b.typ"')
+        replace_once(main, '#conclusion', '#conclusion\n  #import "chapters/06-extra-experiment.typ": chapter-body as experiment\n  #experiment')
+        replace_once(main, '#include "backmatter/appendix-b.typ"', '#include "backmatter/appendix-b.typ"\n  #include "backmatter/appendix-c.typ"')
         bib = src / "references/references.bib"
         with bib.open("a", encoding="utf-8") as stream:
             stream.write("\n@article{studentfixture2026, author={Test, Author}, title={Student Workflow Fixture}, journaltitle={Fixture Journal}, date={2026}}\n")
@@ -108,8 +108,8 @@ Reference: @studentfixture2026.
         assert digest(build / "thesis.pdf") != initial_hash, "Thesis did not update"
         thesis = extracted(build / "thesis.pdf")
         for expected in ("修士論文", "分光試験", "OpticalTest", "TestAuthor", "実験検証",
-                         "Equationcheck:(2.1)", "Localequation:(3.1)",
-                         "Localfigure:3.1", "Localtable:3.1", "Appendixcheck:(B.1)",
+                         "Equationcheck:(2.1)", "Localequation:(6.1)",
+                         "Localfigure:6.1", "Localtable:6.1", "Appendixcheck:(C.1)",
                          "StudentWorkflowFixture"):
             assert expected in thesis, f"Missing rendered content: {expected}"
         assert "博士論文" not in thesis

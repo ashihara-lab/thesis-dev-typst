@@ -1,7 +1,9 @@
-= 補足資料 <app-supplement>
+= 補足理論 <app-supplement>
 
-本文で省略した導出や追加データを記述する．
+== 線形状の半値全幅
 
-$ a^2 + b^2 = c^2 $ <eq-app>
+ローレンツ関数のピークの半分となる波数差 $delta x$ は
 
-付録の数式を参照する例：@eq-app．
+$ gamma^2 / ((delta x)^2 + gamma^2) = 1/2 $ <eq-app>
+
+を満たす．@eq-app より $delta x = plus.minus gamma$ であり，半値全幅は $2 gamma$ となる．
