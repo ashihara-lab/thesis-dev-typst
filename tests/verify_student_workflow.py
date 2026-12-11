@@ -36,8 +36,10 @@ def run(root, *args, expect_success=True):
         [sys.executable, str(root / "tools/project.py"), *args],
         cwd=root, capture_output=True, timeout=120,
     )
-    print(result.stdout.decode("utf-8", errors="replace"), end="")
-    print(result.stderr.decode("utf-8", errors="replace"), end="")
+    sys.stdout.buffer.write(result.stdout)
+    sys.stdout.buffer.flush()
+    sys.stderr.buffer.write(result.stderr)
+    sys.stderr.buffer.flush()
     assert (result.returncode == 0) == expect_success, (args, result.returncode)
     return result
 
