@@ -27,7 +27,7 @@ class EditorConfigTests(unittest.TestCase):
         task = defaults[0]
         self.assertEqual(task["label"], "Typst: Build thesis")
         self.assertEqual(task["command"], "python3")
-        self.assertEqual(task["args"], ["tools/project.py", "build", "thesis", "--strict"])
+        self.assertEqual(task["args"], ["tools/project.py", "build", "thesis", "--strict", "--open"])
         self.assertEqual(task["windows"]["command"], "py")
         self.assertEqual(task["windows"]["args"], ["-3", *task["args"]])
         chapter_button = buttons[1]
@@ -35,7 +35,7 @@ class EditorConfigTests(unittest.TestCase):
         self.assertEqual(chapter_button["args"], ["Typst: Build chapter"])
         self.assertTrue(chapter_button["saveAll"])
         chapter = next(t for t in config("tasks.json")["tasks"] if t["label"] == "Typst: Build chapter")
-        self.assertEqual(chapter["args"], ["tools/project.py", "chapter", "--file", "${file}"])
+        self.assertEqual(chapter["args"], ["tools/project.py", "chapter", "--file", "${file}", "--open"])
         self.assertEqual(chapter["windows"]["args"], ["-3", *chapter["args"]])
 
 if __name__ == "__main__":

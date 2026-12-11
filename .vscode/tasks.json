@@ -51,7 +51,8 @@
         "tools/project.py",
         "build",
         "thesis",
-        "--strict"
+        "--strict",
+        "--open"
       ],
       "windows": {
         "command": "py",
@@ -60,7 +61,8 @@
           "tools/project.py",
           "build",
           "thesis",
-          "--strict"
+          "--strict",
+          "--open"
         ]
       },
       "options": {
@@ -80,7 +82,8 @@
         "tools/project.py",
         "chapter",
         "--file",
-        "${file}"
+        "${file}",
+        "--open"
       ],
       "windows": {
         "command": "py",
@@ -89,7 +92,8 @@
           "tools/project.py",
           "chapter",
           "--file",
-          "${file}"
+          "${file}",
+          "--open"
         ]
       },
       "options": {
@@ -128,7 +132,8 @@
         "tools/project.py",
         "build",
         "guide",
-        "--strict"
+        "--strict",
+        "--open"
       ],
       "windows": {
         "command": "py",
@@ -137,7 +142,8 @@
           "tools/project.py",
           "build",
           "guide",
-          "--strict"
+          "--strict",
+          "--open"
         ]
       },
       "options": {
