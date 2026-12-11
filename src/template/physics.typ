@@ -7,9 +7,9 @@
 #let bra(x) = $lr(\u{27e8} #x \u{007c})$
 #let ket(x) = $lr(\u{007c} #x \u{27e9})$
 #let braket(x, y) = $lr(\u{27e8} #x \u{007c} #y \u{27e9})$
-#let matrix-element(x, op, y) = $lr(\u{27e8} #x \u{007c} #op \u{007c} #y \u{27e9})$
-#let real-part = math.op("Re")
-#let imag-part = math.op("Im")
+#let matrixelement(x, op, y) = $lr(\u{27e8} #x \u{007c} #op \u{007c} #y \u{27e9})$
+#let realpart = math.op("Re")
+#let imagpart = math.op("Im")
 
 // Format user-supplied values as written (strings retain trailing zeroes).
 // Unit can be text or inline content containing superscripts, e.g. [cm#super[−1]].
@@ -43,3 +43,5 @@
     if charge != none { super(charge) }
   })
 }
+
+#let partialderiv = partial-deriv

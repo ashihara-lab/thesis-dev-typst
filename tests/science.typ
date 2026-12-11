@@ -7,11 +7,11 @@
 
 $ ket(psi) = sum_n c_n ket(n) $
 $ bra(psi) ket(psi) = braket(psi, psi) = 1 $
-$ matrix-element(e, H, g) $
+$ matrixelement(e, H, g) $
 $ i ℏ deriv(rho, t) = commutator(H, rho) $
-$ real-part(z) + i imag-part(z) $
+$ realpart(z) + i imagpart(z) $
 $ nabla dot vector(D) &= rho, \
-  nabla times vector(H) &= vector(J) + partial-deriv(vector(D), t) $ <eq-field>
+  nabla times vector(H) &= vector(J) + partialderiv(vector(D), t) $ <eq-field>
 
 #quantity("4.50", "µm", uncertainty: "0.05")
 #quantity(scientific("1.20", 9), "V/m")

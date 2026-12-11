@@ -9,19 +9,19 @@ Typst 標準の数式記法を優先し，文書固有の規約だけを独自�
 
 ```typst
 $ ket(psi) = sum_n c_n ket(n) $
-$ matrix-element(e, H, g) $
+$ matrixelement(e, H, g) $
 $ i ℏ deriv(rho, t) = commutator(H, rho) $
 ```
 
 $ ket(psi) = sum_n c_n ket(n) $
-$ matrix-element(e, H, g) $
+$ matrixelement(e, H, g) $
 $ i ℏ deriv(rho, t) = commutator(H, rho) $
 
 複数行の式は整列位置を `&` で指定する．
 
 $ nabla dot vector(D) &= rho,
   \
-  nabla times vector(H) &= vector(J) + partial-deriv(vector(D), t) $ <eq-maxwell>
+  nabla times vector(H) &= vector(J) + partialderiv(vector(D), t) $ <eq-maxwell>
 
 @eq-maxwell のように式全体を参照できる．行列の例：
 
