@@ -57,6 +57,11 @@ jobs:
         shell: cmd
         run: tools\portable-bootstrap.cmd --check-only
       - if: runner.os != 'Windows'
+        run: bash tools/portable-bootstrap.sh --diagnose
+      - if: runner.os == 'Windows'
+        shell: cmd
+        run: tools\portable-bootstrap.cmd --diagnose
+      - if: runner.os != 'Windows'
         run: .tools/portable/python/bin/python3 -I tests/verify_portable_relocation.py
       - if: runner.os == 'Windows'
         shell: cmd

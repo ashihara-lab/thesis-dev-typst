@@ -30,7 +30,7 @@ target="$base/python"
 exe="$target/bin/python3"
 marker="$target/.archive-sha256"
 mode="${1:-}"
-case "$mode" in ""|--no-open|--check-only|--open-only) ;; *) echo "Unknown option: $mode" >&2; exit 1 ;; esac
+case "$mode" in ""|--no-open|--check-only|--open-only|--diagnose) ;; *) echo "Unknown option: $mode" >&2; exit 1 ;; esac
 mkdir -p "$base"
 if [ -d "$target" ]; then
     if [ ! -x "$exe" ] || [ ! -f "$marker" ] || [ "$(cat "$marker")" != "$digest" ]; then
@@ -38,7 +38,7 @@ if [ -d "$target" ]; then
         exit 1
     fi
 else
-    if [[ "$mode" == --check-only || "$mode" == --open-only ]]; then
+    if [[ "$mode" == --check-only || "$mode" == --open-only || "$mode" == --diagnose ]]; then
         echo "Run setup first." >&2; exit 1
     fi
     guard="$base/.python-install-lock"
@@ -53,9 +53,10 @@ else
     [ "$actual" = "$digest" ] || { echo "Python archive SHA-256 mismatch" >&2; exit 1; }
     tar -xzf "$archive" -C "$stage"
     [ -x "$stage/python/bin/python3" ] || { echo "Unexpected Python archive layout" >&2; exit 1; }
-    "$stage/python/bin/python3" -I -c 'import sys; assert ".".join(map(str,sys.version_info[:3])) == sys.argv[1]' "$version"
+    "$stage/python/bin/python3" -I -B -c 'import sys; assert ".".join(map(str,sys.version_info[:3])) == sys.argv[1]' "$version"
     printf '%s\n' "$digest" > "$stage/python/.archive-sha256"
+    "$stage/python/bin/python3" -I -B tools/runtime_integrity.py seal "$stage/python"
     mv -- "$stage/python" "$target"
 fi
-"$exe" -I -c 'import sys; assert ".".join(map(str,sys.version_info[:3])) == sys.argv[1]' "$version"
-if [ -n "$mode" ]; then "$exe" -I tools/portable_editor.py "$mode"; else "$exe" -I tools/portable_editor.py; fi
+"$exe" -I -B -c 'import sys; assert ".".join(map(str,sys.version_info[:3])) == sys.argv[1]' "$version"
+if [ -n "$mode" ]; then "$exe" -I -B tools/portable_editor.py "$mode"; else "$exe" -I -B tools/portable_editor.py; fi

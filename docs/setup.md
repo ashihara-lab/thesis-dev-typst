@@ -19,3 +19,7 @@
 固定環境は .tools/，フォントは fonts/，生成PDFは build/ に置く．原稿は src/ にある．通常起動は取得を行わない．専用エディタを完全に閉じて Setup を再実行すれば，破損した固定 Typst・フォントは検証後に置き換わる．Python・VS Code本体・拡張機能の破損で停止した場合は，エディタを閉じた状態で .tools/portable/ の該当する python，editor，extensions をプロジェクト外へ退避してから Setup を実行する．editor-data は個別の設定なので残す．中断で残ったインストールロックは実行中のセットアップがないことを確認した上でのみ除去する．ハッシュ検査を無効化しない．原稿を削除しない．
 
 [設計・検証状況](portable-environment.md)．
+
+## 詳細診断
+
+macOS/Linux は `/bin/bash tools/portable-bootstrap.sh --diagnose`，Windows は `tools\\portable-bootstrap.cmd --diagnose` を展開先で実行する．取得直後の Python・VS Code・Tinymist のファイル一覧と SHA-256 を照合する（新規生成の Python バイトコードキャッシュは例外）．ローカルの診断情報は偶発的な破損の検出用であり，悪意あるローカル改変を保証するものではない．診断はダウンロードしない．実行不能な Python は診断も実行できないため，専用エディタを閉じて該当 Python ディレクトリのみ退避後，Setup を実行する．

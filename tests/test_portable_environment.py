@@ -83,3 +83,36 @@ class PortableTests(unittest.TestCase):
             self.assertEqual(task["windows"]["command"], "${workspaceFolder}/.tools/portable/python/python.exe")
             self.assertEqual(task["args"][0], "-I")
             self.assertEqual(task["windows"]["args"][0], "-I")
+
+    def test_inventory_detects_changed_missing_and_extra_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            a = root / "a"
+            a.write_bytes(b"original")
+            editor.integrity.seal(root)
+            editor.integrity.verify(root)
+            with self.assertRaises(RuntimeError):
+                editor.integrity.seal(root)
+            a.write_bytes(b"damage")
+            with self.assertRaisesRegex(RuntimeError, "changed="):
+                editor.integrity.verify(root)
+            a.write_bytes(b"original")
+            (root / "extra").touch()
+            with self.assertRaisesRegex(RuntimeError, "extra="):
+                editor.integrity.verify(root)
+            (root / "extra").unlink()
+            a.unlink()
+            with self.assertRaisesRegex(RuntimeError, "missing="):
+                editor.integrity.verify(root)
+
+    def test_python_generated_cache_does_not_invalidate_inventory(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "runtime").touch()
+            editor.integrity.seal(root)
+            cache = root / "__pycache__"
+            cache.mkdir()
+            (cache / "generated.pyc").touch()
+            editor.integrity.verify(root, allow_python_cache=True)
+            with self.assertRaises(RuntimeError):
+                editor.integrity.verify(root)

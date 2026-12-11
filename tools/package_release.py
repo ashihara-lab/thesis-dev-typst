@@ -25,7 +25,7 @@ REQUIRED = {"LICENSE", "VERSION", "README.md", "AGENTS.md", "toolchain.json",
             "src/guide.typ", ".vscode/settings.json", ".github/workflows/build.yml",
             "Setup-macOS.command", "Setup-Windows.cmd", "Open-macOS.command", "Open-Windows.cmd",
             "portable-lock.json", "portable-python.tsv", "tools/portable-bootstrap.sh",
-            "tools/portable-bootstrap.cmd", "tools/portable_editor.py"}
+            "tools/portable-bootstrap.cmd", "tools/portable_editor.py", "tools/runtime_integrity.py"}
 
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)

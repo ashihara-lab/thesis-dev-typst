@@ -76,6 +76,15 @@ def main():
         assert digest(chapter) == unfinished
         assert font.read_bytes() == original
         print("Repair succeeds even with an unfinished manuscript.")
+        # Detect a modified extension file without running an unverified editor.
+        extension, = (moved / ".tools/portable/extensions").glob("myriad-dreamin.tinymist-*")
+        package = extension / "package.json"
+        package.write_bytes(package.read_bytes() + b"\n ")
+        failed = subprocess.run([str(exe), "-I", "tools/portable_editor.py", "--diagnose"],
+                                cwd=moved, env=env, capture_output=True, timeout=180)
+        assert failed.returncode != 0
+        assert b"Runtime integrity mismatch" in failed.stderr, failed.stderr
+        print("Detailed diagnosis rejected a modified installed extension file.")
 
 
 if __name__ == "__main__":

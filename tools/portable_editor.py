@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -18,6 +19,10 @@ BASE = ROOT / ".tools/portable"
 EDITOR = BASE / "editor"
 DATA = BASE / "editor-data"
 EXTENSIONS = BASE / "extensions"
+
+_integrity_spec = importlib.util.spec_from_file_location("runtime_integrity", Path(__file__).with_name("runtime_integrity.py"))
+integrity = importlib.util.module_from_spec(_integrity_spec)
+_integrity_spec.loader.exec_module(integrity)
 
 
 def platform_key():
@@ -136,6 +141,7 @@ def install_editor(spec):
         elif not (unpack / "bin/code").is_file():
             raise RuntimeError("Unexpected Linux VS Code archive layout")
         (unpack / ".archive-sha256").write_text(spec["sha256"] + "\n", encoding="ascii")
+        integrity.seal(unpack)
         unpack.rename(EDITOR)
 
 
@@ -157,11 +163,39 @@ def extension_ids():
     return {line.strip().lower() for line in output.splitlines() if "@" in line}
 
 
-def check(lock):
+def extension_root(lock):
+    """Identify only the pinned Tinymist installation, not mutable registry files."""
+    expected = lock["versions"]["tinymist"]
+    matches = []
+    for path in EXTENSIONS.iterdir():
+        if not path.is_dir() or not path.name.lower().startswith("myriad-dreamin.tinymist-"):
+            continue
+        package = json.loads((path / "package.json").read_text(encoding="utf-8"))
+        if (package.get("publisher", "").lower(), package.get("name", "").lower(),
+                package.get("version")) == ("myriad-dreamin", "tinymist", expected):
+            matches.append(path)
+    if len(matches) != 1:
+        raise RuntimeError(f"Expected exactly one pinned Tinymist directory, found {matches}")
+    return matches[0]
+
+
+def verify_runtime(lock):
+    # Run before invoking the editor for detailed diagnostics.
+    integrity.verify(BASE / "python", allow_python_cache=True)
+    integrity.verify(EDITOR)
+    integrity.verify(extension_root(lock))
+
+
+def check(lock, *, deep=False):
     spec = lock["platforms"][platform_key()]
     marker = EDITOR / ".archive-sha256"
     if not marker.is_file() or marker.read_text().strip() != spec["editor"]["sha256"]:
         raise RuntimeError("Editor not initialized; run setup")
+    for path in (BASE / "python", EDITOR, extension_root(lock)):
+        if not (path / integrity.MANIFEST).is_file():
+            raise RuntimeError(f"Missing runtime inventory in {path}; rebuild this component")
+    if deep:
+        verify_runtime(lock)
     version = code("--version", capture=True).stdout.splitlines()[0].strip()
     if version != lock["versions"]["editor"]:
         raise RuntimeError(f"Unexpected editor version: {version}")
@@ -182,6 +216,7 @@ def setup(lock):
         command = "setup" if initialized.is_file() else "init"
         subprocess.run([sys.executable, "-I", str(ROOT / "tools/project.py"), command], cwd=ROOT, check=True)
         install_editor(spec["editor"])
+        integrity.verify(EDITOR)
         configure()
         expected = "myriad-dreamin.tinymist@" + lock["versions"]["tinymist"]
         ids = extension_ids()
@@ -192,7 +227,8 @@ def setup(lock):
                 path = Path(name) / "tinymist.vsix"
                 download(spec["tinymist"], path)
                 code("--install-extension", str(path), timeout=300)
-        check(lock)
+                integrity.seal(extension_root(lock))
+        check(lock, deep=True)
         initialized.write_text("1\n", encoding="ascii")
     finally:
         guard.rmdir()
@@ -204,14 +240,15 @@ def main():
     group.add_argument("--no-open", action="store_true")
     group.add_argument("--check-only", action="store_true")
     group.add_argument("--open-only", action="store_true")
+    group.add_argument("--diagnose", action="store_true", help="Verify all recorded installed runtime files without downloading")
     args = parser.parse_args()
     try:
         lock = load_lock()
-        if args.check_only or args.open_only:
-            check(lock)
+        if args.check_only or args.open_only or args.diagnose:
+            check(lock, deep=args.diagnose)
         else:
             setup(lock)
-        if not args.no_open and not args.check_only:
+        if not args.no_open and not args.check_only and not args.diagnose:
             code("--new-window", str(ROOT))
     except (OSError, KeyError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         print(f"Portable setup failed: {exc}", file=sys.stderr)
