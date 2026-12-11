@@ -17,13 +17,17 @@ ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_ROOT = {"README.md", "LICENSE", "VERSION", "AGENTS.md",
                 ".gitignore", ".gitattributes", ".editorconfig",
                 "toolchain.json", "toolchain-checksums.json",
-                "Setup-macOS.command", "Setup-Windows.cmd"}
+                "Setup-macOS.command", "Setup-Windows.cmd", "Open-macOS.command", "Open-Windows.cmd", "portable-lock.json", "portable-python.tsv"}
 ALLOWED_DIRS = {"src", "docs", "tools", "tests", ".vscode", ".github"}
+DOCUMENTATION_IMAGES = {"docs/gatekeeper-settings.png", "docs/gatekeeper-confirmation.png"}
 ALLOWED_SUFFIXES = {".typ", ".bib", ".csl", ".md", ".py", ".json", ".svg", ".yml", ".yaml"}
 REQUIRED = {"LICENSE", "VERSION", "README.md", "AGENTS.md", "toolchain.json",
             "toolchain-checksums.json", "tools/project.py", "src/main.typ",
             "src/guide.typ", ".vscode/settings.json", ".github/workflows/build.yml",
-            "Setup-macOS.command", "Setup-Windows.cmd", "tools/setup_student.py"}
+            "Setup-macOS.command", "Setup-Windows.cmd", "Open-macOS.command", "Open-Windows.cmd",
+            "portable-lock.json", "portable-python.tsv", "tools/portable-bootstrap.sh",
+            "tools/portable-bootstrap.cmd", "tools/portable_editor.py", "tools/runtime_integrity.py",
+            "tools/bundle_buttons.py", "tools/build-buttons/package.json", "tools/build-buttons/extension.js", "tools/build-buttons/README.md"}
 
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
@@ -39,13 +43,17 @@ def source_entries():
         p = PurePosixPath(path)
         if mode not in ("100644", "100755") or kind != "blob":
             raise RuntimeError(f"Unexpected non-regular tracked entry: {path}")
-        if not (path in ALLOWED_ROOT or
+        if not (path in ALLOWED_ROOT or path in DOCUMENTATION_IMAGES or path in {"tools/portable-bootstrap.sh", "tools/portable-bootstrap.cmd", "tools/build-buttons/extension.js", "tests/test_build_buttons.js"} or
                 (p.parts[0] in ALLOWED_DIRS and p.suffix in ALLOWED_SUFFIXES)):
             raise RuntimeError(f"Unexpected tracked path; review before packaging: {path}")
         if any(part in ("build", "fonts", ".tools", "__pycache__", ".git") for part in p.parts):
             raise RuntimeError(f"Forbidden distribution path: {path}")
         files[path] = git("cat-file", "blob", object_id)
-    assert REQUIRED <= files.keys(), REQUIRED - files.keys()
+    required = REQUIRED | DOCUMENTATION_IMAGES
+    assert required <= files.keys(), required - files.keys()
+    for path in DOCUMENTATION_IMAGES:
+        if not files[path].startswith(b"\x89PNG\r\n\x1a\n"):
+            raise RuntimeError(f"Invalid documentation PNG: {path}")
     return files
 
 def package(output_dir):
@@ -60,7 +68,7 @@ def package(output_dir):
         for path, data in sorted(files.items()):
             info = zipfile.ZipInfo(f"{prefix}/{path}", date_time=(1980, 1, 1, 0, 0, 0))
             info.create_system = 3
-            info.external_attr = (0o100755 if path == "Setup-macOS.command" else 0o100644) << 16
+            info.external_attr = (0o100755 if path in {"Setup-macOS.command", "Open-macOS.command", "tools/portable-bootstrap.sh"} else 0o100644) << 16
             info.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(info, data, compresslevel=9)
     with zipfile.ZipFile(archive) as z:

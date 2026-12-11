@@ -1,0 +1,107 @@
+{
+  "platforms": {
+    "linux-arm64": {
+      "editor": {
+        "sha256": "da733228572e9031031a526a2a548a0bc11ad2267d4268f4e2762173a5204c34",
+        "url": "https://update.code.visualstudio.com/1.149.1/linux-arm64/stable"
+      },
+      "python": {
+        "sha256": "fdb94d83c9ed36154a565c30d05707a355c339e1a58073ce0f0d50cf626faa3a",
+        "size": 45217864,
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261210/cpython-3.11.18%2B20261210-aarch64-unknown-linux-gnu-install_only.tar.gz"
+      },
+      "tinymist": {
+        "sha256": "14c31ed22627bf6d47c0a9133c83080f8f56824c4eea3529e85ac79390c1b6d9",
+        "size": 32803436,
+        "url": "https://github.com/Myriad-Dreamin/tinymist/releases/download/v0.15.8/tinymist-linux-arm64.vsix"
+      }
+    },
+    "linux-x64": {
+      "editor": {
+        "sha256": "b1115a7abaa9957095d5df5e835cabd35853ca60b7f142b067b332a0c9c22028",
+        "url": "https://update.code.visualstudio.com/1.149.1/linux-x64/stable"
+      },
+      "python": {
+        "sha256": "f76d258b799e98d938bb0d518c220bc18d65c5e824299d4473dc5221ea84fe09",
+        "size": 44992654,
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261210/cpython-3.11.18%2B20261210-x86_64-unknown-linux-gnu-install_only.tar.gz"
+      },
+      "tinymist": {
+        "sha256": "2dbf85fa0482cbbfc967d1e20efb5f9f8b4cc85caccebd1e3ea649a56c6f2aa9",
+        "size": 35389518,
+        "url": "https://github.com/Myriad-Dreamin/tinymist/releases/download/v0.15.8/tinymist-linux-x64.vsix"
+      }
+    },
+    "macos-arm64": {
+      "editor": {
+        "sha256": "151ffdb6ca83b201ea331c1d1fb008161ce39d43ec0352397f3447a844390684",
+        "url": "https://update.code.visualstudio.com/1.149.1/darwin-arm64/stable"
+      },
+      "python": {
+        "sha256": "ccb6d255277714eee60c6eeb3596f68a204ce0d5c994762dd316a6bcc49ff37f",
+        "size": 24634940,
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261210/cpython-3.11.18%2B20261210-aarch64-apple-darwin-install_only.tar.gz"
+      },
+      "tinymist": {
+        "sha256": "c7f712332e914dc70da0a8f3d54fad736752ad676a962c2ccf701bc6fc40c8bf",
+        "size": 33333858,
+        "url": "https://github.com/Myriad-Dreamin/tinymist/releases/download/v0.15.8/tinymist-darwin-arm64.vsix"
+      }
+    },
+    "macos-x64": {
+      "editor": {
+        "sha256": "d310bd9e0ab3725c54104dcefd1f23cf5c17898b05679049d030636ce6ab0e1d",
+        "url": "https://update.code.visualstudio.com/1.149.1/darwin/stable"
+      },
+      "python": {
+        "sha256": "c403d5891f4faf9b23a67a8c21d49939da670732adb1b42217e7fe00c5cf4b6a",
+        "size": 24346991,
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261210/cpython-3.11.18%2B20261210-x86_64-apple-darwin-install_only.tar.gz"
+      },
+      "tinymist": {
+        "sha256": "756f9f3c32d5ab1724cf5b6d68c44c723a3f0040bf5f4e43db2460696d605796",
+        "size": 34772441,
+        "url": "https://github.com/Myriad-Dreamin/tinymist/releases/download/v0.15.8/tinymist-darwin-x64.vsix"
+      }
+    },
+    "windows-arm64": {
+      "editor": {
+        "sha256": "f324f71443f186cc1be37cdfaa1edf067467f29f7f008bf7a0b5865a8ce7bddb",
+        "url": "https://update.code.visualstudio.com/1.149.1/win32-arm64-archive/stable"
+      },
+      "python": {
+        "sha256": "f1fafdd0190d12ffff8af1900af81a8e7a7d27eb0371c94c3a226d7576537c1c",
+        "size": 46437351,
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261210/cpython-3.11.18%2B20261210-aarch64-pc-windows-msvc-install_only.tar.gz"
+      },
+      "tinymist": {
+        "sha256": "217cfd42e4309fc19de6b9e215b37bf47cb1198046a9215808edf21076accb48",
+        "size": 31234025,
+        "url": "https://github.com/Myriad-Dreamin/tinymist/releases/download/v0.15.8/tinymist-win32-arm64.vsix"
+      }
+    },
+    "windows-x64": {
+      "editor": {
+        "sha256": "1d365e512ecc6f139e7ddcb16f4bf35e168adda3d3263c5d9f1fe85d0c68b950",
+        "url": "https://update.code.visualstudio.com/1.149.1/win32-x64-archive/stable"
+      },
+      "python": {
+        "sha256": "479ca3d00b6f33508df252c7fc499e3b4bbec711f0b2e7b7f3fe662c5e9f7eb8",
+        "size": 49311628,
+        "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261210/cpython-3.11.18%2B20261210-x86_64-pc-windows-msvc-install_only.tar.gz"
+      },
+      "tinymist": {
+        "sha256": "40f2d7569c578eac8c93779648521901aa7314573d18f3618202a53083b6b170",
+        "size": 32464158,
+        "url": "https://github.com/Myriad-Dreamin/tinymist/releases/download/v0.15.8/tinymist-win32-x64.vsix"
+      }
+    }
+  },
+  "schema": 1,
+  "versions": {
+    "editor": "1.149.1",
+    "python": "3.11.18",
+    "python_release": "20261210",
+    "tinymist": "0.15.8"
+  }
+}

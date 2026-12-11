@@ -1,0 +1,81 @@
+name: Portable environment candidate
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resolve:
+    if: github.repository == 'ashihara-lab/thesis-dev-typst'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_portable*.py'
+      - run: node --test tests/test_build_buttons.js
+      - run: mkdir -p candidate-lock
+      - run: python tools/resolve_portable_lock.py candidate-lock/portable-lock.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: diff -u portable-lock.json candidate-lock/portable-lock.json
+      - run: diff -u portable-python.tsv candidate-lock/portable-python.tsv
+      - run: cat portable-lock.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable-lock-candidate
+          path: |
+            portable-lock.json
+            portable-python.tsv
+          if-no-files-found: error
+  smoke:
+    needs: resolve
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - if: runner.os != 'Windows'
+        run: bash Setup-macOS.command --no-open
+      - if: runner.os == 'Windows'
+        shell: cmd
+        run: Setup-Windows.cmd --no-open
+      - if: runner.os != 'Windows'
+        run: bash tools/portable-bootstrap.sh --check-only
+      - if: runner.os == 'Windows'
+        shell: cmd
+        run: tools\portable-bootstrap.cmd --check-only
+      - if: runner.os != 'Windows'
+        run: bash tools/portable-bootstrap.sh --diagnose
+      - if: runner.os == 'Windows'
+        shell: cmd
+        run: tools\portable-bootstrap.cmd --diagnose
+      - if: runner.os != 'Windows'
+        run: .tools/portable/python/bin/python3 -I -B tests/verify_portable_relocation.py
+      - if: runner.os == 'Windows'
+        shell: cmd
+        run: .tools\portable\python\python.exe -I -B tests/verify_portable_relocation.py
+  windows-deep-path:
+    needs: resolve
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -I -B tests/verify_windows_long_workspace.py

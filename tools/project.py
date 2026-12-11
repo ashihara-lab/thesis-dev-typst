@@ -15,7 +15,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+# On Windows preserve the short drive alias; resolving it can restore MAX_PATH failures.
+ROOT = (Path(__file__).absolute() if os.name == "nt" else Path(__file__).resolve()).parents[1]
 LOCK = json.loads((ROOT / "toolchain.json").read_text(encoding="utf-8"))
 VERSION = LOCK["typst"]
 CHECKSUMS = json.loads((ROOT / "toolchain-checksums.json").read_text(encoding="utf-8"))
@@ -75,10 +76,23 @@ def asset_name() -> tuple[str, str]:
     return f"typst-{arch}-{target}", "zip" if system == "Windows" else "tar.xz"
 
 
+def valid_existing_asset(path: Path, digest: str) -> bool:
+    """Setup may replace a damaged locked asset only after a verified download."""
+    if not path.exists():
+        return False
+    try:
+        verify_file(path, digest)
+        return True
+    except RuntimeError as exc:
+        if not path.is_file() or path.is_symlink():
+            raise
+        print(f"Setup will repair {path}: {exc}", flush=True)
+        return False
+
+
 def install_cli() -> None:
     name, ext, expected = locked_asset()
-    if BIN.exists():
-        verify_file(BIN, expected["binary_sha256"])
+    if valid_existing_asset(BIN, expected["binary_sha256"]):
         return
     data = download(f"https://github.com/typst/typst/releases/download/v{VERSION}/{name}.{ext}")
     verify_bytes(data, expected["archive_sha256"], f"{name}.{ext}")
@@ -107,7 +121,7 @@ def install_fonts() -> None:
         base = f'https://raw.githubusercontent.com/notofonts/noto-cjk/{spec["tag"]}/{spec["directory"]}'
         for filename in spec["files"]:
             target = FONTS / filename
-            if not target.exists():
+            if not valid_existing_asset(target, CHECKSUMS["fonts"][filename]):
                 data = download(f"{base}/OTF/Japanese/{filename}")
                 if data[:4] not in (b"OTTO", b"\x00\x01\x00\x00"):
                     raise RuntimeError(f"Invalid OpenType font: {filename}")
@@ -115,7 +129,7 @@ def install_fonts() -> None:
                 write_atomic(target, data)
             verify_file(target, CHECKSUMS["fonts"][filename])
         license_path = FONTS / f'{spec["tag"]}-LICENSE.txt'
-        if not license_path.exists():
+        if not valid_existing_asset(license_path, CHECKSUMS["fonts"][license_path.name]):
             license_url = f"{base}/LICENSE" if spec["directory"] == "Serif" else f'https://raw.githubusercontent.com/notofonts/noto-cjk/{spec["tag"]}/LICENSE'
             data = download(license_url)
             verify_bytes(data, CHECKSUMS["fonts"][license_path.name], license_path.name)
@@ -143,26 +157,20 @@ def check() -> None:
 
 
 def open_pdf(path: Path) -> None:
-    """Open a successfully built PDF in VS Code, or the system PDF viewer."""
+    """Display the generated PDF outside the manuscript editor."""
     try:
-        code = shutil.which("code")
-        if code and os.name == "nt" and Path(code).suffix.lower() in (".cmd", ".bat"):
-            # Avoid passing manuscript paths through a Windows batch shell.
-            executable = Path(code).resolve().parent.parent / "Code.exe"
-            code = str(executable) if executable.is_file() else None
-        if code:
-            subprocess.run([code, "--reuse-window", str(path)], check=True, timeout=15)
-            return
-        print("VS Code CLI unavailable; using the system PDF viewer.", file=sys.stderr)
-        if os.name == "nt":
+        system = platform.system()
+        if system == "Darwin":
+            subprocess.run(["/usr/bin/open", "-b", "com.apple.Preview", str(path)],
+                           check=True, timeout=30)
+        elif system == "Windows":
             os.startfile(str(path))
-        elif platform.system() == "Darwin":
-            subprocess.run(["open", str(path)], check=True, timeout=15)
+        elif system == "Linux":
+            subprocess.run(["xdg-open", str(path)], check=True, timeout=30)
         else:
-            subprocess.run(["xdg-open", str(path)], check=True, timeout=15)
-    except (OSError, subprocess.SubprocessError) as exc:
-        # Opening the viewer is optional, not a failure of PDF generation.
-        print(f"PDF built, but automatic display failed: {exc}", file=sys.stderr)
+            raise RuntimeError(f"No PDF viewer launcher for {system}")
+    except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+        print(f"PDF built, but external viewer could not open it: {exc}", file=sys.stderr)
         print(f"Open manually: {path}", file=sys.stderr)
 
 
@@ -212,6 +220,8 @@ def build_chapter(filename: str, *, view: bool = False) -> None:
         raise RuntimeError("Select a .typ chapter under src/chapters first.") from None
     if source.suffix != ".typ" or not source.is_file():
         raise RuntimeError("Select an existing .typ chapter under src/chapters.")
+    # Keep the canonical containment check above, but pass the lexical workspace path to Typst.
+    source = ROOT / "src/chapters" / relative
     check()
     output = ROOT / "build/chapters" / relative.with_suffix(".pdf")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -278,6 +288,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    # Diagnostics must not fail on non-ASCII manuscript paths or host locales.
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     try:
         main()
     except KeyboardInterrupt:

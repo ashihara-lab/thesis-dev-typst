@@ -10,7 +10,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from package_release import package
+from package_release import DOCUMENTATION_IMAGES, package
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -29,10 +29,22 @@ with tempfile.TemporaryDirectory(prefix="typst-release-") as temporary:
         assert not (root / name).exists(), name
     assert (root / "Setup-macOS.command").is_file()
     assert (root / "Setup-Windows.cmd").is_file()
+    assert (root / "Open-Windows.cmd").is_file()
+    assert (root / "portable-lock.json").is_file()
+    assert (root / "portable-python.tsv").is_file()
+    manual = (root / "docs/setup-macos.md").read_text(encoding="utf-8")
+    for name in DOCUMENTATION_IMAGES:
+        image = root / name
+        assert image.is_file(), name
+        assert sha(image) == sha(ROOT / name), f"Documentation image changed: {name}"
+        assert image.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), name
+        assert f"]({image.name})" in manual, f"Missing manual image link: {name}"
     with zipfile.ZipFile(first) as archive:
-        info = archive.getinfo(f"{root.name}/Setup-macOS.command")
-        assert (info.external_attr >> 16) & 0o111, "macOS launcher not executable"
-    subprocess.run([sys.executable, str(root / "tools/setup_student.py"), "--cli-only"], cwd=root, check=True, timeout=240)
+        for filename in ("Setup-macOS.command", "Open-macOS.command", "tools/portable-bootstrap.sh"):
+            info = archive.getinfo(f"{root.name}/{filename}")
+            assert (info.external_attr >> 16) & 0o111, filename
+    subprocess.run(["/bin/bash", str(root / "Setup-macOS.command"), "--no-open"], cwd=root, check=True, timeout=900)
+    subprocess.run(["/bin/bash", str(root / "tools/portable-bootstrap.sh"), "--check-only"], cwd=root, check=True, timeout=180)
     expected = json.loads((reference / "pdf-sha256.json").read_text(encoding="utf-8"))
     for name, digest in expected.items():
         assert sha(root / "build" / name) == digest, f"Packaged source output differs: {name}"

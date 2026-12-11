@@ -10,14 +10,29 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import project
 
 class PdfViewTests(unittest.TestCase):
-    def test_cli_dispatch(self):
-        with patch("project.shutil.which", return_value="/mock/bin/code"), patch("project.subprocess.run") as run:
-            project.open_pdf(Path("a b.pdf"))
-            run.assert_called_once_with(["/mock/bin/code", "--reuse-window", "a b.pdf"], check=True, timeout=15)
+    def test_mac_preview(self):
+        path = Path("日本語 workspace/build/thesis.pdf")
+        with patch.object(project.platform, "system", return_value="Darwin"), patch.object(project.subprocess, "run") as run:
+            project.open_pdf(path)
+            run.assert_called_once_with(["/usr/bin/open", "-b", "com.apple.Preview", str(path)], check=True, timeout=30)
 
-    def test_viewer_failure_does_not_invalidate_pdf(self):
-        with patch("project.shutil.which", return_value="/mock/bin/code"), patch("project.subprocess.run", side_effect=OSError("viewer unavailable")):
-            project.open_pdf(Path("a.pdf"))
+    def test_windows_default_viewer(self):
+        path = Path("workspace/build/thesis.pdf")
+        with patch.object(project.platform, "system", return_value="Windows"), patch.object(project.os, "startfile", create=True) as start:
+            project.open_pdf(path)
+            start.assert_called_once_with(str(path))
+
+    def test_linux_default_viewer(self):
+        path = Path("workspace/build/thesis.pdf")
+        with patch.object(project.platform, "system", return_value="Linux"), patch.object(project.subprocess, "run") as run:
+            project.open_pdf(path)
+            run.assert_called_once_with(["xdg-open", str(path)], check=True, timeout=30)
+
+    def test_view_failure_is_nonfatal(self):
+        path = Path("workspace/build/thesis.pdf")
+        with patch.object(project.platform, "system", return_value="Darwin"), patch.object(project.subprocess, "run", side_effect=subprocess.CalledProcessError(1, "open")), patch("sys.stderr") as err:
+            project.open_pdf(path)
+            self.assertIn("PDF built", "".join(c.args[0] for c in err.write.call_args_list if c.args))
 
     def test_chapter_opens_only_published_pdf(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -4,15 +4,18 @@
     {
       "label": "Typst: Initialize",
       "type": "process",
-      "command": "python3",
+      "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
+        "-I",
+        "-B",
         "tools/project.py",
         "init"
       ],
       "windows": {
-        "command": "py",
+        "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
-          "-3",
+          "-I",
+          "-B",
           "tools/project.py",
           "init"
         ]
@@ -25,15 +28,18 @@
     {
       "label": "Typst: Check environment",
       "type": "process",
-      "command": "python3",
+      "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
+        "-I",
+        "-B",
         "tools/project.py",
         "check"
       ],
       "windows": {
-        "command": "py",
+        "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
-          "-3",
+          "-I",
+          "-B",
           "tools/project.py",
           "check"
         ]
@@ -46,23 +52,24 @@
     {
       "label": "Typst: Build thesis",
       "type": "process",
-      "command": "python3",
+      "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
+        "-I",
+        "-B",
         "tools/project.py",
         "build",
         "thesis",
-        "--strict",
-        "--open"
+        "--strict"
       ],
       "windows": {
-        "command": "py",
+        "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
-          "-3",
+          "-I",
+          "-B",
           "tools/project.py",
           "build",
           "thesis",
-          "--strict",
-          "--open"
+          "--strict"
         ]
       },
       "options": {
@@ -77,23 +84,24 @@
     {
       "label": "Typst: Build chapter",
       "type": "process",
-      "command": "python3",
+      "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
+        "-I",
+        "-B",
         "tools/project.py",
         "chapter",
         "--file",
-        "${file}",
-        "--open"
+        "${file}"
       ],
       "windows": {
-        "command": "py",
+        "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
-          "-3",
+          "-I",
+          "-B",
           "tools/project.py",
           "chapter",
           "--file",
-          "${file}",
-          "--open"
+          "${file}"
         ]
       },
       "options": {
@@ -104,16 +112,19 @@
     {
       "label": "Typst: Build all PDFs",
       "type": "process",
-      "command": "python3",
+      "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
+        "-I",
+        "-B",
         "tools/project.py",
         "build",
         "--strict"
       ],
       "windows": {
-        "command": "py",
+        "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
-          "-3",
+          "-I",
+          "-B",
           "tools/project.py",
           "build",
           "--strict"
@@ -127,23 +138,24 @@
     {
       "label": "Typst: Build guide",
       "type": "process",
-      "command": "python3",
+      "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
+        "-I",
+        "-B",
         "tools/project.py",
         "build",
         "guide",
-        "--strict",
-        "--open"
+        "--strict"
       ],
       "windows": {
-        "command": "py",
+        "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
-          "-3",
+          "-I",
+          "-B",
           "tools/project.py",
           "build",
           "guide",
-          "--strict",
-          "--open"
+          "--strict"
         ]
       },
       "options": {
@@ -154,16 +166,19 @@
     {
       "label": "Typst: Watch thesis",
       "type": "process",
-      "command": "python3",
+      "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
+        "-I",
+        "-B",
         "tools/project.py",
         "watch",
         "thesis"
       ],
       "windows": {
-        "command": "py",
+        "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
-          "-3",
+          "-I",
+          "-B",
           "tools/project.py",
           "watch",
           "thesis"
@@ -177,16 +192,19 @@
     {
       "label": "Typst: Watch guide",
       "type": "process",
-      "command": "python3",
+      "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
+        "-I",
+        "-B",
         "tools/project.py",
         "watch",
         "guide"
       ],
       "windows": {
-        "command": "py",
+        "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
-          "-3",
+          "-I",
+          "-B",
           "tools/project.py",
           "watch",
           "guide"
@@ -200,17 +218,20 @@
     {
       "label": "Typst: Regression tests",
       "type": "process",
-      "command": "python3",
+      "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
+        "-I",
+        "-B",
         "tools/project.py",
         "build",
         "test",
         "--strict"
       ],
       "windows": {
-        "command": "py",
+        "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
-          "-3",
+          "-I",
+          "-B",
           "tools/project.py",
           "build",
           "test",

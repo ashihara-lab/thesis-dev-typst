@@ -1,15 +1,14 @@
 # Windows
 
-1. Python 3.10 以上を https://www.python.org/downloads/windows/ から導入し，Python Launcher（py）を使えるようにする．VS Code は https://code.visualstudio.com/ から導入する．
-2. 配布ZIPを展開する．Git で履歴管理する場合のみ Git が必要．
-3. VS Code を開く前に `Setup-Windows.cmd` をダブルクリックする．固定CLI・日本語フォント・初回PDFの生成，Tinymist の導入，VS Code の起動を行う．
-4. 章ファイルを開いて右上の虫眼鏡を押す．保存で更新する．既にフォルダーを開いていた場合は Developer: Reload Window を実行する．
+1. 配布ZIPを展開する．展開先が長い場合はランチャーが短い仮想ドライブを自動的に割り当てる．原稿や取得済み環境の実体は展開先に残る．
+2. Setup-Windows.cmd をダブルクリックする．
+3. 初期化と専用VS Codeの起動後，Restricted Mode の場合は配布元を確認して当該フォルダーのみ Trust する．
+4. 章ファイルを開き，右上のプレビューボタンを押す．保存すると更新される．
+5. 左下の Build は選択中のファイルに応じて章・ガイド・全文のPDFを生成する．PDFは自動表示しない．全文ビルドは Ctrl+Shift+B でも実行できる．
+6. 次回は Open-Windows.cmd をダブルクリックする．
 
-手動実行・任意の Build ボタン導入は展開先の PowerShell で次を実行する．
+Python，VS Code，Git，WSL，wingetは不要．Windows標準のPowerShellとtarを使用する．セキュリティ機構は無効化しない．短い展開先と深い展開先の両方で初回セットアップ・専用VS Code・ビルドUIが正常動作したことを利用者が確認済み（2026-12-12，Windows x64）．深い展開先では自動的に Z: が割り当てられた．物理的なネット切断後のGUI起動，Openの独立した実機試験，その他のWindows版・CPUは未検証．
 
-```powershell
-py -3 tools/setup_student.py --with-buttons
-```
+## 長い展開先について
 
-CLIのみなら `py -3 tools/project.py init`．エラー時は表示内容を確認し再実行する．SHA-256 不一致時はエラーで指定された破損ファイルのみ削除して再実行する．
-WSL，Docker Desktop，TeX Live，PowerShell実行ポリシーの変更は不要．OneDrive の同期競合や長いパスの問題があれば短いローカルのパスを利用する．
+Windowsの従来APIにはパス長制約があるため，絶対パスが60文字を超える場合，SetupとOpenは標準の subst コマンドで空きドライブ文字を割り当てるか，同じフォルダーへの既存の割り当てを再利用する．VS Codeではドライブ文字が表示されることがあるが，実体は元のフォルダーである．原稿の移動・複製は行わない．ログオン中は割り当てを残し，再起動後は必要に応じて再作成する．使用中のドライブを解除しない．空きドライブがない場合や組織ポリシーで拒否された場合だけ，短い展開先を使用する．レジストリ変更や管理者権限は不要．旧候補で初期化に失敗した場合は，原稿を保全した上で新しい候補を新規展開する．

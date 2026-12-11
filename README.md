@@ -4,20 +4,23 @@
 
 ## 試験配布
 
-候補版のソースZIP・サンプルPDFは，成功した開発CIの release-candidate artifact から取得できます．[配布とリリース手順](docs/release.md) を参照してください．正式Releaseは別途作成します．学生用コピーでは開発用CIは自動実行されません．
+試験配布版が公開されたら，[GitHub Releases](https://github.com/ashihara-lab/thesis-dev-typst/releases) の Assets から `thesis-dev-typst-0.1.0-rc.1.zip` を取得してください（自動生成される Source code ZIP ではありません）．掲載前は成功した開発CIの release-candidate artifact を使用できます．[配布とリリース手順](docs/release.md) を参照してください．学生用コピーでは開発用CIは自動実行されません．
+
+## GitHub Templateから始める場合
+
+Gitで原稿の変更履歴を管理したり，GitHub連携のAIや共同編集を利用したりする場合は，[GitHub Templateによる導入](docs/setup-github.md)を参照してください．研究室のテンプレートから自分専用の **Privateリポジトリ** を作成し，ローカルにcloneして同じSetupを実行します．GitHubへの登録はZIP利用者には不要です．テンプレート機能は検証済みmainの公開後に有効化します．
 
 ## クイックスタート
 
-1. 配布用ZIPを展開するか，自分専用の非公開リポジトリを作成する．Git は履歴管理する場合のみ必要．
-2. Python 3.10 以上と VS Code を用意する（[macOS](docs/setup-macos.md) ／ [Windows](docs/setup-windows.md)）．Windows は Python Launcher（py）も必要．
-3. VS Code で作業フォルダーを開く前に，macOS は `Setup-macOS.command`，Windows は `Setup-Windows.cmd` をダブルクリックする．初期化，Tinymist の導入，VS Code の起動を順に実行する．
-4. `src/chapters/01-introduction.typ` を開き，エディタ右上の虫眼鏡（Tinymist Preview）を押す．保存でプレビューが更新される．まず build/guide.pdf を参照する．
+1. 配布ZIPを展開するか，自分のPrivateリポジトリをcloneする．Windowsでは長い展開先をランチャーが自動的に短縮する（実体は元の場所に残す）．Python，VS Code，Git，Homebrew などの事前導入は不要．
+2. macOS は `Setup-macOS.command`，Windows は `Setup-Windows.cmd` をダブルクリックする．Linux は `bash tools/portable-bootstrap.sh`．macOSで実行がブロックされた場合は[macOSのセットアップ手順](docs/setup-macos.md#2-macosのセキュリティ警告が出る場合)を参照する．
+3. 固定版Python，Typst，フォント，VS Code，Tinymistをプロジェクト内部に取得・検証し，専用VS Codeを起動する．初回のみネット接続が必要．
+4. 初回に Restricted Mode が表示された場合は，配布元を確認したうえでこのフォルダーのみ Trust する．
+5. `src/chapters/01-introduction.typ` を開き，右上の虫眼鏡でライブプレビューする．保存で更新される．最初に `build/guide.pdf` を参照する．
+6. 次回以降は `Open-macOS.command` または `Open-Windows.cmd` をダブルクリックする（Linux: `bash tools/portable-bootstrap.sh --open-only`）．
 
-初回のみ固定コンパイラとフォントを公式配布元から取得し，SHA-256 を検証する．システムフォントや PATH は変更しない．生成物は build/guide.pdf，build/thesis.pdf，build/cover.pdf，build/spine.pdf．
-既に同じフォルダーを VS Code で開いていた場合は初期化後に Developer: Reload Window を実行する．初期化前のプレビューでは日本語が欠落することがある．
-ランチャーが起動できない場合はターミナルで `python3 tools/setup_student.py`（Windows: `py -3 tools/setup_student.py`）を実行する．`--with-buttons` を付けると任意の Action Buttons も導入する．CLI だけを使うなら `python3 tools/project.py init` でよい．
-`src/main.typ` は全文のプレビューに使う．章単体のプレビューでは別文書の pin を解除する．
-プレビューは拡張機能内蔵のコンパイラを使うため，提出用 PDF は必ず固定 CLI で生成してください．既定の VS Code ビルドタスク（Ctrl+Shift+B / Cmd+Shift+B）は論文本体を厳格ビルドします．全 PDF の生成・監視などは Tasks: Run Task から選択できます．VsCode Action Buttons を導入すると，ステータスバーの Build thesis ボタンで同じ既定ビルドタスクを実行できます．GUI は実機未検証です．
+システムのPATH・フォント・既存エディタ設定は変更しない．ステータスバーの Build は編集中のファイルに応じて章・ガイド・全文を生成する．全文を明示的に生成するには Cmd+Shift+B / Ctrl+Shift+B．専用エディタに限定し，拡張機能の自動更新を無効化する．
+GUI・対応OS/CPUの実機検証状況は [専用環境の設計](docs/portable-environment.md) を参照．macOS・Windows x64の基本GUIは実機確認済み．本版は試験配布用であり，安定版・公式提出様式とは区別する．
 
 ## 執筆
 
@@ -34,17 +37,14 @@
 
 ## 検証
 
-`python3 tools/project.py build test --strict` で章ごとのカウンタと付録への切り替えを検証する．学位種別は `src/metadata.typ` の `degree-type` で切り替える．
+Tasks: Run Task の Typst: Regression tests で章ごとのカウンタと付録への切り替えを検証する．学位種別は `src/metadata.typ` の `degree-type` で切り替える．
 
 
 ## 製本
 
 表紙と背表紙は独立して出力できます．`src/metadata.typ` の binding-info で仕上がり寸法，背幅，塗り足しを設定します．既定値は例示であり，印刷所への提出前に寸法・向き・文字の収まりを必ず確認してください．
 
-```sh
-python3 tools/project.py build cover --strict
-python3 tools/project.py build spine --strict
-```
+Tasks: Run Task の Typst: Build all PDFs で生成する．
 
 ## 物理学の記法・図表
 
@@ -62,12 +62,12 @@ python3 tools/project.py build spine --strict
 
 ## 章単体の確認
 
-`src/chapters/` の章を開き，任意の Action Buttons の Build chapter または Tasks: Run Task の Typst: Build chapter を実行します．出力は `build/chapters/章名.pdf` です．章内の番号・文献は独立して計算され，他章への参照がある場合は全文の Build thesis が必要です．提出には必ず全文のPDFを使用してください．
+`src/chapters/` の章を開き，ステータスバーの Build または Tasks: Run Task の Typst: Build chapter を実行します．出力は `build/chapters/章名.pdf` です．章内の番号・文献は独立して計算され，他章への参照がある場合は全文の Build thesis が必要です．提出には必ず全文のPDFを使用してください．
 
 ## PDFの表示
 
-Build thesis / Build chapter / Build guide のVS Codeタスクは成功後に対応するPDFを開きます．VS Code 1.149以降の標準PDFプレビューはファイル更新時の表示位置を保持します（公式リリースノート https://code.visualstudio.com/updates/v1_149 ）．VS Code CLIが見つからない場合はOSのPDFビューアを使用します．章を再ビルドするときは章のソースタブを選択してください．CLIは通常表示せず，単独のPDFに対して --open を指定した場合だけ表示します．GUIの自動表示・更新は実機未検証です．
+Build thesis / Build chapter / Build guide はPDFを生成するだけで，自動表示は行いません．ソースとTinymistのライブプレビューを維持したまま執筆できます．必要な場合だけ VS Code のエクスプローラーから build/ 内のPDFを開いてください．提出前には全文PDFを確認してください．CLIから明示的に --open を指定した場合のみ外部ビューアを使用できます．
 
 ## 章のライブプレビュー
 
-各章は共通スタイル・参考文献を読み込む独立文書です．本文は chapter-body の角括弧内に記述し，main.typ からはその変数を import して挿入します．章のソースを開いて，別のメインファイルが pin されていれば Typst Unpin Main を実行し，Typst Preview: の VS Code 内プレビューを開始してください．保存で表示を更新する設定です．他章参照を含む場合は main.typ の全文プレビューを使います．通常の保存時はPDFを書き出さず，固定CLIでのPDF生成はビルドボタンを使います．
+各章は共通スタイル・参考文献を読み込む独立文書です．本文は chapter-body の角括弧内に記述し，main.typ からはその変数を import して挿入します．章のソースを開いて，別のメインファイルが pin されていれば Typst Unpin Main を実行し，Typst Preview: の VS Code 内プレビューを開始してください．保存で表示を更新する設定です．他章参照を含む場合は main.typ の全文プレビューを使います．通常の保存時はPDFを書き出さず，固定CLIでのPDF生成は既定ビルドタスクを使います．
