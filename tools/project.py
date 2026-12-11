@@ -170,6 +170,37 @@ def build(target: str, strict: bool = False) -> None:
         print(f"Built {output.relative_to(ROOT)} ({output.stat().st_size} bytes)")
 
 
+def build_chapter(filename: str) -> None:
+    """Compile a single chapter with shared styles and the thesis bibliography."""
+    source = Path(filename).resolve()
+    try:
+        relative = source.relative_to((ROOT / "src/chapters").resolve())
+    except ValueError:
+        raise RuntimeError("Select a .typ chapter under src/chapters first.") from None
+    if source.suffix != ".typ" or not source.is_file():
+        raise RuntimeError("Select an existing .typ chapter under src/chapters.")
+    check()
+    output = ROOT / "build/chapters" / relative.with_suffix(".pdf")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    # Keep the old output untouched on errors, including strict warnings.
+    with tempfile.TemporaryDirectory(dir=output.parent) as directory:
+        temporary = Path(directory) / "chapter.pdf"
+        result = subprocess.run([
+            str(BIN), "compile", "--root", str(ROOT), "--ignore-system-fonts",
+            "--font-path", str(FONTS), "--input", "chapter=chapters/" + relative.as_posix(),
+            str(ROOT / "src/chapter.typ"), str(temporary),
+        ], cwd=ROOT, capture_output=True)
+        sys.stdout.buffer.write(result.stdout)
+        sys.stderr.buffer.write(result.stderr)
+        if result.returncode != 0 or b"warning:" in result.stderr.lower():
+            raise RuntimeError("Chapter build failed. References to other chapters require Build thesis.")
+        with temporary.open("rb") as stream:
+            if stream.read(5) != b"%PDF-":
+                raise RuntimeError("Invalid chapter PDF.")
+        temporary.replace(output)
+    print(f"Built {output.relative_to(ROOT)} (standalone review; numbering and citations are local)")
+
+
 def watch(target: str) -> None:
     if target not in ("guide", "thesis"):
         raise RuntimeError("Watch target must be guide or thesis.")
@@ -183,10 +214,18 @@ def watch(target: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("setup", "check", "build", "init", "watch"))
+    parser.add_argument("command", choices=("setup", "check", "build", "init", "watch", "chapter"))
     parser.add_argument("target", nargs="?", default="all", choices=("all", "guide", "thesis", "cover", "spine", "test"))
     parser.add_argument("--strict", action="store_true", help="Fail on Typst warnings")
+    parser.add_argument("--file", help="Chapter source file for the chapter command")
     args = parser.parse_args()
+    if args.command == "chapter":
+        if not args.file or args.target != "all":
+            parser.error("Use chapter --file src/chapters/NAME.typ")
+        build_chapter(args.file)
+        return
+    if args.file:
+        parser.error("--file is only supported for chapter")
     if args.command in ("setup", "init"):
         install_cli()
         install_fonts()

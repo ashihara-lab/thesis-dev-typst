@@ -12,7 +12,7 @@ class EditorConfigTests(unittest.TestCase):
     def test_button_uses_existing_default_build_task(self):
         settings = config("settings.json")
         buttons = settings["actionButtons"]["commands"]
-        self.assertEqual(len(buttons), 1)
+        self.assertEqual(len(buttons), 2)
         button = buttons[0]
         self.assertTrue(button["useVsCodeApi"])
         self.assertTrue(button["saveAll"])
@@ -30,6 +30,13 @@ class EditorConfigTests(unittest.TestCase):
         self.assertEqual(task["args"], ["tools/project.py", "build", "thesis", "--strict"])
         self.assertEqual(task["windows"]["command"], "py")
         self.assertEqual(task["windows"]["args"], ["-3", *task["args"]])
+        chapter_button = buttons[1]
+        self.assertEqual(chapter_button["command"], "workbench.action.tasks.runTask")
+        self.assertEqual(chapter_button["args"], ["Typst: Build chapter"])
+        self.assertTrue(chapter_button["saveAll"])
+        chapter = next(t for t in config("tasks.json")["tasks"] if t["label"] == "Typst: Build chapter")
+        self.assertEqual(chapter["args"], ["tools/project.py", "chapter", "--file", "${file}"])
+        self.assertEqual(chapter["windows"]["args"], ["-3", *chapter["args"]])
 
 if __name__ == "__main__":
     unittest.main()

@@ -73,6 +73,31 @@
       }
     },
     {
+      "label": "Typst: Build chapter",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/project.py",
+        "chapter",
+        "--file",
+        "${file}"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "tools/project.py",
+          "chapter",
+          "--file",
+          "${file}"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "Typst: Build all PDFs",
       "type": "process",
       "command": "python3",
