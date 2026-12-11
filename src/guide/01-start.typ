@@ -10,6 +10,8 @@
 
 固定版 Python，VS Code，Tinymist，Typst，日本語フォントを取得する．SHA-256 検証に失敗した配布物は使用しない．システムフォントや PATH を変更しない．初回のセットアップ後は専用エディタが起動する．次回は OS に対応する Open ランチャーを実行する．
 
+macOS の Gatekeeper による警告が出た場合は，配布元を確認し，`docs/setup-macos.md` の画像付き手順を参照する．セキュリティ機能全体は無効化しない．初回の VS Code が Restricted Mode の場合も，配布元を確認したうえで当該フォルダーのみ信頼する．
+
 == 生成物
 
 #figure(table(
@@ -44,6 +46,6 @@ src/
 
 === 日常の執筆
 
-VS Code の既定ビルドタスクは Windows/Linux では Ctrl+Shift+B，macOS では Cmd+Shift+B で実行できる．提出用 PDF の正本は固定 CLI から得る．Tinymist の内蔵コンパイラは固定版と異なる可能性がある．
+章ファイルを開いて右上のプレビューボタンを押すと，保存時にライブプレビューが更新される．左下の Build ボタンは章・ガイド・全文を開いているファイルに応じて生成する．生成 PDF を自動表示しない．全文を明示的に生成する VS Code の既定ビルドタスクは Windows/Linux では Ctrl+Shift+B，macOS では Cmd+Shift+B で実行できる．提出用 PDF の正本は固定 CLI から得る．Tinymist の内蔵コンパイラは固定版と異なる可能性がある．
 
-OS 別手順は `docs/setup.md` から参照できる．GUI は実機未検証．
+OS 別手順は `docs/setup.md` から参照できる．Apple Silicon Mac では初回起動・ライブプレビュー・ビルド UI を実機確認済み．完全オフラインでの再起動と Windows GUI は未確認である．

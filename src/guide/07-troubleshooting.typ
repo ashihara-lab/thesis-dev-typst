@@ -2,6 +2,8 @@
 
 == ビルドの基本
 
+左下の Build は選択中の章またはガイドを生成し，それ以外では全文を生成する．PDF は build/ に保存され，自動では開かない．全文を生成するには main.typ を開いて Build を押すか，既定ビルドタスクを使う．
+
 専用 VS Code の Tasks: Run Task から Typst: Check environment，Typst: Build thesis，Typst: Build all PDFs，Typst: Regression tests を選択する．既定の厳格ビルドは Cmd+Shift+B / Ctrl+Shift+B で実行する．固定 CLI による連続更新には Typst: Watch thesis を選択し，タスクを停止して終了する．システムの Python は使用しない．
 
 Tinymist の対話的プレビューと watch は別の仕組みである．提出前には通常の厳格ビルドを行う．
