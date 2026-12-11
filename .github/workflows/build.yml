@@ -28,6 +28,7 @@ jobs:
       - run: python tests/verify_bibliography.py
       - run: python tests/verify_layout.py
       - run: python tests/verify_guide.py
+      - run: python tests/verify_student_workflow.py
       - run: python tests/verify_reproducibility.py
       - if: runner.os == 'Linux'
         run: python tests/benchmark_thesis.py
