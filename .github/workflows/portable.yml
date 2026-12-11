@@ -20,6 +20,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_portable*.py'
+      - run: node --test tests/test_build_buttons.js
       - run: mkdir -p candidate-lock
       - run: python tools/resolve_portable_lock.py candidate-lock/portable-lock.json
         env:

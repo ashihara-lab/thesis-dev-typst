@@ -42,7 +42,7 @@ def source_entries():
         p = PurePosixPath(path)
         if mode not in ("100644", "100755") or kind != "blob":
             raise RuntimeError(f"Unexpected non-regular tracked entry: {path}")
-        if not (path in ALLOWED_ROOT or path in {"tools/portable-bootstrap.sh", "tools/portable-bootstrap.cmd", "tools/build-buttons/extension.js"} or
+        if not (path in ALLOWED_ROOT or path in {"tools/portable-bootstrap.sh", "tools/portable-bootstrap.cmd", "tools/build-buttons/extension.js", "tests/test_build_buttons.js"} or
                 (p.parts[0] in ALLOWED_DIRS and p.suffix in ALLOWED_SUFFIXES)):
             raise RuntimeError(f"Unexpected tracked path; review before packaging: {path}")
         if any(part in ("build", "fonts", ".tools", "__pycache__", ".git") for part in p.parts):
