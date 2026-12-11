@@ -1,9 +1,5 @@
 name: Toolchain inventory
 on:
-  pull_request:
-    paths:
-      - tools/collect_toolchain_hashes.py
-      - .github/workflows/toolchain-inventory.yml
   workflow_dispatch:
 permissions:
   contents: read

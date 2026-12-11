@@ -1,11 +1,46 @@
 # 環境構築
 
-Windows・macOS・Linux 共通：Python 3.10 以上（https://www.python.org/downloads/），VS Code（https://code.visualstudio.com/），必要に応じ Git（https://git-scm.com/）を用意する．
-Windows は PowerShell で py -3 --version，macOS/Linux はターミナルで python3 --version を確認する．
-VS Code でリポジトリ全体を開き，Tinymist Typst をインストールする．
-README の setup/build コマンドを実行する．
+## 全体の流れ
 
-取得先は .tools/ と fonts/，出力先は build/．これらは Git 管理外であり，システムへのインストールは行わない．
-失敗した場合はネットワーク接続と空き容量を確認し，setup を再実行する．
-コンパイラの手動取得元は https://github.com/typst/typst/releases/tag/v0.15.1 ．
-初期版で対象とする CPU は x86_64 と arm64．GUI 動作は未検証．
+1. Python 3.10 以上と VS Code を用意する．Git で履歴を管理する場合は Git も導入する．
+2. このテンプレートから自分専用の非公開リポジトリを作成し，clone する（Git が不要なら ZIP を展開してもよい）．
+3. VS Code の「フォルダーを開く」でリポジトリのルートを開く．
+4. 推奨拡張機能 Tinymist をインストールする．
+5. ターミナルまたは VS Code のタスクから初期化する．
+6. build/guide.pdf を読む．src/main.typ を開いて執筆を開始する．
+
+[macOS](setup-macos.md) ／ [Windows](setup-windows.md) ／ Linux は macOS と同じ Python コマンドを利用する．
+
+## コマンド（macOS/Linux）
+
+```sh
+python3 tools/project.py init
+python3 tools/project.py check
+python3 tools/project.py build thesis --strict
+python3 tools/project.py watch thesis
+```
+
+Windows は `python3` を `py -3` に置き換える．watch は Ctrl+C で停止する．初期化は setup と全 PDF の厳格ビルドを連続実行する．
+
+## VS Code のタスク
+
+コマンドパレット（Windows/Linux: Ctrl+Shift+P，macOS: Cmd+Shift+P）の Tasks: Run Task を選ぶ．
+Typst: Initialize で初期化，Typst: Check environment で環境確認，Typst: Build thesis で提出用候補を生成する．
+既定のビルドタスクは論文本体のみ（Windows/Linux: Ctrl+Shift+B，macOS: Cmd+Shift+B）．
+全 PDF を更新したいときは Typst: Build all PDFs．
+Typst: Watch thesis は固定 CLI による PDF 更新であり，Tinymist のインタラクティブプレビューとは別である．
+
+Tinymist の GUI・設定・引用補完の動作は実機未検証．GUI を使わずとも CLI で執筆・ビルドできる．
+
+## 依存物とエラー
+
+コンパイラは .tools/，フォントとライセンスは fonts/，生成物は build/．すべて Git 管理外である．システム PATH やシステムフォントを変更しない．
+toolchain.json はバージョン，toolchain-checksums.json は実際の配布ファイルの SHA-256 を保持する．
+setup/check/build/watch は固定されたコンパイラとフォントを検査する．
+SHA-256 が一致しない場合は使用せず停止する．取得元・ネットワークを確認したうえで，エラーに表示された破損ファイルを削除し，再度 setup する．検査を無効にしないこと．
+コンパイラの公式配布元: https://github.com/typst/typst/releases/tag/v0.15.1 ．
+
+## 対応範囲
+
+x86-64 と Arm64 の Windows/macOS/Linux 用公式配布物6種類の存在とハッシュを確認した．
+CI は3 OS の各標準ランナーであり，6組み合わせすべての実行保証ではない．

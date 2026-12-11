@@ -2,42 +2,192 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Typst: Setup",
+      "label": "Typst: Initialize",
       "type": "process",
       "command": "python3",
       "args": [
         "tools/project.py",
-        "setup"
+        "init"
       ],
       "windows": {
         "command": "py",
         "args": [
           "-3",
           "tools/project.py",
-          "setup"
+          "init"
         ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
       },
       "problemMatcher": []
     },
     {
-      "label": "Typst: Build",
+      "label": "Typst: Check environment",
       "type": "process",
       "command": "python3",
       "args": [
         "tools/project.py",
-        "build"
+        "check"
       ],
       "windows": {
         "command": "py",
         "args": [
           "-3",
           "tools/project.py",
-          "build"
+          "check"
         ]
       },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Typst: Build thesis",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/project.py",
+        "build",
+        "thesis",
+        "--strict"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "tools/project.py",
+          "build",
+          "thesis",
+          "--strict"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
       "group": {
         "kind": "build",
         "isDefault": true
+      }
+    },
+    {
+      "label": "Typst: Build all PDFs",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/project.py",
+        "build",
+        "--strict"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "tools/project.py",
+          "build",
+          "--strict"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Typst: Build guide",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/project.py",
+        "build",
+        "guide",
+        "--strict"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "tools/project.py",
+          "build",
+          "guide",
+          "--strict"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Typst: Watch thesis",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/project.py",
+        "watch",
+        "thesis"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "tools/project.py",
+          "watch",
+          "thesis"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Typst: Watch guide",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/project.py",
+        "watch",
+        "guide"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "tools/project.py",
+          "watch",
+          "guide"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Typst: Regression tests",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/project.py",
+        "build",
+        "test",
+        "--strict"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "tools/project.py",
+          "build",
+          "test",
+          "--strict"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
       },
       "problemMatcher": []
     }

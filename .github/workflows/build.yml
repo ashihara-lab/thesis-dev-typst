@@ -20,14 +20,31 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_*.py'
       - run: python tools/project.py setup
       - run: python tools/project.py build --strict
       - run: python tools/project.py build test --strict
       - run: python -m pip install pypdf==5.4.0
       - run: python tests/verify_bibliography.py
+      - run: python tests/verify_reproducibility.py
       - uses: actions/upload-artifact@v4
         with:
           name: pdf-${{ matrix.os }}
-          path: build/*.pdf
+          path: |
+            build/*.pdf
+            build/pdf-sha256.json
           if-no-files-found: error
           retention-days: 7
+  compare:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pdf-*
+          path: platform-artifacts
+      - run: python tests/compare_platforms.py platform-artifacts
