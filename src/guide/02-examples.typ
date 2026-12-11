@@ -37,11 +37,7 @@ $ i ℏ (dif rho)/(dif t) = [H, rho] $ <eq-evolution>
 @eq-evolution を参照する．
 ```
 
-行内数式は `$E = h nu#import "../template/physics.typ": deriv, partial-deriv, commutator, vector
-
-= 組版の例
-
- のように記述する．例：$E = h nu$．別行数式はドル記号の内側に空白を置く．ラベルは文書全体で一意にする．番号の手入力は避ける．
+行内数式は `$E = h nu$` のように記述する．例：$E = h nu$．別行数式はドル記号の内側に空白を置く．ラベルは文書全体で一意にする．番号の手入力は避ける．
 
 
 $ i ℏ (dif rho)/(dif t) = [H, rho] $ <eq-evolution>
