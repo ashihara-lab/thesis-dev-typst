@@ -19,6 +19,9 @@
 #include "guide/02-examples.typ"
 #include "guide/03-science.typ"
 #include "guide/04-references.typ"
+#include "guide/05-workflow.typ"
+#include "guide/06-style.typ"
+#include "guide/07-troubleshooting.typ"
 #pagebreak(weak: true)
 #bibliography("guide/examples.bib", title: [参考文献], style: "template/thesis-numeric.csl")
 ]

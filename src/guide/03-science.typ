@@ -46,6 +46,8 @@ $ rho = mat(rho_(g g), rho_(g e); rho_(e g), rho_(e e)) $
 
 反応式や複雑な構造は手動で組版するか，必要に応じて専門パッケージを採用する．
 
+#pagebreak(weak: true)
+
 == ベクトル画像とサブ図
 
 SVG を直接読み込む．PDF 画像の埋め込みにも対応するが，PDF/A・PDF/UA などの標準指定や PDF のバージョンには制約がある．

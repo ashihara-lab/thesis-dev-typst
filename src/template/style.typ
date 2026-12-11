@@ -12,6 +12,11 @@
   set par(justify: true, leading: 0.65em, spacing: 0.8em, first-line-indent: 1em)
   set heading(numbering: "1.1")
   show heading: set text(font: "Noto Sans CJK JP", weight: "bold", fill: rgb("#303030"))
+  show heading.where(level: 1): set text(size: 19pt)
+  show heading.where(level: 2): set text(size: 14pt)
+  show heading.where(level: 3): set text(size: 12pt)
+  show figure.caption: set text(size: 10pt)
+  show figure.caption: set par(first-line-indent: 0pt)
   set math.equation(numbering: n => chapter-number(n, equation: true))
   set figure(numbering: n => chapter-number(n))
   show heading.where(level: 1): it => {

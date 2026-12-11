@@ -15,14 +15,14 @@
   #include "chapters/01-introduction.typ"
   #include "chapters/02-theory.typ"
 
-#pagebreak(weak: true)
-#include "backmatter/acknowledgements.typ"
-#pagebreak(weak: true)
-#bibliography("references/references.bib", title: [参考文献], style: "template/thesis-numeric.csl")
+  #pagebreak(weak: true)
+  #include "backmatter/acknowledgements.typ"
+  #pagebreak(weak: true)
+  #bibliography("references/references.bib", title: [参考文献], style: "template/thesis-numeric.csl")
 
-#pagebreak(weak: true)
-#counter(heading).update(0)
-#chapter-format.update("A")
-#set heading(numbering: "A.1")
-#include "backmatter/appendix.typ"
+  #pagebreak(weak: true)
+  #counter(heading).update(0)
+  #chapter-format.update("A")
+  #set heading(numbering: "A.1")
+  #include "backmatter/appendix.typ"
 ]
