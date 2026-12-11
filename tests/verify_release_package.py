@@ -10,7 +10,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from package_release import package
+from package_release import DOCUMENTATION_IMAGES, package
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -32,6 +32,13 @@ with tempfile.TemporaryDirectory(prefix="typst-release-") as temporary:
     assert (root / "Open-Windows.cmd").is_file()
     assert (root / "portable-lock.json").is_file()
     assert (root / "portable-python.tsv").is_file()
+    manual = (root / "docs/setup-macos.md").read_text(encoding="utf-8")
+    for name in DOCUMENTATION_IMAGES:
+        image = root / name
+        assert image.is_file(), name
+        assert sha(image) == sha(ROOT / name), f"Documentation image changed: {name}"
+        assert image.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), name
+        assert f"]({image.name})" in manual, f"Missing manual image link: {name}"
     with zipfile.ZipFile(first) as archive:
         for filename in ("Setup-macOS.command", "Open-macOS.command", "tools/portable-bootstrap.sh"):
             info = archive.getinfo(f"{root.name}/{filename}")

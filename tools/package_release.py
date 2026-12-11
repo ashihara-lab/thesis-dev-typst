@@ -49,7 +49,11 @@ def source_entries():
         if any(part in ("build", "fonts", ".tools", "__pycache__", ".git") for part in p.parts):
             raise RuntimeError(f"Forbidden distribution path: {path}")
         files[path] = git("cat-file", "blob", object_id)
-    assert REQUIRED <= files.keys(), REQUIRED - files.keys()
+    required = REQUIRED | DOCUMENTATION_IMAGES
+    assert required <= files.keys(), required - files.keys()
+    for path in DOCUMENTATION_IMAGES:
+        if not files[path].startswith(b"\x89PNG\r\n\x1a\n"):
+            raise RuntimeError(f"Invalid documentation PNG: {path}")
     return files
 
 def package(output_dir):
