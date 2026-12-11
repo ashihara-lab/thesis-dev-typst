@@ -115,6 +115,8 @@ def build(target: str, strict: bool = False) -> None:
         selected = {f"{source.stem}-test": source for source in sorted((ROOT / "tests").glob("*.typ"))}
         if not selected:
             raise RuntimeError("No regression tests found")
+        # Generate our own vector PDF fixture before the embedding test.
+        selected = {"vector-fixture": ROOT / "tests/fixtures/vector.typ", **selected}
     else:
         selected = targets if target == "all" else {target: targets[target]}
     (ROOT / "build").mkdir(exist_ok=True)

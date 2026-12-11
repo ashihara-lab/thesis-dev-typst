@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="150" viewBox="0 0 360 150">
+<title>Illustrative pump and probe paths</title>
+<rect x="2" y="2" width="356" height="146" rx="5" fill="#fff" stroke="#b0b0b0"/>
+<path d="M25 75H150M210 75H334" stroke="#0072B2" stroke-width="3" fill="none"/>
+<path d="M100 120L150 75" stroke="#D55E00" stroke-width="3" fill="none"/>
+<rect x="150" y="45" width="60" height="60" fill="#e8f3ee" stroke="#009E73" stroke-width="2"/>
+<path d="M327 70L337 75L327 80M143 70L153 75L143 80" fill="#0072B2"/>
+<path d="M144 77L153 72L149 83" fill="#D55E00"/>
+<circle cx="180" cy="75" r="8" fill="#009E73"/>
+</svg>
