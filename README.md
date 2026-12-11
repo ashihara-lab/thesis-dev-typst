@@ -52,3 +52,7 @@ VS Code で src/guide.typ または src/main.typ を開き，Tinymist の Previe
 python3 tools/project.py build cover --strict
 python3 tools/project.py build spine --strict
 ```
+
+## 物理学の記法・図表
+
+`src/template/physics.typ` と `src/template/figures.typ` に文書内の記法を統一するための軽量関数を用意しています．詳細と実際の出力例は使用ガイド第3章を参照してください．単位・化学式の関数は限定的な組版補助であり，siunitx や mhchem の完全な代替ではありません．
