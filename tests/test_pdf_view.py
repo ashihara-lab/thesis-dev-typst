@@ -11,13 +11,25 @@ import project
 
 class PdfViewTests(unittest.TestCase):
     def test_cli_dispatch(self):
-        with patch("project.shutil.which", return_value="/mock/bin/code"), patch("project.subprocess.run") as run:
+        with patch("project.load_portable_editor") as load, patch("project.shutil.which") as host:
             project.open_pdf(Path("a b.pdf"))
-            run.assert_called_once_with(["/mock/bin/code", "--reuse-window", "a b.pdf"], check=True, timeout=15)
+            editor = load.return_value
+            editor.load_lock.assert_called_once_with()
+            editor.code.assert_called_once_with("--reuse-window", "a b.pdf", timeout=30)
+            host.assert_not_called()
 
     def test_viewer_failure_does_not_invalidate_pdf(self):
-        with patch("project.shutil.which", return_value="/mock/bin/code"), patch("project.subprocess.run", side_effect=OSError("viewer unavailable")):
+        with patch("project.load_portable_editor") as load, patch("project.shutil.which") as host:
+            load.return_value.code.side_effect = OSError("viewer unavailable")
             project.open_pdf(Path("a.pdf"))
+            host.assert_not_called()
+
+    def test_invalid_environment_does_not_fall_back_to_host(self):
+        with patch("project.load_portable_editor") as load, patch("project.shutil.which") as host:
+            load.return_value.load_lock.side_effect = RuntimeError("invalid private environment")
+            project.open_pdf(Path("a.pdf"))
+            load.return_value.code.assert_not_called()
+            host.assert_not_called()
 
     def test_chapter_opens_only_published_pdf(self):
         with tempfile.TemporaryDirectory() as directory:
