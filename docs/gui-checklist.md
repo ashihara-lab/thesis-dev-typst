@@ -1,6 +1,6 @@
 # GUI実機検証
 
-CIでの固定CLIビルドとGUI操作の成功は区別する．Macで Build thesis ボタンの動作成功を利用者から確認済み（2026-12-11，詳細なログ・版番号は未取得）．その他の操作は未確認である．
+CIでの固定CLIビルドとGUI操作の成功は区別する．Macで Build thesis ボタンの動作成功を利用者から確認済み（2026-12-11，詳細なログ・版番号は未取得）．章単体のCLI生成とmacOS openによる表示も利用者報告で確認済み．ボタンからの自動表示・再ビルド時の表示位置保持は未確認である．
 
 ## VS Code + Tinymist
 
@@ -12,7 +12,7 @@ CIでの固定CLIビルドとGUI操作の成功は区別する．Macで Build th
 3. src/main.typ を開き，コマンドパレットから Typst Pin Main を実行．Typst Preview: の候補からプレビューを開始．
 4. src/chapters/01-introduction.typ を編集し，本文全体のプレビュー更新と双方向のソース移動を確認．変更を戻す．
 5. 既定ビルドタスクで thesis.pdf が更新されることを確認．任意の VsCode Action Buttons をインストールし，ステータスバーの Build thesis をクリックする．章ファイルの未保存変更が保存され，固定 CLI のログが表示され，build/thesis.pdf が更新されることを確認する．
-5a. 章ファイルを開いて Build chapter をクリックし，build/chapters 以下のPDFを確認する（未検証）．
+5a. 章ファイルを開いて Build chapter をクリックし，build/chapters 以下のPDFが開くことを確認する（未検証）．VS Code 1.149以降でソースとPDFを左右に分割し，再ビルドで表示が更新されるか確認する．他の章のPDFと thesis.pdf が変化しないことも確認する．
 6. ガイドを編集・プレビューする際には main の pin を解除し，guide.typ を選択．執筆に戻るときは main.typ を再度 pin する．pin はエディタ再起動後に必要になる場合がある．
 7. Typst: Watch thesis を起動して編集でPDFが更新されるか確認し，停止する．
 

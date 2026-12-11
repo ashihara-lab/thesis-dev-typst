@@ -55,3 +55,7 @@ CI は3 OS の各標準ランナーであり，6組み合わせすべての実�
 ### 章だけをPDF化する
 
 `src/chapters/` の章を開き，ステータスバーの Build chapter（またはタスク Typst: Build chapter）を実行する．共通スタイルと文献ファイルを使う独立ビルドであり，番号は章・文献ともローカルに計算される．他章のラベルを参照している場合はエラーになるため，Build thesis を使う．最終論文のPDFは上書きしない．CLI では `python3 tools/project.py chapter --file src/chapters/02-theory.typ`．Windows は `py -3` に置き換える．
+
+### PDFの表示と自動更新
+
+Build thesis と Build chapter はそれぞれの生成先を更新し，成功後に VS Code の既存ウィンドウで開く（code --reuse-window）．VS Code 1.149以降には標準PDFプレビューがあり，更新時の表示位置保持に対応する．古い版では更新するかOSのPDFビューアで確認する．VS Code CLIが利用できなければOSの標準ビューアを使用する．macOSで code が見つからなければ Shell Command: Install 'code' command in PATH を利用できる．PDFタブが選択されていると Build chapter の対象にならないため，先に章のソースタブを選択する．ソースとPDFを左右に分割して使える．エラー時は以前のPDFを残して自動表示しない．watch は別機能であり，この自動表示処理は通常ビルドのみ対象．

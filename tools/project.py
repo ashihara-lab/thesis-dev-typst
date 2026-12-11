@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import platform
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -141,7 +142,33 @@ def check() -> None:
     print(f"Typst {VERSION}, required font families and all locked SHA-256 checks passed.")
 
 
-def build(target: str, strict: bool = False) -> None:
+def open_pdf(path: Path) -> None:
+    """Open a successfully built PDF in VS Code, or the system PDF viewer."""
+    try:
+        code = shutil.which("code")
+        if code and os.name == "nt" and Path(code).suffix.lower() in (".cmd", ".bat"):
+            # Avoid passing manuscript paths through a Windows batch shell.
+            executable = Path(code).resolve().parent.parent / "Code.exe"
+            code = str(executable) if executable.is_file() else None
+        if code:
+            subprocess.run([code, "--reuse-window", str(path)], check=True, timeout=15)
+            return
+        print("VS Code CLI unavailable; using the system PDF viewer.", file=sys.stderr)
+        if os.name == "nt":
+            os.startfile(str(path))
+        elif platform.system() == "Darwin":
+            subprocess.run(["open", str(path)], check=True, timeout=15)
+        else:
+            subprocess.run(["xdg-open", str(path)], check=True, timeout=15)
+    except (OSError, subprocess.SubprocessError) as exc:
+        # Opening the viewer is optional, not a failure of PDF generation.
+        print(f"PDF built, but automatic display failed: {exc}", file=sys.stderr)
+        print(f"Open manually: {path}", file=sys.stderr)
+
+
+def build(target: str, strict: bool = False, *, view: bool = False) -> None:
+    if view and target not in ("thesis", "guide", "cover", "spine"):
+        raise RuntimeError("--open requires a single PDF target.")
     check()
     targets = {"guide": ROOT / "src/guide.typ", "thesis": ROOT / "src/main.typ",
                "cover": ROOT / "src/print/cover.typ", "spine": ROOT / "src/print/spine.typ"}
@@ -156,21 +183,27 @@ def build(target: str, strict: bool = False) -> None:
     (ROOT / "build").mkdir(exist_ok=True)
     for name, source in selected.items():
         output = ROOT / "build" / f"{name}.pdf"
-        result = subprocess.run([str(BIN), "compile", "--root", str(ROOT), "--ignore-system-fonts",
-                                 "--font-path", str(FONTS), str(source), str(output)],
-                                cwd=ROOT, capture_output=True)
-        sys.stdout.buffer.write(result.stdout)
-        sys.stderr.buffer.write(result.stderr)
-        result.check_returncode()
-        if strict and b"warning:" in result.stderr.lower():
-            raise RuntimeError(f"Typst warning in {source.relative_to(ROOT)}")
-        with output.open("rb") as stream:
-            if stream.read(5) != b"%PDF-":
-                raise RuntimeError(f"Invalid PDF: {output}")
-        print(f"Built {output.relative_to(ROOT)} ({output.stat().st_size} bytes)")
+        # Publish only after a successful compile and strict diagnostic check.
+        with tempfile.TemporaryDirectory(dir=output.parent) as directory:
+            temporary = Path(directory) / output.name
+            result = subprocess.run([str(BIN), "compile", "--root", str(ROOT), "--ignore-system-fonts",
+                                     "--font-path", str(FONTS), str(source), str(temporary)],
+                                    cwd=ROOT, capture_output=True)
+            sys.stdout.buffer.write(result.stdout)
+            sys.stderr.buffer.write(result.stderr)
+            result.check_returncode()
+            if strict and b"warning:" in result.stderr.lower():
+                raise RuntimeError(f"Typst warning in {source.relative_to(ROOT)}")
+            with temporary.open("rb") as stream:
+                if stream.read(5) != b"%PDF-":
+                    raise RuntimeError(f"Invalid PDF: {temporary}")
+            temporary.replace(output)
+        print(f"Built {output.relative_to(ROOT)} ({output.stat().st_size} bytes)", flush=True)
+        if view:
+            open_pdf(output)
 
 
-def build_chapter(filename: str) -> None:
+def build_chapter(filename: str, *, view: bool = False) -> None:
     """Compile a single chapter with shared styles and the thesis bibliography."""
     source = Path(filename).resolve()
     try:
@@ -198,7 +231,9 @@ def build_chapter(filename: str) -> None:
             if stream.read(5) != b"%PDF-":
                 raise RuntimeError("Invalid chapter PDF.")
         temporary.replace(output)
-    print(f"Built {output.relative_to(ROOT)} (standalone review; numbering and citations are local)")
+    print(f"Built {output.relative_to(ROOT)} (standalone review; numbering and citations are local)", flush=True)
+    if view:
+        open_pdf(output)
 
 
 def watch(target: str) -> None:
@@ -218,11 +253,14 @@ def main() -> None:
     parser.add_argument("target", nargs="?", default="all", choices=("all", "guide", "thesis", "cover", "spine", "test"))
     parser.add_argument("--strict", action="store_true", help="Fail on Typst warnings")
     parser.add_argument("--file", help="Chapter source file for the chapter command")
+    parser.add_argument("--open", dest="view", action="store_true", help="Display a successfully built single PDF")
     args = parser.parse_args()
+    if args.view and not (args.command == "chapter" or (args.command == "build" and args.target in ("thesis", "guide", "cover", "spine"))):
+        parser.error("--open is supported for chapter or build with a single PDF target")
     if args.command == "chapter":
         if not args.file or args.target != "all":
             parser.error("Use chapter --file src/chapters/NAME.typ")
-        build_chapter(args.file)
+        build_chapter(args.file, view=args.view)
         return
     if args.file:
         parser.error("--file is only supported for chapter")
@@ -237,7 +275,7 @@ def main() -> None:
     elif args.command == "watch":
         watch("thesis" if args.target == "all" else args.target)
     else:
-        build(args.target, strict=args.strict)
+        build(args.target, strict=args.strict, view=args.view)
 
 
 if __name__ == "__main__":

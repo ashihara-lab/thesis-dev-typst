@@ -72,3 +72,7 @@ python3 tools/project.py build spine --strict
 ## 章単体の確認
 
 `src/chapters/` の章を開き，任意の Action Buttons の Build chapter または Tasks: Run Task の Typst: Build chapter を実行します．出力は `build/chapters/章名.pdf` です．章内の番号・文献は独立して計算され，他章への参照がある場合は全文の Build thesis が必要です．提出には必ず全文のPDFを使用してください．
+
+## PDFの表示
+
+Build thesis / Build chapter / Build guide のVS Codeタスクは成功後に対応するPDFを開きます．VS Code 1.149以降の標準PDFプレビューはファイル更新時の表示位置を保持します（公式リリースノート https://code.visualstudio.com/updates/v1_149 ）．VS Code CLIが見つからない場合はOSのPDFビューアを使用します．章を再ビルドするときは章のソースタブを選択してください．CLIは通常表示せず，単独のPDFに対して --open を指定した場合だけ表示します．GUIの自動表示・更新は実機未検証です．
