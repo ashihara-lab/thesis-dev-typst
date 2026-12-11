@@ -6,9 +6,13 @@
 
 試験配布版が公開されたら，[GitHub Releases](https://github.com/ashihara-lab/thesis-dev-typst/releases) の Assets から `thesis-dev-typst-0.1.0-rc.1.zip` を取得してください（自動生成される Source code ZIP ではありません）．掲載前は成功した開発CIの release-candidate artifact を使用できます．[配布とリリース手順](docs/release.md) を参照してください．学生用コピーでは開発用CIは自動実行されません．
 
+## GitHub Templateから始める場合
+
+Gitで原稿の変更履歴を管理したり，GitHub連携のAIや共同編集を利用したりする場合は，[GitHub Templateによる導入](docs/setup-github.md)を参照してください．研究室のテンプレートから自分専用の **Privateリポジトリ** を作成し，ローカルにcloneして同じSetupを実行します．GitHubへの登録はZIP利用者には不要です．テンプレート機能は検証済みmainの公開後に有効化します．
+
 ## クイックスタート
 
-1. 配布ZIPを展開する．Windowsでは長い展開先をランチャーが自動的に短縮する（実体は元の場所に残す）．Python，VS Code，Git，Homebrew などの事前導入は不要．
+1. 配布ZIPを展開するか，自分のPrivateリポジトリをcloneする．Windowsでは長い展開先をランチャーが自動的に短縮する（実体は元の場所に残す）．Python，VS Code，Git，Homebrew などの事前導入は不要．
 2. macOS は `Setup-macOS.command`，Windows は `Setup-Windows.cmd` をダブルクリックする．Linux は `bash tools/portable-bootstrap.sh`．macOSで実行がブロックされた場合は[macOSのセットアップ手順](docs/setup-macos.md#2-macosのセキュリティ警告が出る場合)を参照する．
 3. 固定版Python，Typst，フォント，VS Code，Tinymistをプロジェクト内部に取得・検証し，専用VS Codeを起動する．初回のみネット接続が必要．
 4. 初回に Restricted Mode が表示された場合は，配布元を確認したうえでこのフォルダーのみ Trust する．

@@ -6,7 +6,7 @@
 
 == 最初のビルド
 
-配布 ZIP を展開し，macOS では `Setup-macOS.command`，Windows では `Setup-Windows.cmd` をダブルクリックする．Linux では `bash tools/portable-bootstrap.sh` を実行する．Python，VS Code，Git の事前導入は不要である．
+配布 ZIP を展開するか，GitHub Template から作成した Private リポジトリを clone する（詳細は `docs/setup-github.md`）．macOS では `Setup-macOS.command`，Windows では `Setup-Windows.cmd` をダブルクリックする．Linux では `bash tools/portable-bootstrap.sh` を実行する．Python，VS Code の事前導入は不要である．ZIP 経路では Git も不要である．
 
 固定版 Python，VS Code，Tinymist，Typst，日本語フォントを取得する．SHA-256 検証に失敗した配布物は使用しない．システムフォントや PATH を変更しない．初回のセットアップ後は専用エディタが起動する．次回は OS に対応する Open ランチャーを実行する．
 

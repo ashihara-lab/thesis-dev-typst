@@ -10,6 +10,10 @@
 - ソースZIPには取得済みコンパイラ，フォント，生成物，Git履歴を含めない．初期化時に公式配布元から取得する．
 - 展開後，OS用セットアップランチャーを実行してから執筆する．Python と VS Code の事前導入は不要．研究原稿は公開しないこと．
 
+## GitHub Template経路
+
+試験配布用のmainで全CIが成功した後，リポジトリの Settings → General → Template repository を有効にする．ZIP配布とは別に，[GitHub Templateによる導入](setup-github.md)を提供する．既定ブランチだけを複製し，学生の作成先はPrivateを標準とする．テンプレートはタグではなく作成時点のmainを複製するため，mainを配布可能な状態に保つ．テンプレートの設定と生成したリポジトリでのSetup・同期の受入確認を行う．
+
 ## CI の運用
 
 開発用の3 OS回帰テストは ashihara-lab/thesis-dev-typst のみを対象とする．学生用コピーでは開発時の固定サンプルを前提とする回帰テストが自動実行されない．

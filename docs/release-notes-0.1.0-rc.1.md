@@ -2,7 +2,7 @@
 
 ## 使い方
 
-Assets の thesis-dev-typst-0.1.0-rc.1.zip を取得して展開し，OSに対応する Setup ランチャーをダブルクリックする．初回はネット接続が必要．次回から Open ランチャーを使用する．詳細は docs/setup.md．
+Assets の thesis-dev-typst-0.1.0-rc.1.zip を取得して展開し，OSに対応する Setup ランチャーをダブルクリックする．初回はネット接続が必要．次回から Open ランチャーを使用する．詳細は docs/setup.md．GitHubで原稿を管理する場合はTemplateからPrivateリポジトリを作成してcloneし，同じSetupを実行できる（docs/setup-github.md）．Templateの公開設定と独立した受入試験は別途行う．
 
 ## 主な機能
 

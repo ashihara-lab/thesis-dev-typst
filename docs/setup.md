@@ -1,6 +1,6 @@
 # 環境構築
 
-配布ZIPを展開し，OS別の Setup を実行する．Python・VS Code・Gitの事前導入は不要．初回はネット接続が必要．
+配布ZIPを展開するか，[GitHub Template](setup-github.md)から作成したPrivateリポジトリをcloneし，OS別の Setup を実行する．Python・VS Code・Gitの事前導入は不要．初回はネット接続が必要．
 
 - [macOS](setup-macos.md)
 - [Windows](setup-windows.md)
