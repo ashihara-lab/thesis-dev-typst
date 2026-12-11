@@ -19,3 +19,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/collect_toolchain_hashes.py
+        env:
+          GH_TOKEN: ${{ github.token }}

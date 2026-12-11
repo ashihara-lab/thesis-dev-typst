@@ -7,6 +7,8 @@ independent upstream provenance verification.
 import hashlib
 import io
 import json
+import os
+import urllib.request
 import tarfile
 import zipfile
 from pathlib import PurePosixPath
@@ -27,7 +29,14 @@ def executable(data, name, ext):
         return archive.extractfile(entries[0]).read()
 
 def main():
-    release = json.loads(download(f"https://api.github.com/repos/typst/typst/releases/tags/v{VERSION}"))
+    headers = {"User-Agent": "thesis-dev-typst-inventory", "Accept": "application/vnd.github+json"}
+    token = os.environ.get("GH_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(
+        f"https://api.github.com/repos/typst/typst/releases/tags/v{VERSION}", headers=headers)
+    with urllib.request.urlopen(request, timeout=120) as response:
+        release = json.load(response)
     manifest = {"typst": VERSION, "assets": {}, "fonts": {}}
     for asset in release["assets"]:
         name = asset["name"]
