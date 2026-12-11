@@ -1,0 +1,9 @@
+{
+  "tinymist.systemFonts": false,
+  "tinymist.fontPaths": [
+    "${workspaceFolder}/fonts"
+  ],
+  "tinymist.exportPdf": "never",
+  "files.encoding": "utf8",
+  "files.eol": "\n"
+}

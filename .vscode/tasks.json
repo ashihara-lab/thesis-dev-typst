@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Typst: Setup",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/project.py",
+        "setup"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "tools/project.py",
+          "setup"
+        ]
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Typst: Build",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/project.py",
+        "build"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "tools/project.py",
+          "build"
+        ]
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

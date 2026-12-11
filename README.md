@@ -1,2 +1,40 @@
 # thesis-dev-typst
-A reproducible Typst-based thesis writing environment for physics research.
+
+物理系の修士・博士論文を対象とする，ローカルファーストの Typst 執筆環境．現在は開発段階であり，専攻の提出規定への適合は未検証です．
+
+## クイックスタート
+
+1. GitHub の Use this template から自分専用の非公開リポジトリを作成するか，ZIP を展開する．
+2. Git（履歴管理する場合），Python 3.10 以上，VS Code を用意する．
+3. リポジトリのルートを VS Code で開き，推奨拡張機能 Tinymist をインストールする．
+4. VS Code のターミナルで次を実行する（macOS/Linux）．
+
+```sh
+python3 tools/project.py setup
+python3 tools/project.py build
+```
+
+Windows PowerShell では次を実行する．
+
+```powershell
+py -3 tools/project.py setup
+py -3 tools/project.py build
+```
+
+初回のみコンパイラとフォントを公式配布元から取得します．システムフォントや PATH は変更しません．
+生成物は build/guide.pdf と build/thesis.pdf です．まず guide.pdf を参照してください．
+VS Code で src/guide.typ または src/main.typ を開き，Tinymist の Preview を起動すると編集結果を確認できます．複数ファイルを編集する場合は対象のメインファイルを固定してください．
+プレビューは拡張機能内蔵のコンパイラを使うため，提出用 PDF は必ず上記の固定 CLI で生成してください．
+
+## 執筆
+
+- src/metadata.typ：著者，題目，学位種別など
+- src/main.typ：本文各章の順序
+- src/chapters/：論文本文
+- src/template/：組版，フォント，番号，独自関数
+- src/references/references.bib：Zotero / Better BibTeX の出力先
+- src/guide.typ：独立した使用ガイドのエントリーポイント
+
+参考文献は Zotero の Better BibLaTeX 自動エクスポート（Keep updated）で管理する．既存の引用キーを利用し，本文では @citation-key と記述する．文献データの全項目の互換性は未検証です．
+
+詳細は [設計仕様](docs/DESIGN.md)，[環境構築](docs/setup.md)，[開発計画](docs/ROADMAP.md) を参照．
