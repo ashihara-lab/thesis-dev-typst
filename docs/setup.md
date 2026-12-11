@@ -28,6 +28,11 @@ Windows は `python3` を `py -3` に置き換える．watch は Ctrl+C で停�
 Typst: Initialize で初期化，Typst: Check environment で環境確認，Typst: Build thesis で提出用候補を生成する．
 既定のビルドタスクは論文本体のみ（Windows/Linux: Ctrl+Shift+B，macOS: Cmd+Shift+B）．
 全 PDF を更新したいときは Typst: Build all PDFs．
+
+### ワンクリックビルド
+
+任意の [VsCode Action Buttons](https://marketplace.visualstudio.com/items?itemName=seunlanlege.action-buttons) を導入し，必要なら Reload Window を実行する．ウィンドウ下部のステータスバーに Build thesis が表示される設定を用意している．クリックすると保存後に VS Code の既定ビルドタスクが起動し，固定 CLI で build/thesis.pdf を生成する．編集中の章ファイルによらず論文全体が対象．追加拡張機能なしでも既定ショートカットとタスクは利用できる．Tinymist の Export PDF は内蔵コンパイラを使用するため，固定 CLI による正式ビルドとは区別する．ボタンの表示と実機操作は未検証．
+
 Typst: Watch thesis は固定 CLI による PDF 更新であり，Tinymist のインタラクティブプレビューとは別である．
 
 src/main.typ を開き，Typst Pin Main を実行してから Typst Preview: の候補を選ぶ．別の文書を開く場合は Typst Unpin Main を実行する．詳細は [GUI実機検証](gui-checklist.md)．Tinymist の GUI・設定・引用補完の動作は実機未検証．GUI を使わずとも CLI で執筆・ビルドできる．

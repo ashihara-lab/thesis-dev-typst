@@ -10,7 +10,7 @@
 
 1. 配布用ZIPを展開するか，GitHubのテンプレート機能が有効な場合は自分専用の非公開リポジトリを作成する．
 2. Git（履歴管理する場合），Python 3.10 以上，VS Code を用意する．
-3. リポジトリのルートを VS Code で開き，推奨拡張機能 Tinymist をインストールする．
+3. リポジトリのルートを VS Code で開き，推奨拡張機能 Tinymist をインストールする．ワンクリックビルドには任意の VsCode Action Buttons 拡張機能も導入する．
 4. VS Code のターミナルで次を実行する（macOS/Linux）．
 
 ```sh
@@ -26,7 +26,7 @@ py -3 tools/project.py init
 初回のみコンパイラとフォントを公式配布元から取得し，固定 SHA-256 に一致することを検証します．システムフォントや PATH は変更しません．
 生成物は build/guide.pdf，build/thesis.pdf，build/cover.pdf，build/spine.pdf です．まず guide.pdf を参照してください．
 VS Code で src/guide.typ または src/main.typ を開き，Tinymist の Preview を起動すると編集結果を確認できます．複数ファイルを編集する場合は対象のメインファイルを固定してください．
-プレビューは拡張機能内蔵のコンパイラを使うため，提出用 PDF は必ず固定 CLI で生成してください．既定の VS Code ビルドタスク（Ctrl+Shift+B / Cmd+Shift+B）は論文本体を厳格ビルドします．全 PDF の生成・監視などは Tasks: Run Task から選択できます．GUI は実機未検証です．
+プレビューは拡張機能内蔵のコンパイラを使うため，提出用 PDF は必ず固定 CLI で生成してください．既定の VS Code ビルドタスク（Ctrl+Shift+B / Cmd+Shift+B）は論文本体を厳格ビルドします．全 PDF の生成・監視などは Tasks: Run Task から選択できます．VsCode Action Buttons を導入すると，ステータスバーの Build thesis ボタンで同じ既定ビルドタスクを実行できます．GUI は実機未検証です．
 
 ## 執筆
 
