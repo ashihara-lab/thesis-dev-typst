@@ -16,12 +16,14 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_ROOT = {"README.md", "LICENSE", "VERSION", "AGENTS.md",
                 ".gitignore", ".gitattributes", ".editorconfig",
-                "toolchain.json", "toolchain-checksums.json"}
+                "toolchain.json", "toolchain-checksums.json",
+                "Setup-macOS.command", "Setup-Windows.cmd"}
 ALLOWED_DIRS = {"src", "docs", "tools", "tests", ".vscode", ".github"}
 ALLOWED_SUFFIXES = {".typ", ".bib", ".csl", ".md", ".py", ".json", ".svg", ".yml", ".yaml"}
 REQUIRED = {"LICENSE", "VERSION", "README.md", "AGENTS.md", "toolchain.json",
             "toolchain-checksums.json", "tools/project.py", "src/main.typ",
-            "src/guide.typ", ".vscode/settings.json", ".github/workflows/build.yml"}
+            "src/guide.typ", ".vscode/settings.json", ".github/workflows/build.yml",
+            "Setup-macOS.command", "Setup-Windows.cmd", "tools/setup_student.py"}
 
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
@@ -58,7 +60,7 @@ def package(output_dir):
         for path, data in sorted(files.items()):
             info = zipfile.ZipInfo(f"{prefix}/{path}", date_time=(1980, 1, 1, 0, 0, 0))
             info.create_system = 3
-            info.external_attr = 0o100644 << 16
+            info.external_attr = (0o100755 if path == "Setup-macOS.command" else 0o100644) << 16
             info.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(info, data, compresslevel=9)
     with zipfile.ZipFile(archive) as z:
