@@ -61,7 +61,8 @@ def editor_cli(root=EDITOR):
     system = platform.system()
     env = os.environ.copy()
     for key in ("VSCODE_PORTABLE", "VSCODE_IPC_HOOK_CLI", "ELECTRON_RUN_AS_NODE",
-                "VSCODE_CWD", "VSCODE_NLS_CONFIG"):
+                "VSCODE_CWD", "VSCODE_NLS_CONFIG", "VSCODE_DEV", "NODE_OPTIONS",
+                "NODE_PATH"):
         env.pop(key, None)
     tmp = BASE / "tmp"
     tmp.mkdir(parents=True, exist_ok=True)
@@ -79,9 +80,15 @@ def editor_cli(root=EDITOR):
 
 def code(*args, capture=False, timeout=120):
     command, env = editor_cli()
-    return subprocess.run([*command, *args], env=env, cwd=ROOT, check=True,
-                          text=True, encoding="utf-8", errors="replace",
-                          capture_output=capture, timeout=timeout)
+    result = subprocess.run([*command, *args], env=env, cwd=ROOT,
+                            text=True, encoding="utf-8", errors="replace",
+                            capture_output=capture, timeout=timeout)
+    if result.returncode != 0:
+        if capture:
+            print(result.stdout, file=sys.stderr)
+            print(result.stderr, file=sys.stderr)
+        result.check_returncode()
+    return result
 
 
 def install_editor(spec):

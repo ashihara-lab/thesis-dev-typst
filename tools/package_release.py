@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_ROOT = {"README.md", "LICENSE", "VERSION", "AGENTS.md",
                 ".gitignore", ".gitattributes", ".editorconfig",
                 "toolchain.json", "toolchain-checksums.json",
-                "Setup-macOS.command", "Setup-Windows.cmd"}
+                "Setup-macOS.command", "Setup-Windows.cmd", "portable-lock.json", "portable-python.tsv"}
 ALLOWED_DIRS = {"src", "docs", "tools", "tests", ".vscode", ".github"}
 ALLOWED_SUFFIXES = {".typ", ".bib", ".csl", ".md", ".py", ".json", ".svg", ".yml", ".yaml"}
 REQUIRED = {"LICENSE", "VERSION", "README.md", "AGENTS.md", "toolchain.json",

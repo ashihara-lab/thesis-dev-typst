@@ -18,9 +18,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_portable*.py'
-      - run: python tools/resolve_portable_lock.py portable-lock.json
+      - run: mkdir -p candidate-lock
+      - run: python tools/resolve_portable_lock.py candidate-lock/portable-lock.json
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - run: diff -u portable-lock.json candidate-lock/portable-lock.json
+      - run: diff -u portable-python.tsv candidate-lock/portable-python.tsv
       - run: cat portable-lock.json
       - uses: actions/upload-artifact@v4
         with:
@@ -41,9 +44,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: portable-lock-candidate
       - if: runner.os != 'Windows'
         run: bash tools/portable-bootstrap.sh --no-open
       - if: runner.os == 'Windows'

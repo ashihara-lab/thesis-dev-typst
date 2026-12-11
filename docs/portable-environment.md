@@ -10,3 +10,5 @@
 - 対応候補はmacOS Intel/Apple Silicon、Windows x64/ARM64、Linux x64/ARM64。実機・CI確認済みの範囲と区別して報告する。
 
 この段階では正式配布を行わない。固定ロックのレビュー、ネイティブランチャーでのクリーン取得、専用エディタの隔離と起動、VS Codeタスクへの専用Python統合、配布ZIPの更新、Mac/Windows GUI試験を経て既存経路を置換する。
+
+候補ロックは Actions run 48753650099 の resolve ジョブで取得し、公式配布メタデータを確認のうえ本ブランチにコミットした。以後の実機経路はこのロックを使う。CI は上流との一致も検証する。最初の試験では macOS/Linux の CLI 経路が成功、Windows は専用 VS Code CLI の拡張機能一覧取得で失敗したため、診断を追加する。GUI は未検証。
