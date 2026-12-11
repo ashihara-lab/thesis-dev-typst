@@ -154,3 +154,20 @@ class PortableTests(unittest.TestCase):
             finally:
                 if short is not None:
                     shutil.rmtree(short)
+
+    def test_local_buttons_vsix(self):
+        import zipfile
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            a, b = root / "a.vsix", root / "b.vsix"
+            editor.buttons.build(a)
+            editor.buttons.build(b)
+            self.assertEqual(a.read_bytes(), b.read_bytes())
+            with zipfile.ZipFile(a) as z:
+                self.assertIsNone(z.testzip())
+                z.extractall(root / "unpacked")
+            installed = root / "unpacked/extension"
+            editor.buttons.verify_installed(installed)
+            (installed / "extension.js").write_text("modified", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, "differs"):
+                editor.buttons.verify_installed(installed)

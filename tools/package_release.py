@@ -25,7 +25,8 @@ REQUIRED = {"LICENSE", "VERSION", "README.md", "AGENTS.md", "toolchain.json",
             "src/guide.typ", ".vscode/settings.json", ".github/workflows/build.yml",
             "Setup-macOS.command", "Setup-Windows.cmd", "Open-macOS.command", "Open-Windows.cmd",
             "portable-lock.json", "portable-python.tsv", "tools/portable-bootstrap.sh",
-            "tools/portable-bootstrap.cmd", "tools/portable_editor.py", "tools/runtime_integrity.py"}
+            "tools/portable-bootstrap.cmd", "tools/portable_editor.py", "tools/runtime_integrity.py",
+            "tools/bundle_buttons.py", "tools/build-buttons/package.json", "tools/build-buttons/extension.js", "tools/build-buttons/README.md"}
 
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
@@ -41,7 +42,7 @@ def source_entries():
         p = PurePosixPath(path)
         if mode not in ("100644", "100755") or kind != "blob":
             raise RuntimeError(f"Unexpected non-regular tracked entry: {path}")
-        if not (path in ALLOWED_ROOT or path in {"tools/portable-bootstrap.sh", "tools/portable-bootstrap.cmd"} or
+        if not (path in ALLOWED_ROOT or path in {"tools/portable-bootstrap.sh", "tools/portable-bootstrap.cmd", "tools/build-buttons/extension.js"} or
                 (p.parts[0] in ALLOWED_DIRS and p.suffix in ALLOWED_SUFFIXES)):
             raise RuntimeError(f"Unexpected tracked path; review before packaging: {path}")
         if any(part in ("build", "fonts", ".tools", "__pycache__", ".git") for part in p.parts):

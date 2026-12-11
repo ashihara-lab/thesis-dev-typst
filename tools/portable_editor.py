@@ -27,6 +27,9 @@ EXTENSIONS = BASE / "extensions"
 _integrity_spec = importlib.util.spec_from_file_location("runtime_integrity", Path(__file__).with_name("runtime_integrity.py"))
 integrity = importlib.util.module_from_spec(_integrity_spec)
 _integrity_spec.loader.exec_module(integrity)
+_buttons_spec = importlib.util.spec_from_file_location("bundle_buttons", Path(__file__).with_name("bundle_buttons.py"))
+buttons = importlib.util.module_from_spec(_buttons_spec)
+_buttons_spec.loader.exec_module(buttons)
 
 
 def platform_key():
@@ -240,20 +243,26 @@ def extension_ids():
     return {line.strip().lower() for line in output.splitlines() if "@" in line}
 
 
-def extension_root(lock):
-    """Identify only the pinned Tinymist installation, not mutable registry files."""
-    expected = lock["versions"]["tinymist"]
+def extension_root(lock, extension_id="myriad-dreamin.tinymist"):
+    """Identify a pinned extension directory, not mutable registry files."""
+    publisher, name = extension_id.split(".", 1)
+    expected = lock["versions"]["tinymist"] if extension_id != buttons.ID else buttons.package()["version"]
     matches = []
     for path in EXTENSIONS.iterdir():
-        if not path.is_dir() or not path.name.lower().startswith("myriad-dreamin.tinymist-"):
+        if not path.is_dir() or not path.name.lower().startswith(extension_id + "-"):
             continue
         package = json.loads((path / "package.json").read_text(encoding="utf-8"))
         if (package.get("publisher", "").lower(), package.get("name", "").lower(),
-                package.get("version")) == ("myriad-dreamin", "tinymist", expected):
+                package.get("version")) == (publisher, name, expected):
             matches.append(path)
     if len(matches) != 1:
-        raise RuntimeError(f"Expected exactly one pinned Tinymist directory, found {matches}")
+        raise RuntimeError(f"Expected exactly one pinned {extension_id} directory, found {matches}")
     return matches[0]
+
+
+def expected_extensions(lock):
+    return {"myriad-dreamin.tinymist@" + lock["versions"]["tinymist"],
+            buttons.ID + "@" + buttons.package()["version"]}
 
 
 def verify_runtime(lock):
@@ -261,6 +270,9 @@ def verify_runtime(lock):
     integrity.verify(BASE / "python", allow_python_cache=True)
     integrity.verify(EDITOR)
     integrity.verify(extension_root(lock))
+    local = extension_root(lock, buttons.ID)
+    integrity.verify(local)
+    buttons.verify_installed(local)
 
 
 def check(lock, *, deep=False):
@@ -268,7 +280,7 @@ def check(lock, *, deep=False):
     marker = EDITOR / ".archive-sha256"
     if not marker.is_file() or marker.read_text().strip() != spec["editor"]["sha256"]:
         raise RuntimeError("Editor not initialized; run setup")
-    for path in (BASE / "python", EDITOR, extension_root(lock)):
+    for path in (BASE / "python", EDITOR, extension_root(lock), extension_root(lock, buttons.ID)):
         if not (path / integrity.MANIFEST).is_file():
             raise RuntimeError(f"Missing runtime inventory in {path}; rebuild this component")
     if deep:
@@ -276,8 +288,7 @@ def check(lock, *, deep=False):
     version = code("--version", capture=True).stdout.splitlines()[0].strip()
     if version != lock["versions"]["editor"]:
         raise RuntimeError(f"Unexpected editor version: {version}")
-    expected = "myriad-dreamin.tinymist@" + lock["versions"]["tinymist"]
-    if extension_ids() != {expected}:
+    if extension_ids() != expected_extensions(lock):
         raise RuntimeError("Unexpected isolated extension set; run setup or repair it")
     subprocess.run([sys.executable, "-I", "-B", str(ROOT / "tools/project.py"), "check"], cwd=ROOT, check=True)
     print("Portable environment checks passed.", flush=True)
@@ -295,16 +306,26 @@ def setup(lock):
         install_editor(spec["editor"])
         integrity.verify(EDITOR)
         configure()
-        expected = "myriad-dreamin.tinymist@" + lock["versions"]["tinymist"]
         ids = extension_ids()
-        if ids != {expected}:
-            if ids:
-                raise RuntimeError("Unexpected extensions in the dedicated directory; review before repair")
+        expected = expected_extensions(lock)
+        if ids - expected:
+            raise RuntimeError("Unexpected extensions in the dedicated directory; review before repair")
+        tinymist = "myriad-dreamin.tinymist@" + lock["versions"]["tinymist"]
+        if tinymist not in ids:
             with tempfile.TemporaryDirectory(prefix=".vsix-stage-", dir=BASE) as name:
                 path = Path(name) / "tinymist.vsix"
                 download(spec["tinymist"], path)
                 code("--install-extension", str(path), timeout=300)
                 integrity.seal(extension_root(lock))
+        local = buttons.ID + "@" + buttons.package()["version"]
+        if local not in ids:
+            with tempfile.TemporaryDirectory(prefix=".buttons-stage-", dir=BASE) as name:
+                path = Path(name) / "thesis-build-buttons.vsix"
+                buttons.build(path)
+                code("--install-extension", str(path), "--do-not-sync", timeout=120)
+                installed = extension_root(lock, buttons.ID)
+                buttons.verify_installed(installed)
+                integrity.seal(installed)
         check(lock, deep=True)
         initialized.write_text("1\n", encoding="ascii")
     finally:
