@@ -12,8 +12,10 @@
 ]
 
 #main-matter[
-  #include "chapters/01-introduction.typ"
-  #include "chapters/02-theory.typ"
+  #import "chapters/01-introduction.typ": chapter-body as introduction
+  #introduction
+  #import "chapters/02-theory.typ": chapter-body as theory
+  #theory
 
   #pagebreak(weak: true)
   #include "backmatter/acknowledgements.typ"

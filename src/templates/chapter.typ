@@ -1,6 +1,6 @@
-// Copy into src/chapters/ and include from src/main.typ.
-// Replace the heading and label with unique manuscript-specific values.
-// #import "../template/physics.typ": *
+#import "../template/chapter-preview.typ": chapter-preview
+// Add imports above this line. Edit the manuscript inside chapter-body.
+#let chapter-body = [
 = 章のタイトル <chap-new>
 
 == 背景と目的
@@ -18,3 +18,7 @@
 == まとめ
 
 この章の結論を記述する．
+]
+
+// Standalone entry point for Tinymist and Build chapter.
+#chapter-preview(chapter-body)

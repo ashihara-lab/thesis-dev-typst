@@ -76,3 +76,7 @@ python3 tools/project.py build spine --strict
 ## PDFの表示
 
 Build thesis / Build chapter / Build guide のVS Codeタスクは成功後に対応するPDFを開きます．VS Code 1.149以降の標準PDFプレビューはファイル更新時の表示位置を保持します（公式リリースノート https://code.visualstudio.com/updates/v1_149 ）．VS Code CLIが見つからない場合はOSのPDFビューアを使用します．章を再ビルドするときは章のソースタブを選択してください．CLIは通常表示せず，単独のPDFに対して --open を指定した場合だけ表示します．GUIの自動表示・更新は実機未検証です．
+
+## 章のライブプレビュー
+
+各章は共通スタイル・参考文献を読み込む独立文書です．本文は chapter-body の角括弧内に記述し，main.typ からはその変数を import して挿入します．章のソースを開いて，別のメインファイルが pin されていれば Typst Unpin Main を実行し，Typst Preview: の VS Code 内プレビューを開始してください．保存で表示を更新する設定です．他章参照を含む場合は main.typ の全文プレビューを使います．通常の保存時はPDFを書き出さず，固定CLIでのPDF生成はビルドボタンを使います．

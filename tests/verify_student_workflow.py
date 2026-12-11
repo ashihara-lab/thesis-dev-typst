@@ -77,8 +77,7 @@ def main():
         new_chapter = src / "chapters/03-experiment.typ"
         shutil.copy2(src / "templates/chapter.typ", new_chapter)
         replace_once(new_chapter, '章のタイトル <chap-new>', '実験検証 <chap-experiment>')
-        with new_chapter.open("a", encoding="utf-8") as stream:
-            stream.write("\n" + """$ x = 3 $ <eq-experiment>
+        added = """$ x = 3 $ <eq-experiment>
 
 #figure(image("../figures/student.svg", width: 40%), caption: [試験図]) <fig-experiment>
 #figure(table(columns: 2, [A], [B], [1], [2]), caption: [試験表]) <tab-experiment>
@@ -89,7 +88,8 @@ Local figure: #ref(<fig-experiment>, supplement: none).
 Local table: #ref(<tab-experiment>, supplement: none).
 
 Reference: @studentfixture2026.
-""")
+"""
+        replace_once(new_chapter, "\n]\n", "\n" + added + "\n]\n")
         shutil.copy2(src / "guide/assets/optics-demo.svg", src / "figures/student.svg")
         new_appendix = src / "backmatter/appendix-b.typ"
         shutil.copy2(src / "templates/appendix.typ", new_appendix)
@@ -97,7 +97,7 @@ Reference: @studentfixture2026.
         with new_appendix.open("a", encoding="utf-8") as stream:
             stream.write("\n$ y = 2 $ <eq-appendix-b>\n\nAppendix check: #ref(<eq-appendix-b>, supplement: none).\n")
         main = src / "main.typ"
-        replace_once(main, '#include "chapters/02-theory.typ"', '#include "chapters/02-theory.typ"\n  #include "chapters/03-experiment.typ"')
+        replace_once(main, '#theory', '#theory\n  #import "chapters/03-experiment.typ": chapter-body as experiment\n  #experiment')
         replace_once(main, '#include "backmatter/appendix.typ"', '#include "backmatter/appendix.typ"\n  #include "backmatter/appendix-b.typ"')
         bib = src / "references/references.bib"
         with bib.open("a", encoding="utf-8") as stream:

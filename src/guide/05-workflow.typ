@@ -2,18 +2,21 @@
 
 == 章の追加と並べ替え
 
-`src/templates/chapter.typ` を `src/chapters/03-experiment.typ` などにコピーする．先頭の章見出し，ラベル，本文を編集する．次に `main.typ` の main-matter 内に include を追加する．
+`src/templates/chapter.typ` を `src/chapters/03-experiment.typ` などにコピーする．chapter-body の内部に見出し，ラベル，本文を書く．次に `main.typ` の main-matter 内に import と本文の挿入を追加する．
 
 ```typ
 #main-matter[
-  #include "chapters/01-introduction.typ"
-  #include "chapters/02-theory.typ"
-  #include "chapters/03-experiment.typ"
+  #import "chapters/01-introduction.typ": chapter-body as introduction
+  #introduction
+  #import "chapters/02-theory.typ": chapter-body as theory
+  #theory
+  #import "chapters/03-experiment.typ": chapter-body as experiment
+  #experiment
   // 謝辞・参考文献・付録はこの後に置く
 ]
 ```
 
-ファイル名の数字は整理のためであり，実際の章番号は include の順序から自動的に決まる．同じ章を二度読み込まない．通常は全文書をビルドする．章だけの確認には Build chapter タスクを使える．独立した番号・引用となり，他章への参照は全文ビルドが必要である．
+ファイル名の数字は整理のためであり，実際の章番号は 本文の挿入順序から自動的に決まる．同じ章を二度読み込まない．通常は全文書をビルドする．章を直接開いて Tinymist Preview で確認できる．保存時に更新する．Build chapter は章の PDF を生成する．独立した番号・引用となり，他章への参照は全文ビルドが必要である．
 
 == 前付けと後付け
 

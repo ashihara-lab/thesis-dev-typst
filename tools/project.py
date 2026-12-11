@@ -220,8 +220,7 @@ def build_chapter(filename: str, *, view: bool = False) -> None:
         temporary = Path(directory) / "chapter.pdf"
         result = subprocess.run([
             str(BIN), "compile", "--root", str(ROOT), "--ignore-system-fonts",
-            "--font-path", str(FONTS), "--input", "chapter=chapters/" + relative.as_posix(),
-            str(ROOT / "src/chapter.typ"), str(temporary),
+            "--font-path", str(FONTS), str(source), str(temporary),
         ], cwd=ROOT, capture_output=True)
         sys.stdout.buffer.write(result.stdout)
         sys.stderr.buffer.write(result.stderr)
