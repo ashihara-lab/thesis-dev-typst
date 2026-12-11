@@ -4,7 +4,7 @@
   set text(font: ("Libertinus Serif", "Noto Serif CJK JP"), lang: "ja", size: 11pt)
   set par(justify: true, leading: 0.65em, spacing: 0.8em, first-line-indent: 1em)
   set heading(numbering: "1.1")
-  show heading: set text(font: ("Libertinus Sans", "Noto Sans CJK JP"), weight: "bold", fill: rgb("#303030"))
+  show heading: set text(font: "Noto Sans CJK JP", weight: "bold", fill: rgb("#303030"))
   set math.equation(numbering: "(1)")
   body
 }
