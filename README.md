@@ -54,3 +54,7 @@ python3 tools/project.py build spine --strict
 ## 物理学の記法・図表
 
 `src/template/physics.typ` と `src/template/figures.typ` に文書内の記法を統一するための軽量関数を用意しています．詳細と実際の出力例は使用ガイド第3章を参照してください．単位・化学式の関数は限定的な組版補助であり，siunitx や mhchem の完全な代替ではありません．
+
+## 品質保証
+
+[品質保証と長文性能](docs/quality.md) に，PDF 実出力検査と合成原稿のベンチマーク方法を記載しています．実原稿の組版品質・プレビュー性能は別途評価が必要です．
