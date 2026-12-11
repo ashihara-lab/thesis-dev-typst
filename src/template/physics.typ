@@ -4,10 +4,10 @@
 #let vector(x) = math.bold(x)
 
 // Explicit mathematical conventions. No implicit unit conversion or rounding.
-#let bra(x) = $lr(⟨ #x |)$
-#let ket(x) = $lr(| #x ⟩)$
-#let braket(x, y) = $lr(⟨ #x | #y ⟩)$
-#let matrix-element(x, op, y) = $lr(⟨ #x | #op | #y ⟩)$
+#let bra(x) = $lr(\u{27e8} #x \u{007c})$
+#let ket(x) = $lr(\u{007c} #x \u{27e9})$
+#let braket(x, y) = $lr(\u{27e8} #x \u{007c} #y \u{27e9})$
+#let matrix-element(x, op, y) = $lr(\u{27e8} #x \u{007c} #op \u{007c} #y \u{27e9})$
 #let real-part = math.op("Re")
 #let imag-part = math.op("Im")
 
