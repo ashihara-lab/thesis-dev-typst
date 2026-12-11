@@ -51,3 +51,7 @@ x86-64 と Arm64 の Windows/macOS/Linux 用公式配布物6種類の存在と�
 CI は3 OS の各標準ランナーであり，6組み合わせすべての実行保証ではない．
 
 ビルドが失敗した場合，build/ に以前のPDFが残っている可能性がある．ファイルが存在するだけで成功とは判断せず，コマンドの終了状態を確認すること．
+
+### 章だけをPDF化する
+
+`src/chapters/` の章を開き，ステータスバーの Build chapter（またはタスク Typst: Build chapter）を実行する．共通スタイルと文献ファイルを使う独立ビルドであり，番号は章・文献ともローカルに計算される．他章のラベルを参照している場合はエラーになるため，Build thesis を使う．最終論文のPDFは上書きしない．CLI では `python3 tools/project.py chapter --file src/chapters/02-theory.typ`．Windows は `py -3` に置き換える．

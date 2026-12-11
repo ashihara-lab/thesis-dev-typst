@@ -68,3 +68,7 @@ python3 tools/project.py build spine --strict
 初期化で生成する guide.pdf は7章構成です．初回ビルド，Typst の基本記法，物理学の数式・図表，Zotero，論文の構成，組版の変更，トラブル対応・提出前チェックを収録しています．章・付録のひな型は src/templates/ に，論文用の図は src/figures/ に用意しています．
 
 初期化・メタデータ変更・章と付録の追加・引用の追加・製本寸法変更・エラーからの復旧を，独立した試験用ディレクトリでCI検証します．
+
+## 章単体の確認
+
+`src/chapters/` の章を開き，任意の Action Buttons の Build chapter または Tasks: Run Task の Typst: Build chapter を実行します．出力は `build/chapters/章名.pdf` です．章内の番号・文献は独立して計算され，他章への参照がある場合は全文の Build thesis が必要です．提出には必ず全文のPDFを使用してください．

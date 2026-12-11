@@ -20,6 +20,16 @@
         "useVsCodeApi": true,
         "command": "workbench.action.tasks.build",
         "saveAll": true
+      },
+      {
+        "name": "$(file-pdf) Build chapter",
+        "tooltip": "Build the active chapter as a separate review PDF; local numbering",
+        "useVsCodeApi": true,
+        "command": "workbench.action.tasks.runTask",
+        "args": [
+          "Typst: Build chapter"
+        ],
+        "saveAll": true
       }
     ]
   }
