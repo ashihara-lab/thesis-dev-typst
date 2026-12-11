@@ -6,7 +6,7 @@
 
 == 最初のビルド
 
-Python 3.10 以上と VS Code を用意する．Git を利用する場合は Git も導入する．自分専用の非公開リポジトリを作成するか ZIP を展開し，VS Code でルートフォルダーを開く．Tinymist を導入する．
+Python 3.9 以上と VS Code を用意する（新規導入はサポート中の 3.11 以上を推奨）．Git は履歴管理する場合のみ必要．ZIP を展開し，VS Code を開く前に macOS は `Setup-macOS.command`，Windows は `Setup-Windows.cmd` を実行する．初期化・Tinymist 導入後に VS Code が開く．以下は手動初期化の場合のコマンドである．
 
 macOS / Linux のターミナル：
 

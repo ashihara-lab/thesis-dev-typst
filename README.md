@@ -9,7 +9,7 @@
 ## クイックスタート
 
 1. 配布用ZIPを展開するか，自分専用の非公開リポジトリを作成する．Git は履歴管理する場合のみ必要．
-2. Python 3.10 以上と VS Code を用意する（[macOS](docs/setup-macos.md) ／ [Windows](docs/setup-windows.md)）．Windows は Python Launcher（py）も必要．
+2. Python 3.9 以上（新規導入はサポート中の 3.11 以上を推奨）と VS Code を用意する（[macOS](docs/setup-macos.md) ／ [Windows](docs/setup-windows.md)）．Windows は Python Launcher（py）も必要．
 3. VS Code で作業フォルダーを開く前に，macOS は `Setup-macOS.command`，Windows は `Setup-Windows.cmd` をダブルクリックする．初期化，Tinymist の導入，VS Code の起動を順に実行する．
 4. `src/chapters/01-introduction.typ` を開き，エディタ右上の虫眼鏡（Tinymist Preview）を押す．保存でプレビューが更新される．まず build/guide.pdf を参照する．
 

@@ -46,8 +46,10 @@ def code_command():
 
 
 def run_setup(*, cli_only=False, no_open=False, with_buttons=False):
-    if sys.version_info < (3, 10):
-        raise RuntimeError("Python 3.10+ required: https://www.python.org/downloads/")
+    if sys.version_info < (3, 9):
+        raise RuntimeError("Python 3.9+ required: https://www.python.org/downloads/")
+    if sys.version_info < (3, 11):
+        print("Note: using an existing legacy Python for compatibility. For new installations use a supported Python 3.11+.", file=sys.stderr)
     command, env = (None, None) if cli_only else code_command()
     # The existing locked, checksum-verified initializer is the sole source
     # of compiler/font installation and initial PDF generation.

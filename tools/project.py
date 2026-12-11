@@ -1,4 +1,4 @@
-"""Project-local Typst bootstrap and canonical builds. Python 3.10+."""
+"""Project-local Typst bootstrap and canonical builds. Python 3.9+."""
 from __future__ import annotations
 import argparse
 import io

@@ -2,7 +2,7 @@
 
 ## 全体の流れ
 
-1. Python 3.10 以上と VS Code を用意する（Windows は py も必要）．
+1. Python 3.9 以上（新規導入はサポート中の 3.11 以上を推奨）と VS Code を用意する（Windows は py も必要）．
 2. ZIPを展開するか，自分専用の非公開リポジトリを clone する．
 3. VS Codeを開く前にOS用のセットアップランチャーを実行する．Linux は `python3 tools/setup_student.py`．
 4. 固定CLI・フォント・初回PDFの生成，Tinymist の導入後に VS Code が開く．既に開いていた場合は Reload Window を実行する．
