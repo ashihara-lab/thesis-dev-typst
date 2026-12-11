@@ -4,7 +4,7 @@
 
 == 数式と相互参照
 
-$ i hbar (dif rho)/(dif t) = [H, rho] $ <eq-evolution>
+$ i ℏ (dif rho)/(dif t) = [H, rho] $ <eq-evolution>
 
 式 @eq-evolution は密度演算子の時間発展を記述する．
 微分を定義済みの関数で記述する場合は $ deriv(rho, t) $ と書ける．
