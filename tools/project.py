@@ -155,24 +155,22 @@ def check() -> None:
     print(f"Typst {VERSION}, required font families and all locked SHA-256 checks passed.")
 
 
-def load_portable_editor():
-    # -I excludes the script directory from sys.path.
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("portable_editor", ROOT / "tools/portable_editor.py")
-    editor = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(editor)
-    return editor
-
-
 def open_pdf(path: Path) -> None:
-    """Open a generated PDF only in the dedicated editor, never host VS Code."""
+    """Display the generated PDF outside the manuscript editor."""
     try:
-        editor = load_portable_editor()
-        editor.load_lock()
-        editor.code("--reuse-window", str(path), timeout=30)
-    except (OSError, KeyError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
-        print(f"PDF built, but dedicated editor could not open it: {exc}", file=sys.stderr)
-        print(f"Open manually in the dedicated editor: {path}", file=sys.stderr)
+        system = platform.system()
+        if system == "Darwin":
+            subprocess.run(["/usr/bin/open", "-b", "com.apple.Preview", str(path)],
+                           check=True, timeout=30)
+        elif system == "Windows":
+            os.startfile(str(path))
+        elif system == "Linux":
+            subprocess.run(["xdg-open", str(path)], check=True, timeout=30)
+        else:
+            raise RuntimeError(f"No PDF viewer launcher for {system}")
+    except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+        print(f"PDF built, but external viewer could not open it: {exc}", file=sys.stderr)
+        print(f"Open manually: {path}", file=sys.stderr)
 
 
 def build(target: str, strict: bool = False, *, view: bool = False) -> None:

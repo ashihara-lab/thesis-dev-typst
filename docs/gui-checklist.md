@@ -11,8 +11,8 @@ CIでの固定CLIビルドとGUI操作の成功は区別する．Macで Build th
 2. 生成された guide.pdf を開く．既にVS Codeでフォルダーを開いていた場合は Reload Window．
 3. src/main.typ を開き，コマンドパレットから Typst Pin Main を実行．Typst Preview: の候補からプレビューを開始．
 4. src/chapters/01-introduction.typ を編集し，本文全体のプレビュー更新と双方向のソース移動を確認．変更を戻す．
-5. 既定ビルドタスクで thesis.pdf が更新されることを確認．任意の VsCode Action Buttons をインストールし，ステータスバーの Build thesis をクリックする．章ファイルの未保存変更が保存され，固定 CLI のログが表示され，build/thesis.pdf が更新されることを確認する．
-5a. 章ファイルを開いて Build chapter をクリックし，build/chapters 以下のPDFが開くことを確認する（未検証）．VS Code 1.149以降でソースとPDFを左右に分割し，再ビルドで表示が更新されるか確認する．他の章のPDFと thesis.pdf が変化しないことも確認する．
+5. 既定ビルドタスクで thesis.pdf が更新されることを確認．同梱のビルドボタン拡張を使用し，ステータスバーの Build thesis をクリックする．章ファイルの未保存変更が保存され，固定 CLI のログが表示され，build/thesis.pdf が更新されることを確認する．
+5a. 章ファイルを開いて Build chapter をクリックし，build/chapters 以下のPDFが開くことを確認する（未検証）．生成PDFが外部ビューアに表示され，ソースとライブプレビューの配置が維持されるか，再ビルドで更新されるか確認する．他の章のPDFと thesis.pdf が変化しないことも確認する．
 6. ガイドを編集・プレビューする際には main の pin を解除し，guide.typ を選択．執筆に戻るときは main.typ を再度 pin する．pin はエディタ再起動後に必要になる場合がある．
 7. Typst: Watch thesis を起動して編集でPDFが更新されるか確認し，停止する．
 
@@ -33,3 +33,5 @@ CIでの固定CLIビルドとGUI操作の成功は区別する．Macで Build th
 macOS VS Code 1.149.1 の利用者報告：PDFの原子的置換では章PDFの自動再読込が起こらず，直接上書きでは1–2秒白画面になった．そのため執筆時はTinymistのSVGプレビューを優先する．既存のpinを解除し，各章を直接開いて Typst Preview: の内蔵プレビューを開始する．右側に配置し，保存時の自動更新・文献参照・章切り替えを確認する．別章の相互参照があるときはmain.typで確認する．
 
 2026-12-11 Apple Silicon Mac の利用者報告：本リポジトリの新規clone後，初期化前は日本語グリフが欠落．`python3 tools/project.py init`（9.871秒）と `check` が成功し，4 PDFを生成，日本語と章単体のライブプレビューが正常に表示された．虫眼鏡マークから起動できた．新ランチャー，Windows GUI，クロス章参照のGUI操作は未確認．
+
+2026-12-12 Mac実機・候補16d41b2：SetupのIPC準備完了と専用VS Code起動を確認．当該フォルダーを Trust 後，Build thesis / Build chapter の表示，章プレビュー，章ビルドの正常終了をスクリーンショットおよび利用者報告で確認．生成PDFが執筆ペーンに開くため，外部ビューア方式へ変更する．新方式の実機動作は未確認．オフラインOpenとWindows GUIは未確認．

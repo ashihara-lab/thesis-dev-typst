@@ -11,8 +11,9 @@
 1. 配布ZIPを展開する．Python，VS Code，Git，Homebrew などの事前導入は不要．
 2. macOS は `Setup-macOS.command`，Windows は `Setup-Windows.cmd` をダブルクリックする．Linux は `bash tools/portable-bootstrap.sh`．
 3. 固定版Python，Typst，フォント，VS Code，Tinymistをプロジェクト内部に取得・検証し，専用VS Codeを起動する．初回のみネット接続が必要．
-4. `src/chapters/01-introduction.typ` を開き，右上の虫眼鏡でライブプレビューする．保存で更新される．最初に `build/guide.pdf` を参照する．
-5. 次回以降は `Open-macOS.command` または `Open-Windows.cmd` をダブルクリックする（Linux: `bash tools/portable-bootstrap.sh --open-only`）．
+4. 初回に Restricted Mode が表示された場合は，配布元を確認したうえでこのフォルダーのみ Trust する．
+5. `src/chapters/01-introduction.typ` を開き，右上の虫眼鏡でライブプレビューする．保存で更新される．最初に `build/guide.pdf` を参照する．
+6. 次回以降は `Open-macOS.command` または `Open-Windows.cmd` をダブルクリックする（Linux: `bash tools/portable-bootstrap.sh --open-only`）．
 
 システムのPATH・フォント・既存エディタ設定は変更しない．固定版CLIでの提出用PDF生成はステータスバーの Build thesis（または Cmd+Shift+B / Ctrl+Shift+B）．Build chapter で選択中の章を生成する．専用エディタに限定し，拡張機能の自動更新を無効化する．
 GUI・対応OS/CPUの実機検証状況は [専用環境の設計](docs/portable-environment.md) を参照．この開発版は正式リリース前である．
@@ -61,7 +62,7 @@ Tasks: Run Task の Typst: Build all PDFs で生成する．
 
 ## PDFの表示
 
-Build thesis / Build chapter / Build guide のVS Codeタスクは成功後に対応するPDFを開きます．VS Code 1.149以降の標準PDFプレビューはファイル更新時の表示位置を保持します（公式リリースノート https://code.visualstudio.com/updates/v1_149 ）．専用VS Codeだけを使用します．表示に失敗した場合もPDFは残ります．章を再ビルドするときは章のソースタブを選択してください．CLIは通常表示せず，単独のPDFに対して --open を指定した場合だけ表示します．GUIの自動表示・更新は実機未検証です．
+Build thesis / Build chapter / Build guide は成功後に生成PDFを外部ビューアで開きます．macOS は標準のプレビュー，Windows はPDFの既定アプリ，Linux は xdg-open を使用します．執筆中のソースとTinymistライブプレビューを置き換えません．PDFビューアは表示専用であり，固定版コンパイラやフォントの導入・ビルドには不要です．表示に失敗しても生成済みPDFは残ります．CLIは通常表示せず，単独のPDFに対して --open を指定した場合だけ表示します．外部ビューアの再読込・Windows既定アプリのファイルロックは実機で別途検証します．
 
 ## 章のライブプレビュー
 
