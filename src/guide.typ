@@ -1,4 +1,4 @@
-#import "template/style.typ": thesis-style, title-page
+#import "template/style.typ": thesis-style, title-page, front-matter, main-matter
 #let guide-info = (
   title: [Typst 学位論文執筆ガイド],
   english-title: [Thesis Writing Guide],
@@ -11,11 +11,11 @@
 #show: thesis-style.with(guide-info)
 #set page(numbering: none)
 #title-page(guide-info)
-#set page(numbering: "i")
-#counter(page).update(1)
-#outline(title: [目次], depth: 3)
-#set page(numbering: "1")
-#counter(page).update(1)
+#front-matter[
+  #outline(title: [目次], depth: 3)
+]
+#main-matter[
 #include "guide/01-start.typ"
 #include "guide/02-examples.typ"
 #bibliography("guide/examples.bib", title: [参考文献], style: "ieee")
+]

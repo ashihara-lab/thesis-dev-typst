@@ -13,3 +13,13 @@
   department: [物理工学専攻],
   date: [20XX年XX月],
 )
+
+
+// 製本所の実測・指定寸法に合わせること．既定値は例示にすぎない．
+#let binding-info = (
+  trim-height: 297mm,
+  trim-width: 210mm,
+  spine-width: 12mm,
+  bleed: 0mm,
+  spine-rotation: 90deg,
+)

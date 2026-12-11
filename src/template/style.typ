@@ -43,3 +43,40 @@
     #info.date
   ]
 }
+
+
+// Running header: use the physical page to find its chapter and section.
+// Suppress the header on chapter-opening pages; page numbers stay in the footer.
+#let running-header = context {
+  let physical = here().page()
+  let chapters = query(heading.where(level: 1)).filter(h => h.location().page() <= physical)
+  if chapters.len() > 0 {
+    let chapter = chapters.last()
+    if chapter.location().page() < physical {
+      let sections = query(heading.where(level: 2)).filter(h =>
+        h.location().page() <= physical and h.location().page() >= chapter.location().page()
+      )
+      let current = if calc.odd(counter(page).get().first()) and sections.len() > 0 {
+        sections.last()
+      } else {
+        chapter
+      }
+      set text(font: "Noto Sans CJK JP", size: 8pt, fill: rgb("#5f6368"))
+      align(if calc.odd(counter(page).get().first()) { right } else { left }, current.body)
+      line(length: 100%, stroke: 0.4pt + rgb("#b0b0b0"))
+    }
+  }
+}
+
+// The cover, front matter, and main matter share these transitions.
+#let front-matter(body) = {
+  set page(numbering: "i", header: none)
+  counter(page).update(1)
+  body
+}
+
+#let main-matter(body) = {
+  set page(numbering: "1", header: running-header)
+  counter(page).update(1)
+  body
+}
