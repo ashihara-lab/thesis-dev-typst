@@ -32,5 +32,10 @@
         "saveAll": true
       }
     ]
-  }
+  },
+  "tinymist.preview.refresh": "onSave",
+  "tinymist.preview.partialRendering": true,
+  "tinymist.preview.scrollSync": "onSelectionChangeByMouse",
+  "workbench.editor.revealIfOpen": true,
+  "workbench.editor.openSideBySideDirection": "right"
 }

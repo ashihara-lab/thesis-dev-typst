@@ -59,3 +59,7 @@ CI は3 OS の各標準ランナーであり，6組み合わせすべての実�
 ### PDFの表示と自動更新
 
 Build thesis と Build chapter はそれぞれの生成先を更新し，成功後に VS Code の既存ウィンドウで開く（code --reuse-window）．VS Code 1.149以降には標準PDFプレビューがあり，更新時の表示位置保持に対応する．古い版では更新するかOSのPDFビューアで確認する．VS Code CLIが利用できなければOSの標準ビューアを使用する．macOSで code が見つからなければ Shell Command: Install 'code' command in PATH を利用できる．PDFタブが選択されていると Build chapter の対象にならないため，先に章のソースタブを選択する．ソースとPDFを左右に分割して使える．エラー時は以前のPDFを残して自動表示しない．watch は別機能であり，この自動表示処理は通常ビルドのみ対象．
+
+### 章ファイルから直接ライブプレビュー
+
+章には `chapter-body` と `chapter-preview(chapter-body)` を用意する．main.typ では `chapter-body` のみ import して配置するため，全文の参考文献とカウンタが重複しない．別の文書の pin を解除し，章ファイルをアクティブにして Typst Preview: の VS Code 内表示を開始する．必要ならプレビュータブを右に移動する．設定では保存時にSVGプレビューを更新するがPDFの自動書き出しは無効（固定CLIと分離）．別の章の参照がある場合は main.typ の全文プレビューを使う．

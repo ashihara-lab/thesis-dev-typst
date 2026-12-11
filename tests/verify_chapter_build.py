@@ -38,7 +38,7 @@ run(ROOT/"src/main.typ", ok=False)
 fixture = ROOT/"src/chapters/temporary-crossref-test.typ"
 assert not fixture.exists()
 try:
-    fixture.write_text("= Standalone fixture\n\n@eq-theory\n", encoding="utf-8")
+    fixture.write_text('#import "../template/chapter-preview.typ": chapter-preview\n#let chapter-body = [\n= Standalone fixture\n\n@eq-theory\n]\n#chapter-preview(chapter-body)\n', encoding="utf-8")
     failed = run(fixture, ok=False)
     assert b"eq-theory" in failed.stderr
     assert not (out/"temporary-crossref-test.pdf").exists()
