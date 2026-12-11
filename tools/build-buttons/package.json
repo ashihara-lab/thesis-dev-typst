@@ -1,8 +1,8 @@
 {
   "name": "thesis-build-buttons",
   "displayName": "Thesis Build Buttons",
-  "description": "Two local build buttons for the locked thesis tasks.",
-  "version": "0.1.0",
+  "description": "One context-sensitive button for locked thesis build tasks.",
+  "version": "0.1.1",
   "publisher": "ashihara-lab",
   "engines": {
     "vscode": "^1.149.0"
@@ -22,12 +22,8 @@
   "contributes": {
     "commands": [
       {
-        "command": "ashiharaThesis.buildThesis",
-        "title": "Typst: Build thesis (button)"
-      },
-      {
-        "command": "ashiharaThesis.buildChapter",
-        "title": "Typst: Build chapter (button)"
+        "command": "ashiharaThesis.build",
+        "title": "Typst: Build active target"
       }
     ]
   }

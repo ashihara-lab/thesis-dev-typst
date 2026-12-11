@@ -308,7 +308,9 @@ def setup(lock):
         configure()
         ids = extension_ids()
         expected = expected_extensions(lock)
-        if ids - expected:
+        # Allow the explicitly known earlier bundled extension during setup updates.
+        previous_local = {buttons.ID + "@0.1.0"}
+        if ids - expected - previous_local:
             raise RuntimeError("Unexpected extensions in the dedicated directory; review before repair")
         tinymist = "myriad-dreamin.tinymist@" + lock["versions"]["tinymist"]
         if tinymist not in ids:
@@ -322,7 +324,7 @@ def setup(lock):
             with tempfile.TemporaryDirectory(prefix=".buttons-stage-", dir=BASE) as name:
                 path = Path(name) / "thesis-build-buttons.vsix"
                 buttons.build(path)
-                code("--install-extension", str(path), "--do-not-sync", timeout=120)
+                code("--install-extension", str(path), "--do-not-sync", "--force", timeout=120)
                 installed = extension_root(lock, buttons.ID)
                 buttons.verify_installed(installed)
                 integrity.seal(installed)

@@ -28,7 +28,7 @@ macOS の IPC パス長制限対策として、OS の /tmp に所有者限定の
 
 ## ビルドボタン
 
-専用 VS Code の下部に Build thesis と Build chapter を表示する．リポジトリ同梱の小規模拡張を専用 Python で VSIX 化し、専用環境にのみ導入する．外部取得や npm は不要．インストール時は同梱ソースと比較し、詳細診断でも照合する．章ボタンは src/chapters 内の .typ を開いた状態で使う．保存後に既存の固定 CLI タスクを実行する．
+専用 VS Code の下部に Build ボタンを1つだけ表示する．src/chapters 内の .typ なら章，src/guide.typ ならガイド，その他（main.typ・共通設定を含む）なら全文をビルドする．ツールチップに対象を示す．リポジトリ同梱の小規模拡張を専用 Python で VSIX 化し、専用環境にのみ導入する．外部取得や npm は不要．インストール時は同梱ソースと比較し、詳細診断でも照合する．章単体の生成には src/chapters 内の .typ を選択する．全文の明示的なビルドには Cmd+Shift+B / Ctrl+Shift+B を使用する．保存後に既存の固定 CLI タスクを実行する．
 
 初回起動時に Restricted Mode が表示された場合は，配布元を確認して当該ワークスペースだけを Trust する．セキュリティ機能は無効化しない．
 

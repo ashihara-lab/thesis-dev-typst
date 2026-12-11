@@ -15,7 +15,7 @@
 5. `src/chapters/01-introduction.typ` を開き，右上の虫眼鏡でライブプレビューする．保存で更新される．最初に `build/guide.pdf` を参照する．
 6. 次回以降は `Open-macOS.command` または `Open-Windows.cmd` をダブルクリックする（Linux: `bash tools/portable-bootstrap.sh --open-only`）．
 
-システムのPATH・フォント・既存エディタ設定は変更しない．固定版CLIでの提出用PDF生成はステータスバーの Build thesis（または Cmd+Shift+B / Ctrl+Shift+B）．Build chapter で選択中の章を生成する．専用エディタに限定し，拡張機能の自動更新を無効化する．
+システムのPATH・フォント・既存エディタ設定は変更しない．ステータスバーの Build は編集中のファイルに応じて章・ガイド・全文を生成する．全文を明示的に生成するには Cmd+Shift+B / Ctrl+Shift+B．専用エディタに限定し，拡張機能の自動更新を無効化する．
 GUI・対応OS/CPUの実機検証状況は [専用環境の設計](docs/portable-environment.md) を参照．この開発版は正式リリース前である．
 
 ## 執筆
@@ -58,7 +58,7 @@ Tasks: Run Task の Typst: Build all PDFs で生成する．
 
 ## 章単体の確認
 
-`src/chapters/` の章を開き，ステータスバーの Build chapter または Tasks: Run Task の Typst: Build chapter を実行します．出力は `build/chapters/章名.pdf` です．章内の番号・文献は独立して計算され，他章への参照がある場合は全文の Build thesis が必要です．提出には必ず全文のPDFを使用してください．
+`src/chapters/` の章を開き，ステータスバーの Build または Tasks: Run Task の Typst: Build chapter を実行します．出力は `build/chapters/章名.pdf` です．章内の番号・文献は独立して計算され，他章への参照がある場合は全文の Build thesis が必要です．提出には必ず全文のPDFを使用してください．
 
 ## PDFの表示
 
