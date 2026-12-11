@@ -86,7 +86,8 @@ def install_fonts() -> None:
                 write_atomic(target, data)
         license_path = FONTS / f'{spec["tag"]}-LICENSE.txt'
         if not license_path.exists():
-            write_atomic(license_path, download(f"{base}/LICENSE"))
+            license_url = f"{base}/LICENSE" if spec["directory"] == "Serif" else f'https://raw.githubusercontent.com/notofonts/noto-cjk/{spec["tag"]}/LICENSE'
+            write_atomic(license_path, download(license_url))
 
 
 def check() -> None:
