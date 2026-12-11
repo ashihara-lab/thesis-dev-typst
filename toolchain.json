@@ -1,0 +1,23 @@
+{
+  "typst": "0.15.1",
+  "fonts": [
+    {
+      "family": "Noto Serif CJK JP",
+      "tag": "Serif2.003",
+      "directory": "Serif",
+      "files": [
+        "NotoSerifCJKjp-Regular.otf",
+        "NotoSerifCJKjp-Bold.otf"
+      ]
+    },
+    {
+      "family": "Noto Sans CJK JP",
+      "tag": "Sans2.004",
+      "directory": "Sans",
+      "files": [
+        "NotoSansCJKjp-Regular.otf",
+        "NotoSansCJKjp-Bold.otf"
+      ]
+    }
+  ]
+}

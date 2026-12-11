@@ -1,0 +1,30 @@
+name: Build Typst documents
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/project.py setup
+      - run: python tools/project.py build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-${{ matrix.os }}
+          path: build/*.pdf
+          if-no-files-found: error
+          retention-days: 7
