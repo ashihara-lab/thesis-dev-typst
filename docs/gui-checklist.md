@@ -1,13 +1,13 @@
 # GUI実機検証
 
-CIでの固定CLIビルドとGUI操作の成功は区別する．Macで Build thesis ボタンの動作成功を利用者から確認済み（2026-12-11，詳細なログ・版番号は未取得）．章単体のCLI生成とmacOS openによる表示も利用者報告で確認済み．ボタンからの自動表示・再ビルド時の表示位置保持は未確認である．
+CIでの固定CLIビルドとGUI操作の成功は区別する．Apple Silicon Macでは専用Setup起動・ライブプレビュー・章ビルド・ビルドUIの利用者確認を得た．現行仕様は単一BuildボタンとPDF非自動表示．完全オフラインでのOpen・ビルド，Windows GUI，個別の全回帰ケースは未確認．
 
 ## VS Code + Tinymist
 
 公式資料（2026-12-11 確認）：https://myriad-dreamin.github.io/tinymist/frontend/vscode.html
 設定： https://myriad-dreamin.github.io/tinymist/feature/compiler-settings.html
 
-1. 展開したルートでOS用セットアップランチャーを実行し，初期化・Tinymist の導入・VS Code 起動を確認（ランチャー実機は未検証）．
+1. 展開したルートでOS用セットアップランチャーを実行し，初期化・Tinymist の導入・VS Code 起動を確認（Macで確認済み，Windowsは未検証）．
 2. 生成された guide.pdf を開く．既にVS Codeでフォルダーを開いていた場合は Reload Window．
 3. src/main.typ を開き，コマンドパレットから Typst Pin Main を実行．Typst Preview: の候補からプレビューを開始．
 4. src/chapters/01-introduction.typ を編集し，本文全体のプレビュー更新と双方向のソース移動を確認．変更を戻す．
@@ -41,3 +41,5 @@ macOS VS Code 1.149.1 の利用者報告：PDFの原子的置換では章PDFの�
 外部ビューアが起動することも執筆の妨げになるとの利用者報告を受け，通常ビルドタスクから --open を除去した．ライブプレビューを維持し，生成PDFは必要時のみ手動確認する．修正後の実機検証は未実施．
 
 利用者はPDFの自動表示廃止後の動作に問題がなくなったと報告．追加要望によりボタンを1個に統合した．main.typ，章，guide.typ を切り替えて Build のツールチップ・生成対象・画面配置を確認する．ボタン統合後の実機動作は未確認．
+
+2026-12-12 候補db9f108：利用者が最新のビルドUIに問題がなくなったことを報告（PR #17 コメント7632099213）．3 OSのCI全9ジョブ成功．完全オフライン試験とWindows GUIを未完了として残す．Gatekeeperの初回警告をMac実機で確認し，macOS向けセットアップ手順を追記した．

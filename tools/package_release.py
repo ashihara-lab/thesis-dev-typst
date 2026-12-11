@@ -19,6 +19,7 @@ ALLOWED_ROOT = {"README.md", "LICENSE", "VERSION", "AGENTS.md",
                 "toolchain.json", "toolchain-checksums.json",
                 "Setup-macOS.command", "Setup-Windows.cmd", "Open-macOS.command", "Open-Windows.cmd", "portable-lock.json", "portable-python.tsv"}
 ALLOWED_DIRS = {"src", "docs", "tools", "tests", ".vscode", ".github"}
+DOCUMENTATION_IMAGES = {"docs/gatekeeper-settings.png", "docs/gatekeeper-confirmation.png"}
 ALLOWED_SUFFIXES = {".typ", ".bib", ".csl", ".md", ".py", ".json", ".svg", ".yml", ".yaml"}
 REQUIRED = {"LICENSE", "VERSION", "README.md", "AGENTS.md", "toolchain.json",
             "toolchain-checksums.json", "tools/project.py", "src/main.typ",
@@ -42,7 +43,7 @@ def source_entries():
         p = PurePosixPath(path)
         if mode not in ("100644", "100755") or kind != "blob":
             raise RuntimeError(f"Unexpected non-regular tracked entry: {path}")
-        if not (path in ALLOWED_ROOT or path in {"tools/portable-bootstrap.sh", "tools/portable-bootstrap.cmd", "tools/build-buttons/extension.js", "tests/test_build_buttons.js"} or
+        if not (path in ALLOWED_ROOT or path in DOCUMENTATION_IMAGES or path in {"tools/portable-bootstrap.sh", "tools/portable-bootstrap.cmd", "tools/build-buttons/extension.js", "tests/test_build_buttons.js"} or
                 (p.parts[0] in ALLOWED_DIRS and p.suffix in ALLOWED_SUFFIXES)):
             raise RuntimeError(f"Unexpected tracked path; review before packaging: {path}")
         if any(part in ("build", "fonts", ".tools", "__pycache__", ".git") for part in p.parts):
