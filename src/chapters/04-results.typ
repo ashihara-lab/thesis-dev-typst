@@ -12,7 +12,7 @@
 #panel-figure((
   panel(image("../figures/synthetic-spectrum.svg", width: 100%), caption: [合成点とモデル曲線]),
   panel(image("../figures/synthetic-residual.svg", width: 100%), caption: [合成点とモデルの差]),
-), caption: [説明用の合成データ．横軸は中心からの波数差（cm#super[−1]），縦軸は (a) 光学的厚さ，(b) 光学的厚さの差．横軸の目盛は −12，−6，0，6，12，縦軸の目盛は (a) 0，0.06，0.12，(b) −0.003，0，0.003．青線は設定モデル，橙点は合成点を表す．]) <fig-spectrum>
+), caption: [説明用の合成データ．横軸は中心からの波数差（cm#super[−1]），縦軸は (a) 光学的厚さ，(b) 光学的厚さの差．青線は設定モデル，橙点は合成点を表す．]) <fig-spectrum>
 
 == 定量的評価
 

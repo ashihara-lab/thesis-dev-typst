@@ -97,7 +97,7 @@ Reference: @studentfixture2026.
         with new_appendix.open("a", encoding="utf-8") as stream:
             stream.write("\n$ y = 2 $ <eq-appendix-b>\n\nAppendix check: #ref(<eq-appendix-b>, supplement: none).\n")
         main = src / "main.typ"
-        replace_once(main, '#conclusion', '#conclusion\n  #import "chapters/06-extra-experiment.typ": chapter-body as experiment\n  #experiment')
+        replace_once(main, '#conclusion', '#conclusion\n  #import "chapters/06-extra-experiment.typ": chapter-body as extra-experiment\n  #extra-experiment')
         replace_once(main, '#include "backmatter/appendix-b.typ"', '#include "backmatter/appendix-b.typ"\n  #include "backmatter/appendix-c.typ"')
         bib = src / "references/references.bib"
         with bib.open("a", encoding="utf-8") as stream:

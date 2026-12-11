@@ -11,8 +11,8 @@
   #import "chapters/02-theory.typ": chapter-body as theory
   #theory
   // 既存の第3〜5章をここに配置する．
-  #import "chapters/06-extra-experiment.typ": chapter-body as experiment
-  #experiment
+  #import "chapters/06-extra-experiment.typ": chapter-body as extra-experiment
+  #extra-experiment
   // 謝辞・参考文献・付録はこの後に置く
 ]
 ```
