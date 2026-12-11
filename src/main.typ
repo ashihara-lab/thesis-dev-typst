@@ -1,20 +1,19 @@
 #import "metadata.typ": thesis-info
-#import "template/style.typ": thesis-style, title-page, chapter-format
+#import "template/style.typ": thesis-style, title-page, chapter-format, front-matter, main-matter
 #show: thesis-style.with(thesis-info)
 
 #set page(numbering: none)
 #title-page(thesis-info)
 
-#set page(numbering: "i")
-#counter(page).update(1)
-#include "frontmatter/abstract.typ"
-#pagebreak(weak: true)
-#outline(title: [目次], depth: 3)
+#front-matter[
+  #include "frontmatter/abstract.typ"
+  #pagebreak(weak: true)
+  #outline(title: [目次], depth: 3)
+]
 
-#set page(numbering: "1")
-#counter(page).update(1)
-#include "chapters/01-introduction.typ"
-#include "chapters/02-theory.typ"
+#main-matter[
+  #include "chapters/01-introduction.typ"
+  #include "chapters/02-theory.typ"
 
 #pagebreak(weak: true)
 #include "backmatter/acknowledgements.typ"
@@ -26,3 +25,4 @@
 #chapter-format.update("A")
 #set heading(numbering: "A.1")
 #include "backmatter/appendix.typ"
+]

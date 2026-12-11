@@ -109,9 +109,12 @@ def check() -> None:
 
 def build(target: str, strict: bool = False) -> None:
     check()
-    targets = {"guide": ROOT / "src/guide.typ", "thesis": ROOT / "src/main.typ"}
+    targets = {"guide": ROOT / "src/guide.typ", "thesis": ROOT / "src/main.typ",
+               "cover": ROOT / "src/print/cover.typ", "spine": ROOT / "src/print/spine.typ"}
     if target == "test":
-        selected = {"numbering-test": ROOT / "tests/numbering.typ"}
+        selected = {f"{source.stem}-test": source for source in sorted((ROOT / "tests").glob("*.typ"))}
+        if not selected:
+            raise RuntimeError("No regression tests found")
     else:
         selected = targets if target == "all" else {target: targets[target]}
     (ROOT / "build").mkdir(exist_ok=True)
@@ -134,7 +137,7 @@ def build(target: str, strict: bool = False) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("setup", "check", "build"))
-    parser.add_argument("target", nargs="?", default="all", choices=("all", "guide", "thesis", "test"))
+    parser.add_argument("target", nargs="?", default="all", choices=("all", "guide", "thesis", "cover", "spine", "test"))
     parser.add_argument("--strict", action="store_true", help="Fail on Typst warnings")
     args = parser.parse_args()
     if args.command == "setup":

@@ -1,6 +1,6 @@
 # thesis-dev-typst
 
-物理系の修士・博士論文を対象とする，ローカルファーストの Typst 執筆環境．現在は開発段階であり，専攻の提出規定への適合は未検証です．
+物理系の修士・博士論文を対象とする，ローカルファーストの Typst 執筆環境．現在は開発段階であり，東京大学・物理工学専攻の公式テンプレートではありません．最新の提出規定への適合は未検証です．
 
 ## クイックスタート
 
@@ -22,7 +22,7 @@ py -3 tools/project.py build
 ```
 
 初回のみコンパイラとフォントを公式配布元から取得します．システムフォントや PATH は変更しません．
-生成物は build/guide.pdf と build/thesis.pdf です．まず guide.pdf を参照してください．
+生成物は build/guide.pdf，build/thesis.pdf，build/cover.pdf，build/spine.pdf です．まず guide.pdf を参照してください．
 VS Code で src/guide.typ または src/main.typ を開き，Tinymist の Preview を起動すると編集結果を確認できます．複数ファイルを編集する場合は対象のメインファイルを固定してください．
 プレビューは拡張機能内蔵のコンパイラを使うため，提出用 PDF は必ず上記の固定 CLI で生成してください．
 
@@ -42,3 +42,13 @@ VS Code で src/guide.typ または src/main.typ を開き，Tinymist の Previe
 ## 検証
 
 `python3 tools/project.py build test --strict` で章ごとのカウンタと付録への切り替えを検証する．学位種別は `src/metadata.typ` の `degree-type` で切り替える．
+
+
+## 製本
+
+表紙と背表紙は独立して出力できます．`src/metadata.typ` の binding-info で仕上がり寸法，背幅，塗り足しを設定します．既定値は例示であり，印刷所への提出前に寸法・向き・文字の収まりを必ず確認してください．
+
+```sh
+python3 tools/project.py build cover --strict
+python3 tools/project.py build spine --strict
+```
