@@ -59,8 +59,7 @@
         "tools/project.py",
         "build",
         "thesis",
-        "--strict",
-        "--open"
+        "--strict"
       ],
       "windows": {
         "command": "${workspaceFolder}/.tools/portable/python/python.exe",
@@ -70,8 +69,7 @@
           "tools/project.py",
           "build",
           "thesis",
-          "--strict",
-          "--open"
+          "--strict"
         ]
       },
       "options": {
@@ -93,8 +91,7 @@
         "tools/project.py",
         "chapter",
         "--file",
-        "${file}",
-        "--open"
+        "${file}"
       ],
       "windows": {
         "command": "${workspaceFolder}/.tools/portable/python/python.exe",
@@ -104,8 +101,7 @@
           "tools/project.py",
           "chapter",
           "--file",
-          "${file}",
-          "--open"
+          "${file}"
         ]
       },
       "options": {
@@ -149,8 +145,7 @@
         "tools/project.py",
         "build",
         "guide",
-        "--strict",
-        "--open"
+        "--strict"
       ],
       "windows": {
         "command": "${workspaceFolder}/.tools/portable/python/python.exe",
@@ -160,8 +155,7 @@
           "tools/project.py",
           "build",
           "guide",
-          "--strict",
-          "--open"
+          "--strict"
         ]
       },
       "options": {

@@ -62,7 +62,7 @@ Tasks: Run Task の Typst: Build all PDFs で生成する．
 
 ## PDFの表示
 
-Build thesis / Build chapter / Build guide は成功後に生成PDFを外部ビューアで開きます．macOS は標準のプレビュー，Windows はPDFの既定アプリ，Linux は xdg-open を使用します．執筆中のソースとTinymistライブプレビューを置き換えません．PDFビューアは表示専用であり，固定版コンパイラやフォントの導入・ビルドには不要です．表示に失敗しても生成済みPDFは残ります．CLIは通常表示せず，単独のPDFに対して --open を指定した場合だけ表示します．外部ビューアの再読込・Windows既定アプリのファイルロックは実機で別途検証します．
+Build thesis / Build chapter / Build guide はPDFを生成するだけで，自動表示は行いません．ソースとTinymistのライブプレビューを維持したまま執筆できます．必要な場合だけ VS Code のエクスプローラーから build/ 内のPDFを開いてください．提出前には全文PDFを確認してください．CLIから明示的に --open を指定した場合のみ外部ビューアを使用できます．
 
 ## 章のライブプレビュー
 
