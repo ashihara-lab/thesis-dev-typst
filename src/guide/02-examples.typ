@@ -13,6 +13,7 @@ $ i ℏ (dif rho)/(dif t) = [H, rho] $ <eq-evolution>
 
 #figure(
   rect(width: 60mm, height: 18mm, stroke: 0.7pt, fill: rgb("#eeeeee")),
+  kind: image,
   caption: [図の例],
 ) <fig-sample>
 
