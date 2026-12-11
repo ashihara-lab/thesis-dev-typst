@@ -20,6 +20,20 @@ def digest(path):
 
 def main():
     with tempfile.TemporaryDirectory(prefix="thesis-portable-") as temp:
+        if os.name == "nt":
+            long_root = Path(temp) / ("long-workspace-" + "x" * 90)
+            long_root.mkdir()
+            (long_root / "tools").mkdir()
+            shutil.copy2(ROOT / "Setup-Windows.cmd", long_root)
+            shutil.copy2(ROOT / "tools/portable-bootstrap.cmd", long_root / "tools")
+            # Reject before lock lookup, network access or runtime creation.
+            failed = subprocess.run([os.environ["COMSPEC"], "/d", "/c",
+                                     "Setup-Windows.cmd", "--no-open"],
+                                    cwd=long_root, capture_output=True, timeout=30)
+            assert failed.returncode != 0
+            assert b"Windows workspace path is too long" in failed.stderr, failed.stderr
+            assert not (long_root / ".tools").exists()
+            print("Long Windows workspace rejected before initialization.")
         moved = Path(temp) / "学位論文 portable workspace"
         moved.mkdir()
         for name in ("src", "tools", ".tools", "fonts", ".vscode"):
