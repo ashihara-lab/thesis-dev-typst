@@ -4,7 +4,7 @@
 
 ## 試験配布
 
-候補版のソースZIP・サンプルPDFは，成功した開発CIの release-candidate artifact から取得できます．[配布とリリース手順](docs/release.md) を参照してください．正式Releaseは別途作成します．学生用コピーでは開発用CIは自動実行されません．
+試験配布版が公開されたら，[GitHub Releases](https://github.com/ashihara-lab/thesis-dev-typst/releases) の Assets から `thesis-dev-typst-0.1.0-rc.1.zip` を取得してください（自動生成される Source code ZIP ではありません）．掲載前は成功した開発CIの release-candidate artifact を使用できます．[配布とリリース手順](docs/release.md) を参照してください．学生用コピーでは開発用CIは自動実行されません．
 
 ## クイックスタート
 
@@ -16,7 +16,7 @@
 6. 次回以降は `Open-macOS.command` または `Open-Windows.cmd` をダブルクリックする（Linux: `bash tools/portable-bootstrap.sh --open-only`）．
 
 システムのPATH・フォント・既存エディタ設定は変更しない．ステータスバーの Build は編集中のファイルに応じて章・ガイド・全文を生成する．全文を明示的に生成するには Cmd+Shift+B / Ctrl+Shift+B．専用エディタに限定し，拡張機能の自動更新を無効化する．
-GUI・対応OS/CPUの実機検証状況は [専用環境の設計](docs/portable-environment.md) を参照．この開発版は正式リリース前である．
+GUI・対応OS/CPUの実機検証状況は [専用環境の設計](docs/portable-environment.md) を参照．macOS・Windows x64の基本GUIは実機確認済み．本版は試験配布用であり，安定版・公式提出様式とは区別する．
 
 ## 執筆
 

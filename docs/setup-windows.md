@@ -7,7 +7,7 @@
 5. 左下の Build は選択中のファイルに応じて章・ガイド・全文のPDFを生成する．PDFは自動表示しない．全文ビルドは Ctrl+Shift+B でも実行できる．
 6. 次回は Open-Windows.cmd をダブルクリックする．
 
-Python，VS Code，Git，WSL，wingetは不要．Windows標準のPowerShellとtarを使用する．セキュリティ機構は無効化しない．短い展開先で初回セットアップ・専用VS Code・ビルドUIが正常動作したことを利用者が確認済み（2026-12-12）．長い展開先の自動短縮，WindowsのオフラインGUI起動，その他のWindows版・CPUは未検証．
+Python，VS Code，Git，WSL，wingetは不要．Windows標準のPowerShellとtarを使用する．セキュリティ機構は無効化しない．短い展開先と深い展開先の両方で初回セットアップ・専用VS Code・ビルドUIが正常動作したことを利用者が確認済み（2026-12-12，Windows x64）．深い展開先では自動的に Z: が割り当てられた．物理的なネット切断後のGUI起動，Openの独立した実機試験，その他のWindows版・CPUは未検証．
 
 ## 長い展開先について
 
