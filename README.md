@@ -10,21 +10,19 @@
 4. VS Code のターミナルで次を実行する（macOS/Linux）．
 
 ```sh
-python3 tools/project.py setup
-python3 tools/project.py build
+python3 tools/project.py init
 ```
 
 Windows PowerShell では次を実行する．
 
 ```powershell
-py -3 tools/project.py setup
-py -3 tools/project.py build
+py -3 tools/project.py init
 ```
 
-初回のみコンパイラとフォントを公式配布元から取得します．システムフォントや PATH は変更しません．
+初回のみコンパイラとフォントを公式配布元から取得し，固定 SHA-256 に一致することを検証します．システムフォントや PATH は変更しません．
 生成物は build/guide.pdf，build/thesis.pdf，build/cover.pdf，build/spine.pdf です．まず guide.pdf を参照してください．
 VS Code で src/guide.typ または src/main.typ を開き，Tinymist の Preview を起動すると編集結果を確認できます．複数ファイルを編集する場合は対象のメインファイルを固定してください．
-プレビューは拡張機能内蔵のコンパイラを使うため，提出用 PDF は必ず上記の固定 CLI で生成してください．
+プレビューは拡張機能内蔵のコンパイラを使うため，提出用 PDF は必ず固定 CLI で生成してください．既定の VS Code ビルドタスク（Ctrl+Shift+B / Cmd+Shift+B）は論文本体を厳格ビルドします．全 PDF の生成・監視などは Tasks: Run Task から選択できます．GUI は実機未検証です．
 
 ## 執筆
 

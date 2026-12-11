@@ -1,0 +1,43 @@
+{
+  "assets": {
+    "typst-aarch64-apple-darwin.tar.xz": {
+      "archive_sha256": "48f62ed034aa3a7978309579ac6ca00045e2ef0da73114e8af27cfd8e74dc05a",
+      "binary_sha256": "7c4a136b377f3689400afe37b4f0fe3528d50faaa55cbb1106ac8a128f86ba1a",
+      "upstream_digest_verified": true
+    },
+    "typst-aarch64-pc-windows-msvc.zip": {
+      "archive_sha256": "4ab28e1b71ec3184d38d580ab797f499b6770d952b6b19167be5cea5c2662e14",
+      "binary_sha256": "597aa7d38d47aba6c031939ad2b00cd83f3544029e7bbc2bb2270d560b6b4b6c",
+      "upstream_digest_verified": true
+    },
+    "typst-aarch64-unknown-linux-musl.tar.xz": {
+      "archive_sha256": "5aa8d74a3d906e60ea12a66ac2f37f8eef1b14cbad7182a745e393a10c23dcee",
+      "binary_sha256": "3088dd985a891d804a98c69db24dfca77a35878e45d40e38c79cf36d72bcd4c1",
+      "upstream_digest_verified": true
+    },
+    "typst-x86_64-apple-darwin.tar.xz": {
+      "archive_sha256": "7f9fdd9584866245de9a79e0add8f9236fae6f40a8a45e2c4771ccc14db4e0fa",
+      "binary_sha256": "a6fb5786e71f6f95d8323b326353770734c1e4624e7c108783ea578723916b46",
+      "upstream_digest_verified": true
+    },
+    "typst-x86_64-pc-windows-msvc.zip": {
+      "archive_sha256": "19ce3551153c2fe7ee9fa2f95208310c8f4d3209fedb699e0333faf8913f6736",
+      "binary_sha256": "081217a463adb006f8894b44227fe4b9c9e91fc85f5463d5948e8370db9bb31e",
+      "upstream_digest_verified": true
+    },
+    "typst-x86_64-unknown-linux-musl.tar.xz": {
+      "archive_sha256": "a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c",
+      "binary_sha256": "29273eaa04f6d00edd0c2bec578f565fc9c65be856bfbffc894567c68ed0b237",
+      "upstream_digest_verified": true
+    }
+  },
+  "fonts": {
+    "NotoSansCJKjp-Bold.otf": "e53dcb0dcb2922e45d01aae1ebd2f382bb81d4229b18b6b883bd170678af1f76",
+    "NotoSansCJKjp-Regular.otf": "68a3fc98800b2a27b371f2fb79991daf3633bd89309d4ffaa6946fd587f375b5",
+    "NotoSerifCJKjp-Bold.otf": "861a2b2c0e24b23745c262be8c3fdef63f12628f0492fb120ee51aa55c503af8",
+    "NotoSerifCJKjp-Regular.otf": "d9854c7a8ef170b5a7932558856fd64eb8de0b007cd823fed6f9f514ad2803d3",
+    "Sans2.004-LICENSE.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "Serif2.003-LICENSE.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+  },
+  "typst": "0.15.1"
+}
