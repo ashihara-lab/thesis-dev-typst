@@ -18,7 +18,8 @@ import sys
 import tempfile
 import urllib.request
 
-ROOT = Path(__file__).resolve().parents[1]
+# On Windows preserve the short drive alias; resolving it can restore MAX_PATH failures.
+ROOT = (Path(__file__).absolute() if os.name == "nt" else Path(__file__).resolve()).parents[1]
 BASE = ROOT / ".tools/portable"
 EDITOR = BASE / "editor"
 DATA = BASE / "editor-data"

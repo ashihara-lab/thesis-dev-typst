@@ -1,10 +1,11 @@
 """Create a minimal, deterministic local VSIX with stdlib only."""
 from pathlib import Path
 import json
+import os
 import zipfile
 from xml.sax.saxutils import escape
 
-SOURCE = Path(__file__).resolve().parent / "build-buttons"
+SOURCE = (Path(__file__).absolute() if os.name == "nt" else Path(__file__).resolve()).parent / "build-buttons"
 ID = "ashihara-lab.thesis-build-buttons"
 FILES = ("package.json", "extension.js", "README.md")
 

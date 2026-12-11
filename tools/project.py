@@ -15,7 +15,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+# On Windows preserve the short drive alias; resolving it can restore MAX_PATH failures.
+ROOT = (Path(__file__).absolute() if os.name == "nt" else Path(__file__).resolve()).parents[1]
 LOCK = json.loads((ROOT / "toolchain.json").read_text(encoding="utf-8"))
 VERSION = LOCK["typst"]
 CHECKSUMS = json.loads((ROOT / "toolchain-checksums.json").read_text(encoding="utf-8"))
@@ -219,6 +220,8 @@ def build_chapter(filename: str, *, view: bool = False) -> None:
         raise RuntimeError("Select a .typ chapter under src/chapters first.") from None
     if source.suffix != ".typ" or not source.is_file():
         raise RuntimeError("Select an existing .typ chapter under src/chapters.")
+    # Keep the canonical containment check above, but pass the lexical workspace path to Typst.
+    source = ROOT / "src/chapters" / relative
     check()
     output = ROOT / "build/chapters" / relative.with_suffix(".pdf")
     output.parent.mkdir(parents=True, exist_ok=True)

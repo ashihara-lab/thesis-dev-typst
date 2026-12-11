@@ -8,7 +8,7 @@
 
 ## クイックスタート
 
-1. 配布ZIPを展開する．Windowsでは短い展開先（例：`%USERPROFILE%\thesis`，絶対パス60文字以下）を使う．Python，VS Code，Git，Homebrew などの事前導入は不要．
+1. 配布ZIPを展開する．Windowsでは長い展開先をランチャーが自動的に短縮する（実体は元の場所に残す）．Python，VS Code，Git，Homebrew などの事前導入は不要．
 2. macOS は `Setup-macOS.command`，Windows は `Setup-Windows.cmd` をダブルクリックする．Linux は `bash tools/portable-bootstrap.sh`．macOSで実行がブロックされた場合は[macOSのセットアップ手順](docs/setup-macos.md#2-macosのセキュリティ警告が出る場合)を参照する．
 3. 固定版Python，Typst，フォント，VS Code，Tinymistをプロジェクト内部に取得・検証し，専用VS Codeを起動する．初回のみネット接続が必要．
 4. 初回に Restricted Mode が表示された場合は，配布元を確認したうえでこのフォルダーのみ Trust する．
