@@ -45,12 +45,17 @@ jobs:
         with:
           persist-credentials: false
       - if: runner.os != 'Windows'
-        run: bash tools/portable-bootstrap.sh --no-open
+        run: bash Setup-macOS.command --no-open
       - if: runner.os == 'Windows'
         shell: cmd
-        run: tools\portable-bootstrap.cmd --no-open
+        run: Setup-Windows.cmd --no-open
       - if: runner.os != 'Windows'
         run: bash tools/portable-bootstrap.sh --check-only
       - if: runner.os == 'Windows'
         shell: cmd
         run: tools\portable-bootstrap.cmd --check-only
+      - if: runner.os != 'Windows'
+        run: .tools/portable/python/bin/python3 -I tests/verify_portable_relocation.py
+      - if: runner.os == 'Windows'
+        shell: cmd
+        run: .tools\portable\python\python.exe -I tests/verify_portable_relocation.py

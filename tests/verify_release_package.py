@@ -29,10 +29,15 @@ with tempfile.TemporaryDirectory(prefix="typst-release-") as temporary:
         assert not (root / name).exists(), name
     assert (root / "Setup-macOS.command").is_file()
     assert (root / "Setup-Windows.cmd").is_file()
+    assert (root / "Open-Windows.cmd").is_file()
+    assert (root / "portable-lock.json").is_file()
+    assert (root / "portable-python.tsv").is_file()
     with zipfile.ZipFile(first) as archive:
-        info = archive.getinfo(f"{root.name}/Setup-macOS.command")
-        assert (info.external_attr >> 16) & 0o111, "macOS launcher not executable"
-    subprocess.run([sys.executable, str(root / "tools/setup_student.py"), "--cli-only"], cwd=root, check=True, timeout=240)
+        for filename in ("Setup-macOS.command", "Open-macOS.command", "tools/portable-bootstrap.sh"):
+            info = archive.getinfo(f"{root.name}/{filename}")
+            assert (info.external_attr >> 16) & 0o111, filename
+    subprocess.run(["/bin/bash", str(root / "Setup-macOS.command"), "--no-open"], cwd=root, check=True, timeout=900)
+    subprocess.run(["/bin/bash", str(root / "tools/portable-bootstrap.sh"), "--check-only"], cwd=root, check=True, timeout=180)
     expected = json.loads((reference / "pdf-sha256.json").read_text(encoding="utf-8"))
     for name, digest in expected.items():
         assert sha(root / "build" / name) == digest, f"Packaged source output differs: {name}"

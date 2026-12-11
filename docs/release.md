@@ -8,7 +8,7 @@
 - 外側の artifact ZIP を展開し，中の thesis-dev-typst-0.1.0-rc.1.zip を展開する．こちらが執筆環境であり，guide.pdf 等は閲覧用サンプルである．
 - source-manifest.json には対象コミット，バージョン，ソースZIPのSHA-256が記録されている．pdf-sha256.json は4種類の生成PDFのハッシュ．performance-report.json はUbuntuでの合成原稿の測定結果．
 - ソースZIPには取得済みコンパイラ，フォント，生成物，Git履歴を含めない．初期化時に公式配布元から取得する．
-- 展開後，OS用セットアップランチャーを実行してから執筆する．Python と VS Code は事前導入が必要．研究原稿は公開しないこと．
+- 展開後，OS用セットアップランチャーを実行してから執筆する．Python と VS Code の事前導入は不要．研究原稿は公開しないこと．
 
 ## CI の運用
 
@@ -17,7 +17,7 @@
 
 ## 保守者向け
 
-1. main の全 CI 成功を確認する．package ジョブは独立したZIPからランチャーのCLI専用経路で新規取得・初期化し，4 PDFのSHA-256を既存CI出力と比較する．
+1. main の全 CI 成功を確認する．package ジョブは独立したZIPから専用環境のランチャー経路で新規取得・初期化し，4 PDFのSHA-256を既存CI出力と比較する．
 2. release-candidate を取得し，ソースZIPの内容・ハッシュ・対象コミット・公開範囲を確認する．
 3. GUI の検証と残る制約を明記し，試験配布への合意後に対象コミットをタグ付けする．候補版は GitHub の Pre-release として登録する．
 4. Release にソースZIP，サンプルPDF，source-manifest.json，pdf-sha256.json，performance-report.json を添付する．CI artifact は永続配布先ではない．

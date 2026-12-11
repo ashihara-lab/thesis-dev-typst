@@ -8,16 +8,14 @@
 
 ## クイックスタート
 
-1. 配布用ZIPを展開するか，自分専用の非公開リポジトリを作成する．Git は履歴管理する場合のみ必要．
-2. Python 3.10 以上と VS Code を用意する（[macOS](docs/setup-macos.md) ／ [Windows](docs/setup-windows.md)）．Windows は Python Launcher（py）も必要．
-3. VS Code で作業フォルダーを開く前に，macOS は `Setup-macOS.command`，Windows は `Setup-Windows.cmd` をダブルクリックする．初期化，Tinymist の導入，VS Code の起動を順に実行する．
-4. `src/chapters/01-introduction.typ` を開き，エディタ右上の虫眼鏡（Tinymist Preview）を押す．保存でプレビューが更新される．まず build/guide.pdf を参照する．
+1. 配布ZIPを展開する．Python，VS Code，Git，Homebrew などの事前導入は不要．
+2. macOS は `Setup-macOS.command`，Windows は `Setup-Windows.cmd` をダブルクリックする．Linux は `bash tools/portable-bootstrap.sh`．
+3. 固定版Python，Typst，フォント，VS Code，Tinymistをプロジェクト内部に取得・検証し，専用VS Codeを起動する．初回のみネット接続が必要．
+4. `src/chapters/01-introduction.typ` を開き，右上の虫眼鏡でライブプレビューする．保存で更新される．最初に `build/guide.pdf` を参照する．
+5. 次回以降は `Open-macOS.command` または `Open-Windows.cmd` をダブルクリックする（Linux: `bash tools/portable-bootstrap.sh --open-only`）．
 
-初回のみ固定コンパイラとフォントを公式配布元から取得し，SHA-256 を検証する．システムフォントや PATH は変更しない．生成物は build/guide.pdf，build/thesis.pdf，build/cover.pdf，build/spine.pdf．
-既に同じフォルダーを VS Code で開いていた場合は初期化後に Developer: Reload Window を実行する．初期化前のプレビューでは日本語が欠落することがある．
-ランチャーが起動できない場合はターミナルで `python3 tools/setup_student.py`（Windows: `py -3 tools/setup_student.py`）を実行する．`--with-buttons` を付けると任意の Action Buttons も導入する．CLI だけを使うなら `python3 tools/project.py init` でよい．
-`src/main.typ` は全文のプレビューに使う．章単体のプレビューでは別文書の pin を解除する．
-プレビューは拡張機能内蔵のコンパイラを使うため，提出用 PDF は必ず固定 CLI で生成してください．既定の VS Code ビルドタスク（Ctrl+Shift+B / Cmd+Shift+B）は論文本体を厳格ビルドします．全 PDF の生成・監視などは Tasks: Run Task から選択できます．VsCode Action Buttons を導入すると，ステータスバーの Build thesis ボタンで同じ既定ビルドタスクを実行できます．GUI は実機未検証です．
+システムのPATH・フォント・既存エディタ設定は変更しない．固定版CLIでの提出用PDF生成は Cmd+Shift+B / Ctrl+Shift+B．専用エディタに限定し，拡張機能の自動更新を無効化する．
+GUI・対応OS/CPUの実機検証状況は [専用環境の設計](docs/portable-environment.md) を参照．この開発版は正式リリース前である．
 
 ## 執筆
 

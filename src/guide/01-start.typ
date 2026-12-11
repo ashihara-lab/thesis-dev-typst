@@ -6,21 +6,9 @@
 
 == 最初のビルド
 
-Python 3.10 以上と VS Code を用意する．Git を利用する場合は Git も導入する．自分専用の非公開リポジトリを作成するか ZIP を展開し，VS Code でルートフォルダーを開く．Tinymist を導入する．
+配布 ZIP を展開し，macOS では `Setup-macOS.command`，Windows では `Setup-Windows.cmd` をダブルクリックする．Linux では `bash tools/portable-bootstrap.sh` を実行する．Python，VS Code，Git の事前導入は不要である．
 
-macOS / Linux のターミナル：
-
-```sh
-python3 tools/project.py init
-```
-
-Windows の PowerShell：
-
-```powershell
-py -3 tools/project.py init
-```
-
-初回に固定版の Typst と日本語フォントを取得する．SHA-256 検証に失敗したファイルは使用しない．Docker，TeX Live，システムフォントの追加登録は不要である．
+固定版 Python，VS Code，Tinymist，Typst，日本語フォントを取得する．SHA-256 検証に失敗した配布物は使用しない．システムフォントや PATH を変更しない．初回のセットアップ後は専用エディタが起動する．次回は OS に対応する Open ランチャーを実行する．
 
 == 生成物
 
