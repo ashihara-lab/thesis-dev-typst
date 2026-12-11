@@ -65,7 +65,7 @@ def run_setup(*, cli_only=False, no_open=False, with_buttons=False):
                            cwd=ROOT, env=env, check=True, timeout=300)
     print("Setup complete. Open a chapter and use the Tinymist preview icon.", flush=True)
     if not no_open:
-        subprocess.run([*command, "--new-window", str(ROOT), str(ROOT / "src/chapters/01-introduction.typ")],
+        subprocess.run([*command, "--new-window", str(ROOT)],
                        cwd=ROOT, env=env, check=True, timeout=60)
         print("If this folder was already open, reload its VS Code window once.", flush=True)
 

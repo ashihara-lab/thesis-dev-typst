@@ -7,8 +7,8 @@ CIでの固定CLIビルドとGUI操作の成功は区別する．Macで Build th
 公式資料（2026-12-11 確認）：https://myriad-dreamin.github.io/tinymist/frontend/vscode.html
 設定： https://myriad-dreamin.github.io/tinymist/feature/compiler-settings.html
 
-1. 展開したルートフォルダーを VS Code で開き，Tinymist をインストール．
-2. Tasks: Run Task から Typst: Initialize を実行．生成された guide.pdf を開く．
+1. 展開したルートでOS用セットアップランチャーを実行し，初期化・Tinymist の導入・VS Code 起動を確認（ランチャー実機は未検証）．
+2. 生成された guide.pdf を開く．既にVS Codeでフォルダーを開いていた場合は Reload Window．
 3. src/main.typ を開き，コマンドパレットから Typst Pin Main を実行．Typst Preview: の候補からプレビューを開始．
 4. src/chapters/01-introduction.typ を編集し，本文全体のプレビュー更新と双方向のソース移動を確認．変更を戻す．
 5. 既定ビルドタスクで thesis.pdf が更新されることを確認．任意の VsCode Action Buttons をインストールし，ステータスバーの Build thesis をクリックする．章ファイルの未保存変更が保存され，固定 CLI のログが表示され，build/thesis.pdf が更新されることを確認する．
@@ -30,4 +30,6 @@ CIでの固定CLIビルドとGUI操作の成功は区別する．Macで Build th
 
 ### 章の独立ライブプレビュー
 
-macOS VS Code 1.149.1 の利用者報告：PDFの原子的置換では章PDFの自動再読込が起こらず，直接上書きでは1–2秒白画面になった．そのため執筆時はTinymistのSVGプレビューを優先する．既存のpinを解除し，各章を直接開いて Typst Preview: の内蔵プレビューを開始する．右側に配置し，保存時の自動更新・文献参照・章切り替えを確認する．別章の相互参照があるときはmain.typで確認する．GUI動作は未確認．
+macOS VS Code 1.149.1 の利用者報告：PDFの原子的置換では章PDFの自動再読込が起こらず，直接上書きでは1–2秒白画面になった．そのため執筆時はTinymistのSVGプレビューを優先する．既存のpinを解除し，各章を直接開いて Typst Preview: の内蔵プレビューを開始する．右側に配置し，保存時の自動更新・文献参照・章切り替えを確認する．別章の相互参照があるときはmain.typで確認する．
+
+2026-12-11 Apple Silicon Mac の利用者報告：本リポジトリの新規clone後，初期化前は日本語グリフが欠落．`python3 tools/project.py init`（9.871秒）と `check` が成功し，4 PDFを生成，日本語と章単体のライブプレビューが正常に表示された．虫眼鏡マークから起動できた．新ランチャー，Windows GUI，クロス章参照のGUI操作は未確認．
