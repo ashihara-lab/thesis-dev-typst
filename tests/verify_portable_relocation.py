@@ -38,7 +38,7 @@ def main():
         if os.name != "nt":
             env["PATH"] = "/usr/bin:/bin:/usr/sbin:/sbin"
         else:
-            env["PATH"] = str(Path(env["SystemRoot"]) / "System32")
+            env["PATH"] = str(Path(os.environ["SystemRoot"]) / "System32")
         subprocess.run([str(exe), "-I", "tools/portable_editor.py", "--check-only"],
                        cwd=moved, env=env, check=True, timeout=180)
         subprocess.run([str(exe), "-I", "tools/project.py", "build", "thesis", "--strict"],
@@ -49,6 +49,23 @@ def main():
                        check=True, timeout=120)
         assert (moved / "build/chapters/01-introduction.pdf").is_file()
         print("Relocated runtime, restricted PATH, unavailable network proxy, full and chapter builds passed.")
+        # Check-only must fail closed rather than fetching replacement assets.
+        font = moved / "fonts/NotoSerifCJKjp-Regular.otf"
+        original = font.read_bytes()
+        font.write_bytes(b"corrupted test fixture")
+        failed = subprocess.run([str(exe), "-I", "tools/portable_editor.py", "--check-only"],
+                                cwd=moved, env=env, capture_output=True, timeout=180)
+        assert failed.returncode != 0, failed.stdout
+        assert b"SHA-256 mismatch" in failed.stderr
+        assert font.read_bytes() == b"corrupted test fixture"
+        # Explicit setup repairs just the bad locked asset; manuscript remains unchanged.
+        sources = {p.relative_to(moved): digest(p) for p in (moved / "src").rglob("*") if p.is_file()}
+        subprocess.run([str(exe), "-I", "tools/portable_editor.py", "--no-open"],
+                       cwd=moved, check=True, timeout=240)
+        assert font.read_bytes() == original
+        assert all(digest(moved / name) == value for name, value in sources.items())
+        assert digest(moved / "build/thesis.pdf") == digest(ROOT / "build/thesis.pdf")
+        print("Corruption rejected without downloads; explicit setup restored locked font and preserved manuscript.")
 
 
 if __name__ == "__main__":

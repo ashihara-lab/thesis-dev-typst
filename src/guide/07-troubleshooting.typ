@@ -2,20 +2,7 @@
 
 == ビルドの基本
 
-```sh
-python3 tools/project.py check
-python3 tools/project.py build thesis --strict
-python3 tools/project.py build --strict
-python3 tools/project.py build test --strict
-```
-
-check は固定 CLI とフォントの整合性を検査する．build thesis は本文だけ，build は全 PDF，build test は Typst 回帰テストを生成する．strict は Typst の警告でも停止する．Windows では python3 を py -3 に置き換える．
-
-固定 CLI による連続更新は次のコマンドで開始し，Ctrl+C で停止する．
-
-```sh
-python3 tools/project.py watch thesis
-```
+専用 VS Code の Tasks: Run Task から Typst: Check environment，Typst: Build thesis，Typst: Build all PDFs，Typst: Regression tests を選択する．既定の厳格ビルドは Cmd+Shift+B / Ctrl+Shift+B で実行する．固定 CLI による連続更新には Typst: Watch thesis を選択し，タスクを停止して終了する．システムの Python は使用しない．
 
 Tinymist の対話的プレビューと watch は別の仕組みである．提出前には通常の厳格ビルドを行う．
 
@@ -27,7 +14,7 @@ Tinymist の対話的プレビューと watch は別の仕組みである．提�
   columns: (1fr, 1.5fr),
   stroke: none, inset: 6pt,
   table.hline(), [症状], [確認すること], table.hline(),
-  [Python が見つからない], [Python の導入状況とコマンド名],
+  [専用 Python が見つからない], [Setup の実行結果とエラーログ],
   [SHA-256 mismatch], [配布元と破損ファイル．検査を無効化しない],
   [file not found], [相対パス・大文字小文字・ルート],
   [unknown variable], [関数名・import・数式モードの構文],
@@ -37,7 +24,7 @@ Tinymist の対話的プレビューと watch は別の仕組みである．提�
   table.hline(),
 ), caption: [代表的な症状と確認項目．])
 
-破損が確認された取得ファイルは，取得元の正当性を確認した上で該当ファイルだけ削除し setup を再実行する．生成 PDF の再作成だけが必要なら build を実行する．原稿や文献ファイルを消さないこと．失敗時は以前の PDF が残る場合があるため，ビルドの終了状態を確認する．
+通常起動は不整合を検出した場合に停止する．専用エディタを閉じ，Setup を実行すると破損した固定 Typst・フォントを検証済み配布物で置き換える．Python・エディタ本体の不整合は docs/setup.md の復旧手順を参照する．生成 PDF の再作成だけが必要なら build を実行する．原稿や文献ファイルを消さないこと．失敗時は以前の PDF が残る場合があるため，ビルドの終了状態を確認する．
 
 == 提出前チェック
 

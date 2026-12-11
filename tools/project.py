@@ -75,10 +75,23 @@ def asset_name() -> tuple[str, str]:
     return f"typst-{arch}-{target}", "zip" if system == "Windows" else "tar.xz"
 
 
+def valid_existing_asset(path: Path, digest: str) -> bool:
+    """Setup may replace a damaged locked asset only after a verified download."""
+    if not path.exists():
+        return False
+    try:
+        verify_file(path, digest)
+        return True
+    except RuntimeError as exc:
+        if not path.is_file() or path.is_symlink():
+            raise
+        print(f"Setup will repair {path}: {exc}", flush=True)
+        return False
+
+
 def install_cli() -> None:
     name, ext, expected = locked_asset()
-    if BIN.exists():
-        verify_file(BIN, expected["binary_sha256"])
+    if valid_existing_asset(BIN, expected["binary_sha256"]):
         return
     data = download(f"https://github.com/typst/typst/releases/download/v{VERSION}/{name}.{ext}")
     verify_bytes(data, expected["archive_sha256"], f"{name}.{ext}")
@@ -107,7 +120,7 @@ def install_fonts() -> None:
         base = f'https://raw.githubusercontent.com/notofonts/noto-cjk/{spec["tag"]}/{spec["directory"]}'
         for filename in spec["files"]:
             target = FONTS / filename
-            if not target.exists():
+            if not valid_existing_asset(target, CHECKSUMS["fonts"][filename]):
                 data = download(f"{base}/OTF/Japanese/{filename}")
                 if data[:4] not in (b"OTTO", b"\x00\x01\x00\x00"):
                     raise RuntimeError(f"Invalid OpenType font: {filename}")
@@ -115,7 +128,7 @@ def install_fonts() -> None:
                 write_atomic(target, data)
             verify_file(target, CHECKSUMS["fonts"][filename])
         license_path = FONTS / f'{spec["tag"]}-LICENSE.txt'
-        if not license_path.exists():
+        if not valid_existing_asset(license_path, CHECKSUMS["fonts"][license_path.name]):
             license_url = f"{base}/LICENSE" if spec["directory"] == "Serif" else f'https://raw.githubusercontent.com/notofonts/noto-cjk/{spec["tag"]}/LICENSE'
             data = download(license_url)
             verify_bytes(data, CHECKSUMS["fonts"][license_path.name], license_path.name)

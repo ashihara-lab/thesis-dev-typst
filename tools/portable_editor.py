@@ -72,10 +72,12 @@ def editor_cli(root=None):
     root = EDITOR if root is None else root
     system = platform.system()
     env = os.environ.copy()
-    for key in ("VSCODE_PORTABLE", "VSCODE_IPC_HOOK_CLI", "ELECTRON_RUN_AS_NODE",
-                "VSCODE_CWD", "VSCODE_NLS_CONFIG", "VSCODE_DEV", "NODE_OPTIONS",
-                "NODE_PATH"):
-        env.pop(key, None)
+    # Windows env dictionaries are case-sensitive after copying os.environ.
+    blocked = {"ELECTRON_RUN_AS_NODE", "NODE_OPTIONS", "NODE_PATH",
+               "PYTHONPATH", "PYTHONHOME", "VSCODE_PORTABLE"}
+    for key in list(env):
+        if key.upper().startswith("VSCODE_") or key.upper() in blocked:
+            env.pop(key)
     tmp = BASE / "tmp"
     tmp.mkdir(parents=True, exist_ok=True)
     for key in ("TMP", "TEMP", "TMPDIR"):

@@ -29,6 +29,18 @@ class IntegrityTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "SHA-256 mismatch"):
                 project.verify_file(path, digest)
 
+    def test_setup_repairs_only_verified_locked_assets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "font.otf"
+            good = b"verified fixture"
+            digest = hashlib.sha256(good).hexdigest()
+            self.assertFalse(project.valid_existing_asset(path, digest))
+            path.write_bytes(b"broken")
+            self.assertFalse(project.valid_existing_asset(path, digest))
+            self.assertEqual(path.read_bytes(), b"broken")
+            project.write_atomic(path, good)
+            self.assertTrue(project.valid_existing_asset(path, digest))
+
     def test_supported_platform_assets(self):
         for system in ("Windows", "Linux", "Darwin"):
             for machine in ("AMD64", "arm64"):

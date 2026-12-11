@@ -32,17 +32,14 @@ GUI・対応OS/CPUの実機検証状況は [専用環境の設計](docs/portable
 
 ## 検証
 
-`python3 tools/project.py build test --strict` で章ごとのカウンタと付録への切り替えを検証する．学位種別は `src/metadata.typ` の `degree-type` で切り替える．
+Tasks: Run Task の Typst: Regression tests で章ごとのカウンタと付録への切り替えを検証する．学位種別は `src/metadata.typ` の `degree-type` で切り替える．
 
 
 ## 製本
 
 表紙と背表紙は独立して出力できます．`src/metadata.typ` の binding-info で仕上がり寸法，背幅，塗り足しを設定します．既定値は例示であり，印刷所への提出前に寸法・向き・文字の収まりを必ず確認してください．
 
-```sh
-python3 tools/project.py build cover --strict
-python3 tools/project.py build spine --strict
-```
+Tasks: Run Task の Typst: Build all PDFs で生成する．
 
 ## 物理学の記法・図表
 
@@ -60,12 +57,12 @@ python3 tools/project.py build spine --strict
 
 ## 章単体の確認
 
-`src/chapters/` の章を開き，任意の Action Buttons の Build chapter または Tasks: Run Task の Typst: Build chapter を実行します．出力は `build/chapters/章名.pdf` です．章内の番号・文献は独立して計算され，他章への参照がある場合は全文の Build thesis が必要です．提出には必ず全文のPDFを使用してください．
+`src/chapters/` の章を開き，Tasks: Run Task の Typst: Build chapter を実行します．出力は `build/chapters/章名.pdf` です．章内の番号・文献は独立して計算され，他章への参照がある場合は全文の Build thesis が必要です．提出には必ず全文のPDFを使用してください．
 
 ## PDFの表示
 
-Build thesis / Build chapter / Build guide のVS Codeタスクは成功後に対応するPDFを開きます．VS Code 1.149以降の標準PDFプレビューはファイル更新時の表示位置を保持します（公式リリースノート https://code.visualstudio.com/updates/v1_149 ）．VS Code CLIが見つからない場合はOSのPDFビューアを使用します．章を再ビルドするときは章のソースタブを選択してください．CLIは通常表示せず，単独のPDFに対して --open を指定した場合だけ表示します．GUIの自動表示・更新は実機未検証です．
+Build thesis / Build chapter / Build guide のVS Codeタスクは成功後に対応するPDFを開きます．VS Code 1.149以降の標準PDFプレビューはファイル更新時の表示位置を保持します（公式リリースノート https://code.visualstudio.com/updates/v1_149 ）．専用VS Codeだけを使用します．表示に失敗した場合もPDFは残ります．章を再ビルドするときは章のソースタブを選択してください．CLIは通常表示せず，単独のPDFに対して --open を指定した場合だけ表示します．GUIの自動表示・更新は実機未検証です．
 
 ## 章のライブプレビュー
 
-各章は共通スタイル・参考文献を読み込む独立文書です．本文は chapter-body の角括弧内に記述し，main.typ からはその変数を import して挿入します．章のソースを開いて，別のメインファイルが pin されていれば Typst Unpin Main を実行し，Typst Preview: の VS Code 内プレビューを開始してください．保存で表示を更新する設定です．他章参照を含む場合は main.typ の全文プレビューを使います．通常の保存時はPDFを書き出さず，固定CLIでのPDF生成はビルドボタンを使います．
+各章は共通スタイル・参考文献を読み込む独立文書です．本文は chapter-body の角括弧内に記述し，main.typ からはその変数を import して挿入します．章のソースを開いて，別のメインファイルが pin されていれば Typst Unpin Main を実行し，Typst Preview: の VS Code 内プレビューを開始してください．保存で表示を更新する設定です．他章参照を含む場合は main.typ の全文プレビューを使います．通常の保存時はPDFを書き出さず，固定CLIでのPDF生成は既定ビルドタスクを使います．
