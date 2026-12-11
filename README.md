@@ -38,3 +38,7 @@ VS Code で src/guide.typ または src/main.typ を開き，Tinymist の Previe
 参考文献は Zotero の Better BibLaTeX 自動エクスポート（Keep updated）で管理する．既存の引用キーを利用し，本文では @citation-key と記述する．文献データの全項目の互換性は未検証です．
 
 詳細は [設計仕様](docs/DESIGN.md)，[環境構築](docs/setup.md)，[開発計画](docs/ROADMAP.md) を参照．
+
+## 検証
+
+`python3 tools/project.py build test --strict` で章ごとのカウンタと付録への切り替えを検証する．学位種別は `src/metadata.typ` の `degree-type` で切り替える．

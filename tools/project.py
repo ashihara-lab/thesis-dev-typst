@@ -107,16 +107,24 @@ def check() -> None:
     print(f"Typst {VERSION} and required Japanese font families available.")
 
 
-def build(target: str) -> None:
+def build(target: str, strict: bool = False) -> None:
     check()
-    targets = {"guide": "guide.typ", "thesis": "main.typ"}
-    selected = targets if target == "all" else {target: targets[target]}
+    targets = {"guide": ROOT / "src/guide.typ", "thesis": ROOT / "src/main.typ"}
+    if target == "test":
+        selected = {"numbering-test": ROOT / "tests/numbering.typ"}
+    else:
+        selected = targets if target == "all" else {target: targets[target]}
     (ROOT / "build").mkdir(exist_ok=True)
     for name, source in selected.items():
         output = ROOT / "build" / f"{name}.pdf"
-        subprocess.run([str(BIN), "compile", "--root", str(ROOT), "--ignore-system-fonts",
-                        "--font-path", str(FONTS), str(ROOT / "src" / source), str(output)],
-                       check=True, cwd=ROOT)
+        result = subprocess.run([str(BIN), "compile", "--root", str(ROOT), "--ignore-system-fonts",
+                                 "--font-path", str(FONTS), str(source), str(output)],
+                                cwd=ROOT, capture_output=True)
+        sys.stdout.buffer.write(result.stdout)
+        sys.stderr.buffer.write(result.stderr)
+        result.check_returncode()
+        if strict and b"warning:" in result.stderr.lower():
+            raise RuntimeError(f"Typst warning in {source.relative_to(ROOT)}")
         with output.open("rb") as stream:
             if stream.read(5) != b"%PDF-":
                 raise RuntimeError(f"Invalid PDF: {output}")
@@ -126,7 +134,8 @@ def build(target: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("setup", "check", "build"))
-    parser.add_argument("target", nargs="?", default="all", choices=("all", "guide", "thesis"))
+    parser.add_argument("target", nargs="?", default="all", choices=("all", "guide", "thesis", "test"))
+    parser.add_argument("--strict", action="store_true", help="Fail on Typst warnings")
     args = parser.parse_args()
     if args.command == "setup":
         install_cli()
@@ -135,7 +144,7 @@ def main() -> None:
     elif args.command == "check":
         check()
     else:
-        build(args.target)
+        build(args.target, strict=args.strict)
 
 
 if __name__ == "__main__":
