@@ -27,7 +27,12 @@ with tempfile.TemporaryDirectory(prefix="typst-release-") as temporary:
     root, = (temp / "extract").iterdir()
     for name in (".git", "build", ".tools", "fonts"):
         assert not (root / name).exists(), name
-    subprocess.run([sys.executable, str(root / "tools/project.py"), "init"], cwd=root, check=True, timeout=240)
+    assert (root / "Setup-macOS.command").is_file()
+    assert (root / "Setup-Windows.cmd").is_file()
+    with zipfile.ZipFile(first) as archive:
+        info = archive.getinfo(f"{root.name}/Setup-macOS.command")
+        assert (info.external_attr >> 16) & 0o111, "macOS launcher not executable"
+    subprocess.run([sys.executable, str(root / "tools/setup_student.py"), "--cli-only"], cwd=root, check=True, timeout=240)
     expected = json.loads((reference / "pdf-sha256.json").read_text(encoding="utf-8"))
     for name, digest in expected.items():
         assert sha(root / "build" / name) == digest, f"Packaged source output differs: {name}"

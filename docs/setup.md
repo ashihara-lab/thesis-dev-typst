@@ -2,16 +2,15 @@
 
 ## 全体の流れ
 
-1. Python 3.10 以上と VS Code を用意する．Git で履歴を管理する場合は Git も導入する．
-2. 配布用ZIPを展開するか，自分専用の非公開リポジトリを作成して clone する．
-3. VS Code の「フォルダーを開く」でリポジトリのルートを開く．
-4. 推奨拡張機能 Tinymist をインストールする．
-5. ターミナルまたは VS Code のタスクから初期化する．
-6. build/guide.pdf を読む．src/main.typ を開いて執筆を開始する．
+1. Python 3.10 以上と VS Code を用意する（Windows は py も必要）．
+2. ZIPを展開するか，自分専用の非公開リポジトリを clone する．
+3. VS Codeを開く前にOS用のセットアップランチャーを実行する．Linux は `python3 tools/setup_student.py`．
+4. 固定CLI・フォント・初回PDFの生成，Tinymist の導入後に VS Code が開く．既に開いていた場合は Reload Window を実行する．
+5. build/guide.pdf を読み，章ファイルの右上の虫眼鏡でプレビューする．
 
 [macOS](setup-macos.md) ／ [Windows](setup-windows.md) ／ Linux は macOS と同じ Python コマンドを利用する．
 
-## コマンド（macOS/Linux）
+## コマンド（macOS/Linux，手動・CLIのみ）
 
 ```sh
 python3 tools/project.py init
