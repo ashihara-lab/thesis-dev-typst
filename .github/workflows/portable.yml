@@ -1,0 +1,53 @@
+name: Portable environment candidate
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resolve:
+    if: github.repository == 'ashihara-lab/thesis-dev-typst'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/resolve_portable_lock.py portable-lock.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: cat portable-lock.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable-lock-candidate
+          path: portable-lock.json
+          if-no-files-found: error
+  smoke:
+    needs: resolve
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: portable-lock-candidate
+      - if: runner.os != 'Windows'
+        run: bash tools/portable-bootstrap.sh --no-open
+      - if: runner.os == 'Windows'
+        shell: cmd
+        run: tools\portable-bootstrap.cmd --no-open
+      - if: runner.os != 'Windows'
+        run: bash tools/portable-bootstrap.sh --check-only
+      - if: runner.os == 'Windows'
+        shell: cmd
+        run: tools\portable-bootstrap.cmd --check-only
