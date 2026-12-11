@@ -39,11 +39,12 @@ class PortableTests(unittest.TestCase):
             base = Path(d)
             with patch.object(editor, "BASE", base), patch.object(editor, "DATA", base / "data"), \
                  patch.object(editor, "EXTENSIONS", base / "extensions"), \
-                 patch.object(editor.platform, "system", return_value="Darwin"), \
+                 patch.object(editor.platform, "system", return_value="Linux"), \
                  patch.dict(os.environ, {"VSCODE_PORTABLE": "outside", "VSCODE_IPC_HOOK_CLI": "outside"}):
                 cmd, env = editor.editor_cli(base / "editor")
-                self.assertEqual(cmd[-4:], ["--user-data-dir", str(base / "data"),
-                                            "--extensions-dir", str(base / "extensions")])
+                self.assertEqual(cmd[-6:], ["--user-data-dir", str(base / "data"),
+                                            "--extensions-dir", str(base / "extensions"),
+                                            "--shared-data-dir", str(base / "editor-shared")])
                 self.assertNotIn("VSCODE_PORTABLE", env)
                 self.assertNotIn("VSCODE_IPC_HOOK_CLI", env)
                 self.assertEqual(env["TMPDIR"], str(base / "tmp"))
@@ -127,3 +128,29 @@ class PortableTests(unittest.TestCase):
             source.write_text("x = 2", encoding="utf-8")
             with self.assertRaisesRegex(RuntimeError, "changed="):
                 editor.integrity.verify(root, allow_python_cache=True)
+
+    @unittest.skipIf(os.name == "nt", "Unix IPC aliases")
+    def test_short_aliases_for_long_workspace(self):
+        import shutil
+        import socket
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d) / ("日本語 workspace " * 9) / ".tools/portable"
+            short = None
+            try:
+                data, tmp, shared = editor.short_macos_paths(base)
+                short = data.parent
+                self.assertEqual(editor.short_macos_paths(base), (data, tmp, shared))
+                self.assertEqual(data.resolve(), (base / "editor-data").resolve())
+                self.assertEqual(shared.resolve(), (base / "editor-shared").resolve())
+                self.assertLess(len(os.fsencode(data / "1.14-main.sock")), 103)
+                self.assertEqual(short.stat().st_mode & 0o777, 0o700)
+                with socket.socket(socket.AF_UNIX) as sock:
+                    sock.bind(str(data / "1.14-main.sock"))
+                self.assertTrue((base / "editor-data/1.14-main.sock").is_socket())
+                data.unlink()
+                data.symlink_to(base / "wrong")
+                with self.assertRaisesRegex(RuntimeError, "mismatched IPC alias"):
+                    editor.short_macos_paths(base)
+            finally:
+                if short is not None:
+                    shutil.rmtree(short)

@@ -9,6 +9,10 @@ from pathlib import Path
 import platform
 import re
 import shutil
+import stat
+import socket
+import time
+import plistlib
 import subprocess
 import sys
 import tempfile
@@ -73,6 +77,35 @@ def windows_cli(root):
     return [str(root / "Code.exe"), str(matches[0])]
 
 
+def short_macos_paths(base):
+    """Stable, private, short aliases shared by GUI and every build task.
+
+    Keep real user data in the workspace. Never canonicalize the returned
+    alias paths: AF_UNIX limits apply to the lexical socket address.
+    """
+    base = Path(base).resolve()
+    token = hashlib.sha256(os.fsencode(base)).hexdigest()[:24]
+    short = Path("/tmp") / f"thesis-{os.getuid()}-{token}"
+    try:
+        short.mkdir(mode=0o700)
+    except FileExistsError:
+        pass
+    info = short.lstat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+        raise RuntimeError(f"Unsafe IPC alias directory: {short}")
+    for name, target in (("data", base / "editor-data"), ("tmp", base / "tmp"),
+                         ("shared", base / "editor-shared")):
+        target.mkdir(parents=True, exist_ok=True)
+        link = short / name
+        try:
+            link.symlink_to(target, target_is_directory=True)
+        except FileExistsError:
+            pass
+        if not link.is_symlink() or os.readlink(link) != str(target):
+            raise RuntimeError(f"Unsafe or mismatched IPC alias: {link}")
+    return short / "data", short / "tmp", short / "shared"
+
+
 def editor_cli(root=None):
     root = EDITOR if root is None else root
     system = platform.system()
@@ -83,8 +116,12 @@ def editor_cli(root=None):
     for key in list(env):
         if key.upper().startswith("VSCODE_") or key.upper() in blocked:
             env.pop(key)
-    tmp = BASE / "tmp"
-    tmp.mkdir(parents=True, exist_ok=True)
+    data, tmp, shared = DATA, BASE / "tmp", BASE / "editor-shared"
+    if system == "Darwin":
+        data, tmp, shared = short_macos_paths(BASE)
+    else:
+        tmp.mkdir(parents=True, exist_ok=True)
+        shared.mkdir(parents=True, exist_ok=True)
     for key in ("TMP", "TEMP", "TMPDIR"):
         env[key] = str(tmp)
     if system == "Windows":
@@ -94,7 +131,8 @@ def editor_cli(root=None):
         command = [str(root / "Visual Studio Code.app/Contents/Resources/app/bin/code")]
     else:
         command = [str(root / "bin/code")]
-    return command + ["--user-data-dir", str(DATA), "--extensions-dir", str(EXTENSIONS)], env
+    return command + ["--user-data-dir", str(data), "--extensions-dir", str(EXTENSIONS),
+                      "--shared-data-dir", str(shared)], env
 
 
 def code(*args, capture=False, timeout=120):
@@ -108,6 +146,45 @@ def code(*args, capture=False, timeout=120):
             print(result.stderr, file=sys.stderr)
         result.check_returncode()
     return result
+
+
+def launch_editor():
+    if platform.system() != "Darwin":
+        code("--new-window", str(ROOT))
+        return
+    # Use the native app binary that succeeded in the physical Mac test.
+    command, env = editor_cli()
+    app = EDITOR / "Visual Studio Code.app"
+    with (app / "Contents/Info.plist").open("rb") as stream:
+        name = plistlib.load(stream)["CFBundleExecutable"]
+    if Path(name).name != name:
+        raise RuntimeError("Invalid app executable name")
+    data = Path(command[command.index("--user-data-dir") + 1])
+    log = BASE / "gui-startup.log"
+    print(f"Launching dedicated VS Code; startup log: {log}", flush=True)
+    with log.open("ab") as stream:
+        process = subprocess.Popen([str(app / "Contents/MacOS" / name), *command[1:],
+                                    "--new-window", str(ROOT)],
+                                   cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
+                                   stdout=stream, stderr=stream, start_new_session=True)
+    # A successful CLI exit alone was insufficient. Require a reachable
+    # dedicated main IPC endpoint, including when another private window exists.
+    for _ in range(100):
+        for endpoint in data.glob("*-main.sock"):
+            if not endpoint.is_socket():
+                continue
+            with socket.socket(socket.AF_UNIX) as client:
+                client.settimeout(0.1)
+                try:
+                    client.connect(str(endpoint))
+                except OSError:
+                    continue
+            print("Dedicated VS Code IPC endpoint is ready.", flush=True)
+            return
+        if process.poll() not in (None, 0):
+            break
+        time.sleep(0.1)
+    raise RuntimeError(f"VS Code did not establish its IPC endpoint; see {log}")
 
 
 def install_editor(spec):
@@ -249,7 +326,7 @@ def main():
         else:
             setup(lock)
         if not args.no_open and not args.check_only and not args.diagnose:
-            code("--new-window", str(ROOT))
+            launch_editor()
     except (OSError, KeyError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         print(f"Portable setup failed: {exc}", file=sys.stderr)
         return 1

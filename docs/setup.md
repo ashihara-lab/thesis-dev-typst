@@ -23,3 +23,5 @@
 ## 詳細診断
 
 macOS/Linux は `/bin/bash tools/portable-bootstrap.sh --diagnose`，Windows は `tools\\portable-bootstrap.cmd --diagnose` を展開先で実行する．取得直後の Python・VS Code・Tinymist のファイル一覧と SHA-256 を照合する（対応する実体のソースがある再生成可能な Python バイトコードキャッシュだけを除外）．ローカルの診断情報は偶発的な破損の検出用であり，悪意あるローカル改変を保証するものではない．診断はダウンロードしない．実行不能な Python は診断も実行できないため，専用エディタを閉じて該当 Python ディレクトリのみ退避後，Setup を実行する．
+
+macOS の IPC パス長制限対策として、OS の /tmp に所有者限定の短いリンク用ディレクトリを作成する．設定・共有ストレージ・一時データの実体はプロジェクト内に保持する．起動失敗時は .tools/portable/gui-startup.log を確認する．ログに環境情報が含まれることがあるため、共有前に個人情報を確認する．

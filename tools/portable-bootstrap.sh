@@ -39,7 +39,7 @@ if [ -d "$target" ]; then
     fi
 else
     if [[ "$mode" == --check-only || "$mode" == --open-only || "$mode" == --diagnose ]]; then
-        echo "Run setup first." >&2; exit 1
+        echo "Initial setup required. Run Setup-macOS.command on macOS, or bash tools/portable-bootstrap.sh on Linux." >&2; exit 1
     fi
     guard="$base/.python-install-lock"
     mkdir "$guard" || { echo "Another setup may be running: $guard" >&2; exit 1; }
