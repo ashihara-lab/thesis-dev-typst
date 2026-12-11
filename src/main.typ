@@ -18,7 +18,7 @@
 #pagebreak(weak: true)
 #include "backmatter/acknowledgements.typ"
 #pagebreak(weak: true)
-#bibliography("references/references.bib", title: [参考文献], style: "ieee")
+#bibliography("references/references.bib", title: [参考文献], style: "template/thesis-numeric.csl")
 
 #pagebreak(weak: true)
 #counter(heading).update(0)

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US">
+  <info>
+    <title>Ashihara Lab Thesis Numeric</title>
+    <id>https://github.com/ashihara-lab/thesis-dev-typst/blob/main/src/template/thesis-numeric.csl</id>
+    <category citation-format="numeric"/>
+    <updated>2026-12-11T00:00:00+00:00</updated>
+    <rights license="https://opensource.org/license/mit">MIT</rights>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name initialize-with=". " and="text" delimiter=", " delimiter-precedes-last="contextual"/>
+      <substitute><names variable="editor"/></substitute>
+    </names>
+  </macro>
+  <macro name="year">
+    <date variable="issued"><date-part name="year"/></date>
+  </macro>
+  <macro name="publication">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <group delimiter=", ">
+          <text variable="container-title" font-style="italic"/>
+          <group>
+            <text variable="volume" font-weight="bold"/>
+            <text variable="issue" prefix="(" suffix=")"/>
+          </group>
+          <text variable="page"/>
+        </group>
+      </if>
+      <else-if type="chapter paper-conference" match="any">
+        <group delimiter=", ">
+          <text variable="container-title" font-style="italic" prefix="in "/>
+          <text variable="publisher"/>
+          <text variable="page" prefix="pp. "/>
+        </group>
+      </else-if>
+      <else-if type="thesis report" match="any">
+        <group delimiter=", ">
+          <text variable="genre"/>
+          <choose>
+            <if variable="publisher"><text variable="publisher"/></if>
+            <else><text variable="authority"/></else>
+          </choose>
+          <text variable="publisher-place"/>
+        </group>
+      </else-if>
+      <else>
+        <group delimiter=", ">
+          <text variable="genre"/>
+          <text variable="publisher"/>
+          <text variable="publisher-place"/>
+          <number variable="edition" form="ordinal" suffix=" ed."/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <group delimiter=", ">
+        <text variable="citation-number"/>
+        <text variable="locator"/>
+      </group>
+    </layout>
+  </citation>
+  <bibliography second-field-align="flush" entry-spacing="1" line-spacing="1">
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <group delimiter=", ">
+        <text macro="author"/>
+        <choose>
+          <if type="book thesis" match="any"><text variable="title" font-style="italic"/></if>
+          <else><text variable="title" quotes="true"/></else>
+        </choose>
+        <text macro="publication"/>
+        <text macro="year" prefix="(" suffix=")"/>
+        <text variable="DOI" prefix="https://doi.org/"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>
