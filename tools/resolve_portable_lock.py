@@ -92,5 +92,8 @@ if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit("Usage: python tools/resolve_portable_lock.py OUTPUT")
     out = Path(sys.argv[1])
-    out.write_text(json.dumps(resolve(), indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    lock = resolve()
+    out.write_text(json.dumps(lock, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    tsv = out.with_name("portable-python.tsv")
+    tsv.write_text("".join("\t".join((key, lock["versions"]["python"], spec["python"]["sha256"], spec["python"]["url"])) + "\n" for key, spec in sorted(lock["platforms"].items())), encoding="utf-8")
     print(f"Candidate lock written: {out}")

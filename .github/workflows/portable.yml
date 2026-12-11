@@ -24,7 +24,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: portable-lock-candidate
-          path: portable-lock.json
+          path: |
+            portable-lock.json
+            portable-python.tsv
           if-no-files-found: error
   smoke:
     needs: resolve
