@@ -37,6 +37,7 @@ def main():
     assert os.name == "nt"
     subst = Path(os.environ["SystemRoot"]) / "System32/subst.exe"
     before = subprocess.check_output([str(subst)], errors="replace", text=True)
+    existing = {m[1].upper() for m in re.finditer(r"(?im)^([A-Z]):\\:", before)}
     with tempfile.TemporaryDirectory(prefix="thesis-long-path-") as tmp:
         physical = Path(tmp) / "release candidate with spaces" / ("nested-" + "x" * 45)
         physical.mkdir(parents=True)
@@ -78,12 +79,20 @@ def main():
                   "chapter/full builds and alias recreation passed.", flush=True)
         finally:
             # Delete only a mapping to the disposable test directory.
-            if alias is not None and alias.exists() and os.path.samefile(alias, physical):
-                for name in (".tools", "fonts", "build"):
-                    target = alias / name
-                    if target.is_dir():
-                        shutil.rmtree(target)
-                subprocess.run([str(subst), alias.drive, "/D"], cwd=ROOT, check=True)
+            # Recover the mapping even if bootstrap stopped before returning stdout.
+            current = subprocess.check_output([str(subst)], errors="replace", text=True)
+            for match in re.finditer(r"(?im)^([A-Z]):\\:", current):
+                if match[1].upper() in existing:
+                    continue
+                candidate = Path(match[1] + ":\\")
+                if candidate.exists() and os.path.samefile(candidate, physical):
+                    try:
+                        for name in (".tools", "fonts", "build"):
+                            target = candidate / name
+                            if target.is_dir():
+                                shutil.rmtree(target)
+                    finally:
+                        subprocess.run([str(subst), candidate.drive, "/D"], cwd=ROOT, check=True)
 
 
 if __name__ == "__main__":
