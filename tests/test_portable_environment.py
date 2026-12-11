@@ -1,0 +1,58 @@
+"""Offline tests for portable release metadata and isolated launch paths."""
+import importlib.util
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "tools" / (name + ".py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+resolver = load("resolve_portable_lock")
+editor = load("portable_editor")
+
+
+class PortableTests(unittest.TestCase):
+    def test_reject_missing_sha256(self):
+        for value in (None, "", "0" * 63, "g" * 64):
+            with self.assertRaises(RuntimeError):
+                resolver.digest(value)
+
+    def test_asset_release_pin(self):
+        good = {"tag_name": "tag", "draft": False, "prerelease": False, "id": 12}
+        asset = {"name": "file", "browser_download_url": "https://github.com/a/b/releases/download/tag/file",
+                 "digest": "sha256:" + "1" * 64, "size": 123}
+        with patch.object(resolver, "fetch_json", side_effect=[good, [asset]]):
+            self.assertEqual(resolver.github_assets("a/b", "tag", {"file"})["file"]["sha256"], "1" * 64)
+        with patch.object(resolver, "fetch_json", side_effect=[good, [{**asset, "digest": None}]]):
+            with self.assertRaises(RuntimeError):
+                resolver.github_assets("a/b", "tag", {"file"})
+
+    def test_editor_command_ignores_global_ipc(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            with patch.object(editor, "BASE", base), patch.object(editor, "DATA", base / "data"), \
+                 patch.object(editor, "EXTENSIONS", base / "extensions"), \
+                 patch.object(editor.platform, "system", return_value="Darwin"), \
+                 patch.dict(os.environ, {"VSCODE_PORTABLE": "outside", "VSCODE_IPC_HOOK_CLI": "outside"}):
+                cmd, env = editor.editor_cli(base / "editor")
+                self.assertEqual(cmd[-4:], ["--user-data-dir", str(base / "data"),
+                                            "--extensions-dir", str(base / "extensions")])
+                self.assertNotIn("VSCODE_PORTABLE", env)
+                self.assertNotIn("VSCODE_IPC_HOOK_CLI", env)
+                self.assertEqual(env["TMPDIR"], str(base / "tmp"))
+
+    def test_reject_download_hash_mismatch(self):
+        import io
+        class Response(io.BytesIO):
+            def geturl(self):
+                return "https://example.org/file"
+        with tempfile.TemporaryDirectory() as d, patch.object(editor.urllib.request, "urlopen", return_value=Response(b"wrong")):
+            with self.assertRaisesRegex(RuntimeError, "SHA-256 mismatch"):
+                editor.download({"url": "https://example.org/file", "sha256": "1" * 64}, Path(d) / "archive")
