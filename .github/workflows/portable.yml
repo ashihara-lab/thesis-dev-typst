@@ -67,3 +67,15 @@ jobs:
       - if: runner.os == 'Windows'
         shell: cmd
         run: .tools\portable\python\python.exe -I -B tests/verify_portable_relocation.py
+  windows-deep-path:
+    needs: resolve
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -I -B tests/verify_windows_long_workspace.py
