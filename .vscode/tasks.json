@@ -7,6 +7,7 @@
       "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
         "-I",
+        "-B",
         "tools/project.py",
         "init"
       ],
@@ -14,6 +15,7 @@
         "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
           "-I",
+          "-B",
           "tools/project.py",
           "init"
         ]
@@ -29,6 +31,7 @@
       "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
         "-I",
+        "-B",
         "tools/project.py",
         "check"
       ],
@@ -36,6 +39,7 @@
         "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
           "-I",
+          "-B",
           "tools/project.py",
           "check"
         ]
@@ -51,6 +55,7 @@
       "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
         "-I",
+        "-B",
         "tools/project.py",
         "build",
         "thesis",
@@ -61,6 +66,7 @@
         "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
           "-I",
+          "-B",
           "tools/project.py",
           "build",
           "thesis",
@@ -83,6 +89,7 @@
       "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
         "-I",
+        "-B",
         "tools/project.py",
         "chapter",
         "--file",
@@ -93,6 +100,7 @@
         "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
           "-I",
+          "-B",
           "tools/project.py",
           "chapter",
           "--file",
@@ -111,6 +119,7 @@
       "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
         "-I",
+        "-B",
         "tools/project.py",
         "build",
         "--strict"
@@ -119,6 +128,7 @@
         "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
           "-I",
+          "-B",
           "tools/project.py",
           "build",
           "--strict"
@@ -135,6 +145,7 @@
       "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
         "-I",
+        "-B",
         "tools/project.py",
         "build",
         "guide",
@@ -145,6 +156,7 @@
         "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
           "-I",
+          "-B",
           "tools/project.py",
           "build",
           "guide",
@@ -163,6 +175,7 @@
       "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
         "-I",
+        "-B",
         "tools/project.py",
         "watch",
         "thesis"
@@ -171,6 +184,7 @@
         "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
           "-I",
+          "-B",
           "tools/project.py",
           "watch",
           "thesis"
@@ -187,6 +201,7 @@
       "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
         "-I",
+        "-B",
         "tools/project.py",
         "watch",
         "guide"
@@ -195,6 +210,7 @@
         "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
           "-I",
+          "-B",
           "tools/project.py",
           "watch",
           "guide"
@@ -211,6 +227,7 @@
       "command": "${workspaceFolder}/.tools/portable/python/bin/python3",
       "args": [
         "-I",
+        "-B",
         "tools/project.py",
         "build",
         "test",
@@ -220,6 +237,7 @@
         "command": "${workspaceFolder}/.tools/portable/python/python.exe",
         "args": [
           "-I",
+          "-B",
           "tools/project.py",
           "build",
           "test",

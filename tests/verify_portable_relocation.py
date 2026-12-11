@@ -39,28 +39,32 @@ def main():
             env["PATH"] = "/usr/bin:/bin:/usr/sbin:/sbin"
         else:
             env["PATH"] = str(Path(os.environ["SystemRoot"]) / "System32")
-        subprocess.run([str(exe), "-I", "tools/portable_editor.py", "--check-only"],
+        subprocess.run([str(exe), "-I", "-B", "tools/portable_editor.py", "--check-only"],
                        cwd=moved, env=env, check=True, timeout=180)
-        subprocess.run([str(exe), "-I", "tools/project.py", "build", "thesis", "--strict"],
+        subprocess.run([str(exe), "-I", "-B", "tools/project.py", "build", "thesis", "--strict"],
                        cwd=moved, env=env, check=True, timeout=120)
         assert digest(moved / "build/thesis.pdf") == digest(ROOT / "build/thesis.pdf")
-        subprocess.run([str(exe), "-I", "tools/project.py", "chapter", "--file",
+        subprocess.run([str(exe), "-I", "-B", "tools/project.py", "chapter", "--file",
                         "src/chapters/01-introduction.typ"], cwd=moved, env=env,
                        check=True, timeout=120)
         assert (moved / "build/chapters/01-introduction.pdf").is_file()
         print("Relocated runtime, restricted PATH, unavailable network proxy, full and chapter builds passed.")
+        # Re-running setup with a valid environment must not fetch anything.
+        subprocess.run([str(exe), "-I", "-B", "tools/portable_editor.py", "--no-open"],
+                       cwd=moved, env=env, check=True, timeout=240)
+        print("Repeated setup passed with unavailable network proxy.")
         # Check-only must fail closed rather than fetching replacement assets.
         font = moved / "fonts/NotoSerifCJKjp-Regular.otf"
         original = font.read_bytes()
         font.write_bytes(b"corrupted test fixture")
-        failed = subprocess.run([str(exe), "-I", "tools/portable_editor.py", "--check-only"],
+        failed = subprocess.run([str(exe), "-I", "-B", "tools/portable_editor.py", "--check-only"],
                                 cwd=moved, env=env, capture_output=True, timeout=180)
         assert failed.returncode != 0, failed.stdout
         assert b"SHA-256 mismatch" in failed.stderr
         assert font.read_bytes() == b"corrupted test fixture"
         # Explicit setup repairs just the bad locked asset; manuscript remains unchanged.
         sources = {p.relative_to(moved): digest(p) for p in (moved / "src").rglob("*") if p.is_file()}
-        subprocess.run([str(exe), "-I", "tools/portable_editor.py", "--no-open"],
+        subprocess.run([str(exe), "-I", "-B", "tools/portable_editor.py", "--no-open"],
                        cwd=moved, check=True, timeout=240)
         assert font.read_bytes() == original
         assert all(digest(moved / name) == value for name, value in sources.items())
@@ -71,7 +75,7 @@ def main():
         chapter.write_text("#this_function_does_not_exist()", encoding="utf-8")
         unfinished = digest(chapter)
         font.write_bytes(b"corrupted test fixture")
-        subprocess.run([str(exe), "-I", "tools/portable_editor.py", "--no-open"],
+        subprocess.run([str(exe), "-I", "-B", "tools/portable_editor.py", "--no-open"],
                        cwd=moved, check=True, timeout=240)
         assert digest(chapter) == unfinished
         assert font.read_bytes() == original
@@ -80,7 +84,7 @@ def main():
         extension, = (moved / ".tools/portable/extensions").glob("myriad-dreamin.tinymist-*")
         package = extension / "package.json"
         package.write_bytes(package.read_bytes() + b"\n ")
-        failed = subprocess.run([str(exe), "-I", "tools/portable_editor.py", "--diagnose"],
+        failed = subprocess.run([str(exe), "-I", "-B", "tools/portable_editor.py", "--diagnose"],
                                 cwd=moved, env=env, capture_output=True, timeout=180)
         assert failed.returncode != 0
         assert b"Runtime integrity mismatch" in failed.stderr, failed.stderr

@@ -62,7 +62,7 @@ jobs:
         shell: cmd
         run: tools\portable-bootstrap.cmd --diagnose
       - if: runner.os != 'Windows'
-        run: .tools/portable/python/bin/python3 -I tests/verify_portable_relocation.py
+        run: .tools/portable/python/bin/python3 -I -B tests/verify_portable_relocation.py
       - if: runner.os == 'Windows'
         shell: cmd
-        run: .tools\portable\python\python.exe -I tests/verify_portable_relocation.py
+        run: .tools\portable\python\python.exe -I -B tests/verify_portable_relocation.py

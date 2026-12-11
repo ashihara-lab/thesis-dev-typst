@@ -27,9 +27,9 @@ class EditorConfigTests(unittest.TestCase):
         self.assertEqual(len(defaults), 1)
         task = defaults[0]
         self.assertEqual(task["label"], "Typst: Build thesis")
-        self.assertEqual(task["args"], ["-I", "tools/project.py", "build", "thesis", "--strict", "--open"])
+        self.assertEqual(task["args"], ["-I", "-B", "tools/project.py", "build", "thesis", "--strict", "--open"])
         chapter = next(t for t in tasks if t["label"] == "Typst: Build chapter")
-        self.assertEqual(chapter["args"], ["-I", "tools/project.py", "chapter", "--file", "${file}", "--open"])
+        self.assertEqual(chapter["args"], ["-I", "-B", "tools/project.py", "chapter", "--file", "${file}", "--open"])
         for task in tasks:
             self.assertEqual(task["command"], "${workspaceFolder}/.tools/portable/python/bin/python3")
             self.assertEqual(task["windows"]["command"], "${workspaceFolder}/.tools/portable/python/python.exe")

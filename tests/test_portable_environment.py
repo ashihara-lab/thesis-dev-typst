@@ -108,11 +108,22 @@ class PortableTests(unittest.TestCase):
     def test_python_generated_cache_does_not_invalidate_inventory(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            (root / "runtime").touch()
-            editor.integrity.seal(root)
+            source = root / "module.py"
+            source.write_text("x = 1", encoding="utf-8")
             cache = root / "__pycache__"
             cache.mkdir()
-            (cache / "generated.pyc").touch()
+            compiled = cache / "module.cpython-311.pyc"
+            compiled.write_bytes(b"original cache")
+            editor.integrity.seal(root, allow_python_cache=True)
+            compiled.write_bytes(b"regenerated cache")
             editor.integrity.verify(root, allow_python_cache=True)
-            with self.assertRaises(RuntimeError):
-                editor.integrity.verify(root)
+            compiled.unlink()
+            editor.integrity.verify(root, allow_python_cache=True)
+            orphan = cache / "orphan.cpython-311.pyc"
+            orphan.touch()
+            with self.assertRaisesRegex(RuntimeError, "extra="):
+                editor.integrity.verify(root, allow_python_cache=True)
+            orphan.unlink()
+            source.write_text("x = 2", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, "changed="):
+                editor.integrity.verify(root, allow_python_cache=True)

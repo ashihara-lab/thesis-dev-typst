@@ -55,7 +55,7 @@ else
     [ -x "$stage/python/bin/python3" ] || { echo "Unexpected Python archive layout" >&2; exit 1; }
     "$stage/python/bin/python3" -I -B -c 'import sys; assert ".".join(map(str,sys.version_info[:3])) == sys.argv[1]' "$version"
     printf '%s\n' "$digest" > "$stage/python/.archive-sha256"
-    "$stage/python/bin/python3" -I -B tools/runtime_integrity.py seal "$stage/python"
+    "$stage/python/bin/python3" -I -B tools/runtime_integrity.py seal "$stage/python" --python-cache
     mv -- "$stage/python" "$target"
 fi
 "$exe" -I -B -c 'import sys; assert ".".join(map(str,sys.version_info[:3])) == sys.argv[1]' "$version"

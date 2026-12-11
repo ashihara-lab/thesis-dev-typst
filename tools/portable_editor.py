@@ -202,7 +202,7 @@ def check(lock, *, deep=False):
     expected = "myriad-dreamin.tinymist@" + lock["versions"]["tinymist"]
     if extension_ids() != {expected}:
         raise RuntimeError("Unexpected isolated extension set; run setup or repair it")
-    subprocess.run([sys.executable, "-I", str(ROOT / "tools/project.py"), "check"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "-I", "-B", str(ROOT / "tools/project.py"), "check"], cwd=ROOT, check=True)
     print("Portable environment checks passed.", flush=True)
 
 
@@ -214,7 +214,7 @@ def setup(lock):
         initialized = BASE / ".initial-build-completed"
         # On subsequent setup, repair tooling independently of unfinished manuscripts.
         command = "setup" if initialized.is_file() else "init"
-        subprocess.run([sys.executable, "-I", str(ROOT / "tools/project.py"), command], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, "-I", "-B", str(ROOT / "tools/project.py"), command], cwd=ROOT, check=True)
         install_editor(spec["editor"])
         integrity.verify(EDITOR)
         configure()
