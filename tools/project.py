@@ -143,27 +143,18 @@ def check() -> None:
 
 
 def open_pdf(path: Path) -> None:
-    """Open a successfully built PDF in VS Code, or the system PDF viewer."""
+    """Open a generated PDF only in the dedicated editor, never host VS Code."""
     try:
-        code = shutil.which("code")
-        if code and os.name == "nt" and Path(code).suffix.lower() in (".cmd", ".bat"):
-            # Avoid passing manuscript paths through a Windows batch shell.
-            executable = Path(code).resolve().parent.parent / "Code.exe"
-            code = str(executable) if executable.is_file() else None
-        if code:
-            subprocess.run([code, "--reuse-window", str(path)], check=True, timeout=15)
-            return
-        print("VS Code CLI unavailable; using the system PDF viewer.", file=sys.stderr)
-        if os.name == "nt":
-            os.startfile(str(path))
-        elif platform.system() == "Darwin":
-            subprocess.run(["open", str(path)], check=True, timeout=15)
-        else:
-            subprocess.run(["xdg-open", str(path)], check=True, timeout=15)
-    except (OSError, subprocess.SubprocessError) as exc:
-        # Opening the viewer is optional, not a failure of PDF generation.
-        print(f"PDF built, but automatic display failed: {exc}", file=sys.stderr)
-        print(f"Open manually: {path}", file=sys.stderr)
+        # -I excludes the script directory from sys.path.
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("portable_editor", ROOT / "tools/portable_editor.py")
+        editor = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(editor)
+        editor.load_lock()
+        editor.code("--reuse-window", str(path), timeout=30)
+    except (OSError, KeyError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+        print(f"PDF built, but dedicated editor could not open it: {exc}", file=sys.stderr)
+        print(f"Open manually in the dedicated editor: {path}", file=sys.stderr)
 
 
 def build(target: str, strict: bool = False, *, view: bool = False) -> None:

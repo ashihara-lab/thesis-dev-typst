@@ -56,3 +56,30 @@ class PortableTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, patch.object(editor.urllib.request, "urlopen", return_value=Response(b"wrong")):
             with self.assertRaisesRegex(RuntimeError, "SHA-256 mismatch"):
                 editor.download({"url": "https://example.org/file", "sha256": "1" * 64}, Path(d) / "archive")
+
+    def test_windows_cli_layouts(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "Code.exe").touch()
+            with self.assertRaises(RuntimeError):
+                editor.windows_cli(root)
+            cli = root / "version-id/resources/app/out/cli.js"
+            cli.parent.mkdir(parents=True)
+            cli.touch()
+            self.assertEqual(editor.windows_cli(root), [str(root / "Code.exe"), str(cli)])
+            legacy = root / "resources/app/out/cli.js"
+            legacy.parent.mkdir(parents=True)
+            legacy.touch()
+            with self.assertRaises(RuntimeError):
+                editor.windows_cli(root)
+            cli.unlink()
+            self.assertEqual(editor.windows_cli(root)[1], str(legacy))
+
+    def test_tasks_use_private_python(self):
+        import json
+        tasks = json.loads((ROOT / ".vscode/tasks.json").read_text())["tasks"]
+        for task in tasks:
+            self.assertEqual(task["command"], "${workspaceFolder}/.tools/portable/python/bin/python3")
+            self.assertEqual(task["windows"]["command"], "${workspaceFolder}/.tools/portable/python/python.exe")
+            self.assertEqual(task["args"][0], "-I")
+            self.assertEqual(task["windows"]["args"][0], "-I")

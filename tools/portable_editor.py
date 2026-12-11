@@ -57,7 +57,19 @@ def download(spec, target):
         raise RuntimeError(f"SHA-256 mismatch: {target.name}")
 
 
-def editor_cli(root=EDITOR):
+def windows_cli(root):
+    """Resolve only the verified archive's CLI, including versioned layouts."""
+    root = Path(root)
+    candidates = [root / "resources/app/out/cli.js"]
+    candidates.extend(root.glob("*/resources/app/out/cli.js"))
+    matches = [p for p in candidates if p.is_file()]
+    if len(matches) != 1 or not (root / "Code.exe").is_file():
+        raise RuntimeError(f"Expected one Windows CLI in {root}; found {matches}")
+    return [str(root / "Code.exe"), str(matches[0])]
+
+
+def editor_cli(root=None):
+    root = EDITOR if root is None else root
     system = platform.system()
     env = os.environ.copy()
     for key in ("VSCODE_PORTABLE", "VSCODE_IPC_HOOK_CLI", "ELECTRON_RUN_AS_NODE",
@@ -70,7 +82,7 @@ def editor_cli(root=EDITOR):
         env[key] = str(tmp)
     if system == "Windows":
         env["ELECTRON_RUN_AS_NODE"] = "1"
-        command = [str(root / "Code.exe"), str(root / "resources/app/out/cli.js")]
+        command = windows_cli(root)
     elif system == "Darwin":
         command = [str(root / "Visual Studio Code.app/Contents/Resources/app/bin/code")]
     else:
@@ -118,8 +130,7 @@ def install_editor(spec):
             subprocess.run(["/usr/bin/codesign", "--verify", "--deep", "--strict",
                             str(unpack / "Visual Studio Code.app")], check=True)
         elif system == "Windows":
-            if not (unpack / "Code.exe").is_file():
-                raise RuntimeError("Unexpected Windows VS Code archive layout")
+            windows_cli(unpack)
         elif not (unpack / "bin/code").is_file():
             raise RuntimeError("Unexpected Linux VS Code archive layout")
         (unpack / ".archive-sha256").write_text(spec["sha256"] + "\n", encoding="ascii")

@@ -8,34 +8,12 @@
   "files.eol": "\n",
   "tinymist.rootPath": "${workspaceFolder}",
   "task.saveBeforeRun": "always",
-  "actionButtons": {
-    "defaultColor": "none",
-    "loadNpmCommands": false,
-    "reloadButton": null,
-    "inheritGlobalCommands": false,
-    "commands": [
-      {
-        "name": "$(play) Build thesis",
-        "tooltip": "Build and display the complete thesis PDF with the locked Typst CLI",
-        "useVsCodeApi": true,
-        "command": "workbench.action.tasks.build",
-        "saveAll": true
-      },
-      {
-        "name": "$(file-pdf) Build chapter",
-        "tooltip": "Build and display the active chapter PDF; local numbering",
-        "useVsCodeApi": true,
-        "command": "workbench.action.tasks.runTask",
-        "args": [
-          "Typst: Build chapter"
-        ],
-        "saveAll": true
-      }
-    ]
-  },
   "tinymist.preview.refresh": "onSave",
   "tinymist.preview.partialRendering": true,
   "tinymist.preview.scrollSync": "onSelectionChangeByMouse",
   "workbench.editor.revealIfOpen": true,
-  "workbench.editor.openSideBySideDirection": "right"
+  "workbench.editor.openSideBySideDirection": "right",
+  "git.enabled": false,
+  "extensions.autoUpdate": false,
+  "extensions.autoCheckUpdates": false
 }
