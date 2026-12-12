@@ -32,6 +32,11 @@ run(ROOT/"src/chapters/02-theory.typ")
 theory = text(out/"02-theory.pdf")
 assert "理論" in theory and "(1.1)" in theory
 assert "序論" not in theory
+for filename, heading in (("03-experiment.typ", "実験方法"),
+                          ("04-results.typ", "結果と考察"),
+                          ("05-conclusion.typ", "結論")):
+    run(ROOT/"src/chapters"/filename)
+    assert heading in text(out/Path(filename).with_suffix(".pdf"))
 assert sha(thesis) == before, "Chapter build changed final thesis PDF"
 run(ROOT/"src/main.typ", ok=False)
 # A chapter with a missing cross-chapter reference must fail clearly.

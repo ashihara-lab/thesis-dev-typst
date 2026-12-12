@@ -1,11 +1,24 @@
 #import "../template/chapter-preview.typ": chapter-preview
-// Add imports above this line. Edit the manuscript inside chapter-body.
+// Edit the manuscript inside chapter-body. Replace all example content.
 #let chapter-body = [
-= 序論
+= 序論 <chap-introduction>
 
-ここに研究背景，目的，論文の構成を記述する．
-引用の記法は @einstein1905 のように記述する．
+== 研究背景
+
+分光法は，光と物質との相互作用を通じて，物質のエネルギー構造やダイナミクスを調べる手法である．本見本では，気相分子の吸収スペクトルを題材とする．
+
+// 実際の論文では対象分子・研究分野に即した原著論文を引用する．
+== 先行研究と課題
+
+研究対象について，既に明らかになった事項と未解決の問題を整理する．文献引用の記法例として @einstein1905 を示す（吸収線幅に関する先行研究の根拠として用いたものではない）．
+
+== 研究目的
+
+本見本の目的は，物理モデル，実験方法，解析結果の関係を明確に記述するための構成を示すことである．実際の論文では，研究目的と検証する仮説をここで明示する．
+
+== 本論文の構成
+
+理論，実験方法，結果と考察，結論の順に記述する．付録には本文で省略した導出や補足条件を示す．本見本に記載された研究設定・数値は説明用である．
 ]
 
-// Standalone entry point for Tinymist and Build chapter.
 #chapter-preview(chapter-body)
